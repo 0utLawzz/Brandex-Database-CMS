@@ -1,0 +1,18 @@
+name: Unified CMS implementation checks
+on:
+  push:
+    branches: [release/unified-cms-production-review]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test -- src/lib/ledgerPayments.test.ts src/lib/caseProgressClock.test.ts src/lib/workflowStudioLink.test.ts src/pages/RecordView.test.tsx
+      - run: npm run build

@@ -18,7 +18,7 @@ import {
   type TrademarkRecord,
   type TrademarkWorkflowEvent,
 } from "@/lib/api";
-import { normalizeTmDigits, refreshLedgerPaymentsForCase } from "@/lib/ledgerPayments";
+import { readCaseLedger, refreshLedgerPaymentsForCase, type ClientLedgerEntry } from "@/lib/ledgerPayments";
 import { formatDateShort } from "@/lib/utils";
 import { RecordReceiptModal } from "@/components/RecordReceiptModal";
 import { ReceiptPrintModal } from "@/components/ReceiptPrintModal";
@@ -61,7 +61,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
 
   // Always derive workflow payment gates from the authoritative Ledger, not cached trademark flags.
   const { data: liveStagePayments = {}, isLoading: isLedgerPaymentLoading, isError: isLedgerPaymentError } = useQuery({
-    queryKey: ["workflow-ledger-payment-status", normalizeTmDigits(record.tmCprNo) || record.id],
+    queryKey: ["workflow-ledger-payment-status", record.id],
     queryFn: async () => {
       const res = await refreshLedgerPaymentsForCase(record.id, record.tmCprNo);
       return res ?? {};
@@ -602,155 +602,76 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
 
 interface StagePaymentsSectionProps {
   record: TrademarkRecord;
+  canEdit: boolean;
 }
 
-export function StagePaymentsSection({ record }: StagePaymentsSectionProps) {
-  const queryClient = useQueryClient();
-  const tmDigits = normalizeTmDigits(record.tmCprNo);
-  const [recordModalOpen, setRecordModalOpen] = useState(false);
-  const [targetStage, setTargetStage] = useState<"S1" | "S2" | "S3" | "S4">("S1");
-  const [printedReceipt, setPrintedReceipt] = useState<any | null>(null);
+const currency = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR" });
 
-  const { data: payments = {}, isLoading, isFetching, refetch } = useQuery({
-    queryKey: ["ledger-payment-status", tmDigits || record.id],
-    queryFn: async () => {
-      const status = await refreshLedgerPaymentsForCase(record.id, record.tmCprNo);
-      return status ?? {};
-    },
+export function StagePaymentsSection({ record, canEdit }: StagePaymentsSectionProps) {
+  const queryClient = useQueryClient();
+  const [targetStage, setTargetStage] = useState<"S1" | "S2" | "S3" | "S4" | null>(null);
+  const [printedReceipt, setPrintedReceipt] = useState<ClientLedgerEntry | null>(null);
+  const { data, isLoading, isError, isFetching, refetch } = useQuery({
+    queryKey: ["client-ledger-entries", record.id],
+    queryFn: () => readCaseLedger(record.id),
     staleTime: 10_000,
     refetchInterval: 30_000,
   });
 
-  const handleOpenReceipt = (stageNum: 1 | 2 | 3 | 4) => {
-    setTargetStage(`S${stageNum}` as any);
-    setRecordModalOpen(true);
-  };
-
-  const handleReceiptRecorded = (receiptData: any) => {
-    setPrintedReceipt(receiptData);
-    queryClient.invalidateQueries({ queryKey: ["trademark", record.id] });
-    queryClient.invalidateQueries({ queryKey: ["ledger-payment-status"] });
-  };
-
   return (
-    <>
-      <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-        <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex flex-wrap items-center justify-between gap-2 print:px-2 print:py-1">
-          <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-            <CreditCard className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
-            <span>Client Stage Receipts (Ledger)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs print:text-[8px] font-bold uppercase text-[#0A6B52] border border-[#0A6B52] px-2 py-0.5 bg-white">
-              UNIFIED DATABASE
-            </span>
-            <button
-              type="button"
-              onClick={() => void refetch()}
-              disabled={isFetching}
-              className="font-mono text-xs font-bold uppercase underline disabled:opacity-50 cursor-pointer"
-            >
-              {isFetching ? "Refreshing…" : "Refresh"}
-            </button>
-          </div>
-        </div>
-
-        <div className="p-4 print:p-2">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 print:grid-cols-4 print:gap-1.5">
-            {([1, 2, 3, 4] as const).map((stageNum) => {
-              const status = payments?.[`S${stageNum}` as const];
-              const paid = status?.paid === true;
-              const paidDate = status?.paid_date ?? null;
-              const amountRec = Number(status?.amount_received ?? 0);
-
-              return (
-                <div
-                  key={stageNum}
-                  className={`border-2 p-3 print:p-1.5 flex flex-col justify-between shadow-[2px_2px_0_#0C0C0C] ${
-                    paid ? "border-[#0A6B52] bg-[#0D9970]/10" : "border-[#0C0C0C] bg-[#FFF9F0]"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <div className="font-mono text-xs print:text-[8px] font-bold uppercase">
-                        Stage {stageNum}
-                      </div>
-                      <div
-                        className={`font-mono text-xs print:text-[9px] font-bold uppercase ${
-                          paid ? "text-[#0A6B52]" : "text-[#6d6658]"
-                        }`}
-                      >
-                        {isLoading ? "…" : paid ? "PAID" : "UNPAID"}
-                      </div>
-                    </div>
-
-                    <div className="mt-1 space-y-0.5 font-mono text-[11px] print:text-[8px] text-stone-700">
-                      <div>Received: PKR {amountRec > 0 ? amountRec.toLocaleString() : paid ? "CLEARED" : "0"}</div>
-                      {paidDate && <div>Date: {paidDate}</div>}
-                      {status?.receipt_no && (
-                        <div className="text-[10px] text-[#0A6B52] font-bold">
-                          {status.receipt_no}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-3 pt-2 border-t border-[#0C0C0C]/15 flex items-center justify-between gap-1 print:hidden">
-                    {paid ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPrintedReceipt({
-                            receiptNo: status?.receipt_no || `REC-${record.caseNumber || "BX"}-S${stageNum}`,
-                            caseTitle: record.appName || `Case ${record.caseNumber}`,
-                            tmNumber: record.tmCprNo,
-                            clientCode: record.clientCode,
-                            amount: amountRec || 15000,
-                            stage: `S${stageNum}`,
-                            entryDate: paidDate || new Date().toISOString().slice(0, 10),
-                            paymentMethod: status?.payment_method || "Bank Transfer",
-                            bankName: status?.bank_name || "United Bank Limited (UBL)",
-                            chequeNo: status?.cheque_no,
-                          })
-                        }
-                        className="w-full text-center py-1 bg-white border border-[#0A6B52] text-[#0A6B52] font-mono text-[10px] font-bold uppercase hover:bg-[#0A6B52] hover:text-white transition-colors cursor-pointer"
-                      >
-                        VOUCHER
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleOpenReceipt(stageNum)}
-                        className="w-full text-center py-1 bg-[#C94A00] text-white border border-[#0C0C0C] font-mono text-[10px] font-bold uppercase shadow-[1px_1px_0_#0C0C0C] hover:brightness-110 cursor-pointer"
-                      >
-                        + RECEIVE
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+    <section aria-labelledby="case-ledger-heading" id="case-ledger" className="scroll-mt-20 border border-stone-300 bg-white p-4 print:p-2">
+      <div className="flex flex-wrap justify-between gap-2 border-b border-stone-300 pb-2">
+        <h2 id="case-ledger-heading" className="font-bold">Client stage receipts · Ledger</h2>
+        <button type="button" onClick={() => void refetch()} disabled={isFetching}
+          className="underline print:hidden">{isFetching ? "Refreshing…" : "Refresh Ledger"}</button>
       </div>
-
-      <RecordReceiptModal
-        isOpen={recordModalOpen}
-        onClose={() => setRecordModalOpen(false)}
-        trademarkId={record.id}
-        caseTitle={record.appName || `Case ${record.caseNumber}`}
-        tmNumber={record.tmCprNo}
-        clientCode={record.clientCode}
+      {isLoading ? <p className="py-2">Checking the approved Ledger link…</p> :
+       isError ? <p role="alert" className="py-2">Could not verify the Ledger. No payment status is assumed.</p> :
+       !data ? <p className="py-2">No verified Ledger link for this case. An approved case link is required.</p> :
+       <>
+        <div className="grid grid-cols-2 gap-3 py-3 sm:grid-cols-4 print:grid-cols-4">
+          {(["S1","S2","S3","S4"] as const).map((stage, i) => {
+            const p = data.stages[stage];
+            const label = p.amount_due === 0 ? "No stage charge" : p.paid ? "Paid" : p.amount_received > 0 ? "Part paid" : "Unpaid";
+            return <div key={stage} className="border-b border-stone-300 pb-2">
+              <h3 className="font-semibold">Stage {i + 1} · {label}</h3>
+              <div>Due: {currency.format(p.amount_due)}</div><div>Received: {currency.format(p.amount_received)}</div>
+              <div>Outstanding: {currency.format(p.outstanding)}</div>
+              {canEdit && p.outstanding > 0 && <button type="button" className="mt-1 underline print:hidden"
+                onClick={() => setTargetStage(stage)}>Record receipt</button>}
+            </div>;
+          })}
+        </div>
+        <h3 className="font-semibold">Saved receipt entries</h3>
+        {data.entries.some(e => e.entry_type === "receiving" && !e.voided_at)
+          ? <ul className="divide-y divide-stone-200">
+              {data.entries.filter(e => e.entry_type === "receiving" && !e.voided_at).map(e =>
+                <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-1">
+                  <span>{e.entry_date} · {e.stage ?? "Unallocated"} · {currency.format(Number(e.amount_received ?? 0))} · {e.receipt_no ?? "No receipt number"}</span>
+                  {e.receipt_no && Number(e.amount_received) > 0 && <button type="button" className="underline print:hidden" onClick={() => setPrintedReceipt(e)}>Print saved receipt</button>}
+                </li>)}
+            </ul>
+          : <p>No active receipts on this case.</p>}
+       </>}
+      {canEdit && targetStage && <RecordReceiptModal
+        isOpen={true} onClose={() => setTargetStage(null)} trademarkId={record.id}
+        caseTitle={record.appName || record.caseNumber} tmNumber={record.tmCprNo} clientCode={record.clientCode}
         initialStage={targetStage}
-        onReceiptRecorded={handleReceiptRecorded}
+        onReceiptRecorded={() => {
+          void queryClient.invalidateQueries({ queryKey: ["client-ledger-entries", record.id] });
+          void queryClient.invalidateQueries({ queryKey: ["workflow-ledger-payment-status", record.id] });
+        }}
+      />}
+      <ReceiptPrintModal isOpen={Boolean(printedReceipt)} onClose={() => setPrintedReceipt(null)}
+        receipt={printedReceipt ? {
+          receipt_no: printedReceipt.receipt_no ?? undefined, amount: printedReceipt.amount_received ?? undefined,
+          stage: printedReceipt.stage ?? undefined, entry_date: printedReceipt.entry_date,
+          payment_method: printedReceipt.payment_method ?? undefined, bank_name: printedReceipt.bank_name ?? undefined,
+          cheque_no: printedReceipt.cheque_no ?? undefined, notes: printedReceipt.notes ?? undefined,
+          caseTitle: record.appName, tmNumber: record.tmCprNo, clientCode: record.clientCode,
+        } : null}
       />
-
-      <ReceiptPrintModal
-        isOpen={Boolean(printedReceipt)}
-        onClose={() => setPrintedReceipt(null)}
-        receipt={printedReceipt}
-      />
-    </>
+    </section>
   );
 }
 

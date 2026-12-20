@@ -79,7 +79,7 @@ it('enforces the complete direct-SQL flow, agent payable and 25-day timer', asyn
 
   // Add S1 charge and receipt
   await addLedgerCharge(clientId, caseId, 'S1', 1000);
-  await db.query(`select record_client_receipt('flow', 'S1', 1000)`);
+  await db.query(`select record_client_receipt('flow', 'S1', 1000, p_request_id => gen_random_uuid())`);
 
   // Now STAGE 2 transition succeeds
   await db.exec(`update trademarks set status='STAGE 2',sub_status='Assigned' where id='flow';
@@ -99,7 +99,7 @@ it('enforces the complete direct-SQL flow, agent payable and 25-day timer', asyn
 
   // Add S2 charge and receipt
   await addLedgerCharge(clientId, caseId, 'S2', 2000);
-  await db.query(`select record_client_receipt('flow', 'S2', 2000)`);
+  await db.query(`select record_client_receipt('flow', 'S2', 2000, p_request_id => gen_random_uuid())`);
 
   await db.exec(`update trademarks set status='STAGE 3',sub_status='Published' where id='flow';
     update trademarks set sub_status='D-Note Received' where id='flow';
@@ -111,7 +111,7 @@ it('enforces the complete direct-SQL flow, agent payable and 25-day timer', asyn
 
   // Add S3 charge and receipt
   await addLedgerCharge(clientId, caseId, 'S3', 3000);
-  await db.query(`select record_client_receipt('flow', 'S3', 3000)`);
+  await db.query(`select record_client_receipt('flow', 'S3', 3000, p_request_id => gen_random_uuid())`);
 
   await db.exec(`update trademarks set status='STAGE 4',sub_status='CER Acknowledge' where id='flow'`);
   await expect(db.exec(`update trademarks set sub_status='CER Dispatch' where id='flow'`)).rejects.toThrow('Invalid workflow transition');
@@ -133,9 +133,9 @@ it('supports independent oppositions, calendar-month extension and timely TM56',
   await newCase('oppo', '33333');
   const { clientId, caseId } = await linkLedgerCase('oppo', '33333');
   await addLedgerCharge(clientId, caseId, 'S1', 1000);
-  await db.query(`select record_client_receipt('oppo', 'S1', 1000)`);
+  await db.query(`select record_client_receipt('oppo', 'S1', 1000, p_request_id => gen_random_uuid())`);
   await addLedgerCharge(clientId, caseId, 'S2', 2000);
-  await db.query(`select record_client_receipt('oppo', 'S2', 2000)`);
+  await db.query(`select record_client_receipt('oppo', 'S2', 2000, p_request_id => gen_random_uuid())`);
 
   await db.exec(`update trademarks set sub_status='Acknowledgment' where id='oppo';
     update trademarks set status='STAGE 2',sub_status='Assigned' where id='oppo';
@@ -191,7 +191,7 @@ describe('PR #10 Consolidated Ledger Payment Gates & Receipts Scenarios', () => 
     const initialEntries = (await db.query<{ count: string }>(`select count(*) from ledger_entries`)).rows[0].count;
 
     const res = await db.query<{ record_client_receipt: any }>(
-      `select record_client_receipt('single-link-case', 'S1', 5000) as record_client_receipt`
+      `select record_client_receipt('single-link-case', 'S1', 5000, p_request_id => gen_random_uuid()) as record_client_receipt`
     );
     const receipt = res.rows[0].record_client_receipt;
     expect(receipt.id).toBeDefined();
@@ -278,7 +278,7 @@ describe('PR #10 Consolidated Ledger Payment Gates & Receipts Scenarios', () => 
 
     // Record receipt
     const res = await db.query<{ record_client_receipt: any }>(
-      `select record_client_receipt('void-test-case', 'S1', 2500) as record_client_receipt`
+      `select record_client_receipt('void-test-case', 'S1', 2500, p_request_id => gen_random_uuid()) as record_client_receipt`
     );
     const receiptId = res.rows[0].record_client_receipt.id;
 
@@ -304,13 +304,13 @@ describe('PR #10 Consolidated Ledger Payment Gates & Receipts Scenarios', () => 
     await addLedgerCharge(clientId, caseId, 'S1', 1000);
 
     // Partial payment = 500
-    await db.query(`select record_client_receipt('stages-progression', 'S1', 500)`);
+    await db.query(`select record_client_receipt('stages-progression', 'S1', 500, p_request_id => gen_random_uuid())`);
     await expect(
       db.exec(`update trademarks set status='STAGE 2',sub_status='Assigned' where id='stages-progression'`)
     ).rejects.toThrow('Stage 1 payment must be cleared in the Ledger before progression');
 
     // Remaining payment = 500 (total 1000 covers 1000 due)
-    await db.query(`select record_client_receipt('stages-progression', 'S1', 500)`);
+    await db.query(`select record_client_receipt('stages-progression', 'S1', 500, p_request_id => gen_random_uuid())`);
     await db.exec(`update trademarks set status='STAGE 2',sub_status='Assigned' where id='stages-progression'`);
 
     // Assign agent before accepted
@@ -326,7 +326,7 @@ describe('PR #10 Consolidated Ledger Payment Gates & Receipts Scenarios', () => 
     ).rejects.toThrow('Stage 2 payment must be cleared in the Ledger before progression');
 
     // Pay S2 in full
-    await db.query(`select record_client_receipt('stages-progression', 'S2', 2000)`);
+    await db.query(`select record_client_receipt('stages-progression', 'S2', 2000, p_request_id => gen_random_uuid())`);
     await db.exec(`update trademarks set status='STAGE 3',sub_status='Published' where id='stages-progression'`);
 
     // Move along Stage 3
@@ -342,20 +342,21 @@ describe('PR #10 Consolidated Ledger Payment Gates & Receipts Scenarios', () => 
     ).rejects.toThrow('Stage 3 payment must be cleared in the Ledger before progression');
 
     // Pay S3 in full
-    await db.query(`select record_client_receipt('stages-progression', 'S3', 3000)`);
+    await db.query(`select record_client_receipt('stages-progression', 'S3', 3000, p_request_id => gen_random_uuid())`);
     await db.exec(`update trademarks set status='STAGE 4',sub_status='CER Acknowledge' where id='stages-progression'`);
   });
 
   it('Scenario 7: Role/RLS checks: viewer cannot record receipts; helper function is not callable directly', async () => {
     await newCase('rls-case', '90002');
-    await linkLedgerCase('rls-case', '90002');
+    const { clientId, caseId } = await linkLedgerCase('rls-case', '90002');
+    await addLedgerCharge(clientId, caseId, 'S1', 1000);
 
     // Switch to Viewer role
     await db.exec(`set request.uid='00000000-0000-4000-8000-000000000002'`);
     try {
       // Viewer cannot call record_client_receipt
       await expect(
-        db.query(`select record_client_receipt('rls-case', 'S1', 1000)`)
+        db.query(`select record_client_receipt('rls-case', 'S1', 1000, p_request_id => gen_random_uuid())`)
       ).rejects.toThrow('Only administrators can record client receipts');
 
       // Direct call to cms_stage_payment_cleared is revoked from authenticated/anon/public
@@ -369,8 +370,92 @@ describe('PR #10 Consolidated Ledger Payment Gates & Receipts Scenarios', () => 
 
     // Admin can record receipt
     const res = await db.query<{ record_client_receipt: any }>(
-      `select record_client_receipt('rls-case', 'S1', 1000) as record_client_receipt`
+      `select record_client_receipt('rls-case', 'S1', 1000, p_request_id => gen_random_uuid()) as record_client_receipt`
     );
     expect(res.rows[0].record_client_receipt.receipt_no).toBeDefined();
+  });
+});
+
+describe('Case-stage receipt guard', () => {
+  it('requires a request ID, prevents overpayment, and replays the final installment', async () => {
+    await newCase('stage-receipt-guard', '90003');
+    const {clientId, caseId} = await linkLedgerCase('stage-receipt-guard', '90003');
+    const post = (amount: number, request = crypto.randomUUID(), method = 'cash') => db.query(
+      `select record_client_receipt('stage-receipt-guard','S1',$1, p_request_id => $2::uuid, p_payment_method => $3) as receipt`,
+      [amount, request, method],
+    );
+    await expect(post(100)).rejects.toThrow('No active positive charge');
+    await addLedgerCharge(clientId, caseId, 'S1', 10000);
+    await expect(db.query(`select record_client_receipt('stage-receipt-guard','S1',1)`))
+      .rejects.toThrow('A receipt request ID is required');
+    await expect(post(0.001)).rejects.toThrow('at most two decimal places');
+    const firstKey = crypto.randomUUID();
+    await post(4000, firstKey);
+    await expect(post(4000, firstKey, 'bank')).rejects.toThrow('Idempotency key was already used');
+    await expect(post(6000.01)).rejects.toThrow('Receipt exceeds the outstanding stage balance');
+    const finalKey = crypto.randomUUID();
+    const last = await post(6000, finalKey);
+    expect((await post(6000, finalKey)).rows).toEqual(last.rows);
+    await expect(post(1)).rejects.toThrow('Receipt exceeds the outstanding stage balance');
+    expect((await db.query(`select count(*)::int as count, sum(amount_received)::int as total
+      from ledger_entries where case_id=$1 and entry_type='receiving'`, [caseId])).rows)
+      .toEqual([{count: 2, total: 10000}]);
+  });
+});
+
+describe('Verified journal match feeds the existing publication pipeline', () => {
+  it('matches exact TM and class, leaves ambiguous/incorrect records and stages untouched, and survives retry', async () => {
+    await newCase('journal-exact', '989-101');
+    await newCase('journal-wrong-class', '989102');
+    await newCase('journal-ambiguous', '989103');
+    await db.exec(`update trademarks set nice_class='03' where id like 'journal-%';
+      insert into journal_registry(application_no, application_no_norm, nice_class, journal_no, journal_date, source_row)
+      values
+      ('989101','989101','3','MATCHED','2026-01-31',5),
+      ('989101','989101','30','WRONG-NEWER','2026-02-03',6),
+      ('989102','989102','30','WRONG-ONLY','2026-02-03',7),
+      ('989103','989103','3','AMBIGUOUS-A','2026-02-03',8),
+      ('989103','989103','3','AMBIGUOUS-B','2026-02-03',9);`);
+    await db.exec(`set request.uid='00000000-0000-4000-8000-000000000002'`);
+    try {
+      await expect(db.query('select run_journal_match()')).rejects.toThrow('admin role required');
+    } finally {
+      await db.exec(`set request.uid='00000000-0000-4000-8000-000000000001'`);
+    }
+    const first = await db.query<{ result: { matched_trademarks: number } }>('select run_journal_match() as result');
+    expect(first.rows[0].result.matched_trademarks).toBe(1);
+    // Same columns and eligibility predicate used by listPublicationPipeline().
+    const visible = await db.query(`select id, journal_number, publication_date::text, opposition_deadline::text, status, sub_status
+      from trademarks where id like 'journal-%' and publication_date is not null`);
+    expect(visible.rows).toEqual([{ id: 'journal-exact', journal_number: 'MATCHED', publication_date: '2026-01-31',
+      opposition_deadline: '2026-03-31', status: 'STAGE 1', sub_status: 'Filing' }]);
+    await db.exec(`update journal_registry set source_row=44 where journal_no='MATCHED'`);
+    const retry = await db.query<{ result: { matched_trademarks: number } }>('select run_journal_match() as result');
+    expect(retry.rows[0].result.matched_trademarks).toBe(0);
+    const history = await db.query(`select source_snapshot->>'source_row' as source_row
+      from case_journal_match_history where case_id='journal-exact'`);
+    expect(history.rows).toEqual([{ source_row: '5' }]);
+    await expect(db.query(`update case_journal_match_history set source_snapshot='{}' where case_id='journal-exact'`))
+      .rejects.toThrow(/permission denied|append only/);
+  });
+});
+
+describe('Workflow Studio staff case links', () => {
+  it('requires exact stored identity and admin approval, and never remaps or leaks a different link', async () => {
+    await db.exec(`insert into public.trademarks(id,type,client_code,case_number,application_name,city,sub_status,tm_cpr_number,nice_class,case_type)
+      values('workflow-studio-cms','X','042','001','TEST','TEST','Filing','123-987','30','Trademark')`);
+    const approve = (workflowId: number, clientCode = '042') =>
+      db.query('select public.approve_workflow_studio_link($1,$2,$3,$4,$5,$6,$7,$8)',
+        ['workflow-studio-cms',workflowId,'X',clientCode,'001','30','123987','Source test verified']);
+    await expect(approve(281,'42')).rejects.toThrow('identifiers do not match');
+    await db.exec(`set request.uid='00000000-0000-4000-8000-000000000002'`);
+    try { await expect(approve(281)).rejects.toThrow('Only administrators'); }
+    finally { await db.exec(`set request.uid='00000000-0000-4000-8000-000000000001'`); }
+    await approve(281);
+    await approve(281);
+    await expect(approve(282)).rejects.toThrow('will not be overwritten');
+    const rows = await db.query(`select workflow_record_id::int as record_id, tm_number_norm
+      from workflow_studio_case_links where trademark_id='workflow-studio-cms'`);
+    expect(rows.rows).toEqual([{record_id:281,tm_number_norm:'123987'}]);
   });
 });

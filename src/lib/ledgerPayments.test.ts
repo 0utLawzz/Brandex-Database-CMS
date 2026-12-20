@@ -17,6 +17,7 @@ import {
   createLedgerClient,
   recordLedgerCharge,
   refreshLedgerPaymentsForCase,
+  readCaseLedger,
 } from "./ledgerPayments";
 
 describe("Unified Brandex Client Ledger", () => {
@@ -38,6 +39,7 @@ describe("Unified Brandex Client Ledger", () => {
       trademarkId: "tm-1",
       stage: "S1",
       amount: 15000,
+      requestId: "11111111-1111-4111-8111-111111111111",
       paymentMethod: "bank_transfer",
       bankName: "United Bank Limited (UBL)",
     });
@@ -203,5 +205,35 @@ describe("Unified Brandex Client Ledger", () => {
     expect(resWithoutTm).toBeDefined();
     expect(resWithoutTm).toEqual({});
   });
-});
+  it("reads case payments by the approved CMS ID, not the displayed TM number", async () => {
+    // Construct the explicit chained reads; do not allow any TM-number lookup.
+    const caseEq = vi.fn();
+    const view = { select: vi.fn().mockReturnThis(), eq: caseEq };
+    caseEq.mockReturnValueOnce(view).mockResolvedValueOnce({ data: [{ id: "l-A", client_id: "c-A", cms_trademark_id: "cms-A" }], error: null });
+    const rowView = { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), order: vi.fn() };
+    rowView.order.mockReturnValueOnce(rowView).mockResolvedValueOnce({ error: null, data: [
+      { id: "du1", stage: "S1", entry_type: "charge", amount_due: 15000, voided_at: null },
+      { id: "re1", stage: "S1", entry_type: "receiving", amount_received: 4000, receipt_no: "REC-1", entry_date: "2026-12-21", voided_at: null },
+      { id: "re2", stage: "S1", entry_type: "receiving", amount_received: 5000, receipt_no: "REC-2", voided_at: "2026-12-21" },
+    ] });
+    supabaseMock.from.mockImplementation((table: string) => {
+      if (table === "ledger_cases") return view;
+      if (table === "ledger_entries") return rowView;
+      throw Error("Unexpected lookup: " + table);
+    });
+    const result = await refreshLedgerPaymentsForCase("cms-A", "600123");
+    expect(caseEq).toHaveBeenCalledWith("cms_trademark_id", "cms-A");
+    expect(rowView.eq).toHaveBeenCalledWith("case_id", "l-A");
+    expect(rowView.eq).toHaveBeenCalledWith("client_id", "c-A");
+    expect(result.S1).toMatchObject({ amount_due: 15000, amount_received: 4000, outstanding: 11000, paid: false, receipt_no: "REC-1" });
+  });
 
+  it("does not expose ledger entries when more than one approved link is returned", async () => {
+    const eq = vi.fn();
+    const view = { select: vi.fn().mockReturnThis(), eq };
+    eq.mockReturnValueOnce(view).mockResolvedValueOnce({ data: [{ id: "a" }, { id: "b" }], error: null });
+    supabaseMock.from.mockReturnValue(view);
+    expect(await readCaseLedger("cms-A")).toBeNull();
+    expect(supabaseMock.from).not.toHaveBeenCalledWith("ledger_entries");
+  });
+});

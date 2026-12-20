@@ -4,6 +4,8 @@ import type { TrademarkRecord, TmMatches } from "@/lib/api";
 import { AppShell } from "@/components/layout/AppShell";
 import { formatDateShort, formatDate, formatDateLong, getRelativeAge, getFormDate } from "@/lib/utils";
 import { useState } from "react";
+import { CaseWorkIndex } from "@/components/CaseWorkIndex";
+import { CaseWorkflowStudioLink } from "@/components/CaseWorkflowStudioLink";
 import { useParams, useLocation } from "wouter";
 import {
   ArrowLeft, Edit2, Printer, CheckCircle2, MinusCircle,
@@ -348,25 +350,26 @@ export function RecordView() {
                 <Field label="Assigned Agent" value={record.agent} />
                 <Field label="City" value={record.city} />
                 <Field label="Case Type" value={record.caseType} />
-                <Field label="Client Series" value={record.clientCode} />
+                <Field label="Client Series" value={record.type} />
                 <Field label="Client Code" value={record.clientCode} />
                 <Field label="Case Number" value={record.caseNumber} />
-                <Field label="Applicant Name" value={record.clientName} wide />
+                <Field label="Client Name" value={record.clientName} wide />
               </div>
             </div>
 
             {/* 3. Stage Payments */}
-            <StagePaymentsSection record={record} />
+            <CaseWorkIndex record={record} history={workflowHistory} />
+            <StagePaymentsSection key={record.id} record={record} canEdit={canEdit} />
 
             {/* 4. Workflow History — 4-column stage dashboard */}
-            <WorkflowHistorySection workflowHistory={workflowHistory} />
+            <div id="case-history" className="scroll-mt-20"><WorkflowHistorySection workflowHistory={workflowHistory} /></div>
 
             {/* 4. Case Documents */}
             <CaseEventsSection record={record} canEdit={canEdit} />
-            <StageDocumentsSection
+            <div id="case-documents" className="scroll-mt-20"><CaseWorkflowStudioLink key={record.id} record={record} canEdit={canEdit} /><StageDocumentsSection
               trademarkId={record.id}
               currentStage={record.stage}
-            />
+            /></div>
 
             {/* 5. Document Status / TM Forms */}
             <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">

@@ -27,14 +27,16 @@ interface ReceiptPrintModalProps {
 export function ReceiptPrintModal({ isOpen, onClose, receipt }: ReceiptPrintModalProps) {
   if (!isOpen || !receipt) return null;
 
-  const receiptNumber = receipt.receipt_no || receipt.receiptNo || "BX-REC-ORIGINAL";
+  const receiptNumber = receipt.receipt_no || receipt.receiptNo;
   const caseName = receipt.caseTitle || receipt.appName || "TRADEMARK CASE";
-  const amount = Number(receipt.amount || 0);
-  const date = receipt.entry_date || receipt.entryDate || new Date().toISOString().slice(0, 10);
-  const stage = receipt.stage || "S1";
-  const method = receipt.payment_method || receipt.paymentMethod || "Bank Transfer";
-  const bank = receipt.bank_name || receipt.bankName || "Brandex Bank Account";
+  const amount = Number(receipt.amount);
+  const date = receipt.entry_date || receipt.entryDate;
+  const stage = receipt.stage || "Unallocated";
+  const method = receipt.payment_method || receipt.paymentMethod || "Not recorded";
+  const bank = receipt.bank_name || receipt.bankName || "Not recorded";
   const ref = receipt.cheque_no || receipt.chequeNo || "";
+
+  if (!receiptNumber || !date || !Number.isFinite(amount) || amount <= 0) return null;
 
   const handlePrint = () => {
     window.print();
@@ -120,7 +122,7 @@ export function ReceiptPrintModal({ isOpen, onClose, receipt }: ReceiptPrintModa
                   ? "Stage 2 (Assignment & Hearing)"
                   : stage === "S3"
                   ? "Stage 3 (Publication & Opposition)"
-                  : "Stage 4 (Certificate Dispatch)"}
+                  : stage === "S4" ? "Stage 4 (Certificate Dispatch)" : "Not allocated to a stage"}
               </span>
             </div>
           </div>

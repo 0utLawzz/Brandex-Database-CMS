@@ -159,47 +159,40 @@ export async function getLedgerStagePayments(tmNumbers: Array<string | null | un
   return result;
 }
 
-export async function refreshLedgerPaymentsForCase(
-  caseId: string,
-  tmNumber?: string | null
-): Promise<Partial<Record<StageKey, LedgerStagePayment>>> {
-  const tm = normalizeTmDigits(tmNumber);
-  if (tm) {
-    const payments = await getLedgerStagePayments([tm]);
-    return payments[tm] ?? {};
-  }
-
-  const linkedCase = await getApprovedLedgerCase(caseId);
-  if (!linkedCase) return {};
-
-  const { data: entries, error } = await supabase
-    .from("ledger_entries")
-    .select("*")
-    .eq("case_id", linkedCase.id)
-    .is("voided_at", null);
-  if (error) throw new Error(`Could not read consolidated Ledger entries: ${error.message}`);
-  const rows = (entries ?? []) as ClientLedgerEntry[];
-  return {
-    S1: summarizeStage(rows, "S1"),
-    S2: summarizeStage(rows, "S2"),
-    S3: summarizeStage(rows, "S3"),
-    S4: summarizeStage(rows, "S4"),
-  };
-}
-
-/** Fetch entries for a CMS trademark only when one approved Ledger link exists. */
-export async function getClientLedgerEntries(trademarkId: string): Promise<ClientLedgerEntry[]> {
+export async function readCaseLedger(trademarkId: string) {
   const linkedCase = await getApprovedLedgerCase(trademarkId);
-  if (!linkedCase) return [];
+  if (!linkedCase) return null;
 
   const { data, error } = await supabase
     .from("ledger_entries")
     .select("*")
     .eq("case_id", linkedCase.id)
+    .eq("client_id", linkedCase.client_id)
     .order("entry_date", { ascending: false })
     .order("created_at", { ascending: false });
   if (error) throw new Error(`Could not read consolidated Ledger entries: ${error.message}`);
-  return (data as ClientLedgerEntry[]) ?? [];
+  const entries = (data as ClientLedgerEntry[]) ?? [];
+  return {
+    entries,
+    stages: {
+      S1: summarizeStage(entries, "S1"),
+      S2: summarizeStage(entries, "S2"),
+      S3: summarizeStage(entries, "S3"),
+      S4: summarizeStage(entries, "S4"),
+    },
+  };
+}
+
+/** Scope case screens and workflow gates by the persistent CMS id, even after a TM is assigned. */
+export async function refreshLedgerPaymentsForCase(
+  caseId: string,
+  _tmNumber?: string | null
+): Promise<Partial<Record<StageKey, LedgerStagePayment>>> {
+  return (await readCaseLedger(caseId))?.stages ?? {};
+}
+
+export async function getClientLedgerEntries(trademarkId: string): Promise<ClientLedgerEntry[]> {
+  return (await readCaseLedger(trademarkId))?.entries ?? [];
 }
 
 export type RecordReceiptParams = {
@@ -210,8 +203,7 @@ export type RecordReceiptParams = {
   paymentMethod?: "cash" | "bank_transfer" | "cheque" | "online" | "other";
   bankName?: string;
   chequeNo?: string;
-  receiptNo?: string;
-  requestId?: string;
+  requestId: string;
   details?: string;
   notes?: string;
 };
@@ -226,10 +218,10 @@ export async function recordClientReceipt(params: RecordReceiptParams) {
     p_payment_method: params.paymentMethod || "cash",
     p_bank_name: params.paymentMethod === "cash" ? "Cash" : params.bankName || null,
     p_cheque_no: params.chequeNo || null,
-    p_receipt_no: params.receiptNo || null,
+    p_receipt_no: null,
     p_details: params.details || null,
     p_notes: params.notes || null,
-    p_request_id: params.requestId || null,
+    p_request_id: params.requestId,
   });
   if (error) throw new Error(`Failed to record receipt: ${error.message}`);
   return data;

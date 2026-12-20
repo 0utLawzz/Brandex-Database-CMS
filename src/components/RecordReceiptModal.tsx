@@ -69,11 +69,16 @@ export function RecordReceiptModal({
   const mutation = useMutation({
     mutationFn: (params: RecordReceiptParams) => recordClientReceipt(params),
     onSuccess: (receiptData) => {
+      if (receiptData?.voided_at) {
+        setErrorMsg("This request belongs to a voided receipt. No new receipt was recorded.");
+        return;
+      }
       queryClient.invalidateQueries({ queryKey: ["payments-case-page"] });
       queryClient.invalidateQueries({ queryKey: ["payments-ledger-status"] });
       queryClient.invalidateQueries({ queryKey: ["trademark", trademarkId] });
       queryClient.invalidateQueries({ queryKey: ["client-ledger-entries", trademarkId] });
       queryClient.invalidateQueries({ queryKey: ["ledger-payment-status"] });
+      queryClient.invalidateQueries({ queryKey: ["workflow-ledger-payment-status", trademarkId] });
       if (onReceiptRecorded) {
         onReceiptRecorded({
           ...receiptData,
@@ -110,7 +115,7 @@ export function RecordReceiptModal({
     e.preventDefault();
     setErrorMsg(null);
     const numAmount = Number(amount);
-    if (!numAmount || numAmount <= 0) {
+    if (!Number.isFinite(numAmount) || numAmount <= 0 || !requestId || mutation.isPending) {
       setErrorMsg("Please enter a valid receipt amount in PKR (greater than zero).");
       return;
     }

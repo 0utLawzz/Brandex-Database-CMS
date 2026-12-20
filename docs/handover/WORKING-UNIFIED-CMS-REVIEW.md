@@ -1,0 +1,12 @@
+# Working Unified CMS review branch
+
+This branch extends the existing authenticated production Database CMS repository's record view, not the standalone HTML pilot or Handover wrapper. The app continues to use the existing workflow status, legal events, assignment, publication, documents, permissions, and printing code. The case overview adds recorded processing time and links to those real sections.
+
+## Boundaries
+- Ledger case displays by the explicitly approved CMS ID, never by a possibly stale TM number. A receipt reprint reads an individual saved entry: no generated ID, inferred amount, or invented date/bank. Case-stage receipt RPC requires an idempotency key and active outstanding balance. It does not replace the separate unallocated payment path. Approval, status progression and agent accounting are unchanged.
+- Journal still uses the existing registry and publication pages. It matches normalized TM and exact numeric class, skips ambiguous newest-day matches, and preserves an append-only evidence row. Matching does not change sub-stage or acknowledge a legal step.
+- Workflow keeps its own authentication and applicant data. An admin can independently verify both records and link the source ID with exact case identifiers; the link opens the existing Doc Studio TM-1/TM-48 route on that saved ID, without public review, autoprint, or applicant data in the URL. No guessed matching or cross-app service key. Stage documents can continue to be saved through the existing authenticated CMS uploader. This is a handoff, not automatic packet generation or storage in CMS.
+- The report preserves the real CMS Print A4 letterhead and case view. Client name is not relabeled as applicant, and processing time comes only from workflow events. No legal SLA or unconfirmed date is introduced.
+- Enable `VITE_ENABLE_WORKFLOW_STUDIO_LINKS=true` only on the isolated test preview after applying the verified link migration to the test database. There are no seeded links, no changes to existing records, and no production migration, promotion or merged code from this branch.
+
+The release is not complete until authenticated end-to-end run against the designated isolated tenant includes case lookup, a real ledger charge/partial payments, an exact approved Workflow link and document preview, a journal match, and Print A4. Tests use generated fixtures and no real client data. Verify trusted identity mapping and Test/Production separation before importing anything.
