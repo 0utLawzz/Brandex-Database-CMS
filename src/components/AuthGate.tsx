@@ -28,7 +28,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#F5F7FA] grid place-items-center font-mono text-sm font-bold text-[#53657A]">
+      <main className="min-h-screen bg-[#F0E8D0] grid place-items-center font-mono text-sm font-medium uppercase tracking-widest text-[#59554C]">
         LOADING SECURE WORKSPACE…
       </main>
     );
@@ -45,23 +45,20 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     };
 
     return (
-      <main className="min-h-screen bg-[#F5F7FA] bg-dot-grid grid place-items-center p-6">
-        <form
-          onSubmit={signIn}
-          className="w-full max-w-md rounded-xl border border-[#C7D2DF] bg-white p-6 sm:p-8 shadow-[0_8px_28px_rgba(41,58,80,0.10)]"
-        >
+      <main className="min-h-screen bg-[#F0E8D0] bg-dot-grid grid place-items-center p-6">
+        <form onSubmit={signIn} className="w-full max-w-md bx-card p-6 sm:p-8">
           <img
             src="/branding/brandex-logo-14.png"
             alt="Brandex Law Associates"
-            className="mx-auto mb-5 h-32 w-32 object-contain sm:h-40 sm:w-40"
+            className="mx-auto mb-5 h-36 w-36 object-contain sm:h-44 sm:w-44"
           />
-          <h1 className="font-sans text-2xl font-bold tracking-tight text-[#293A50]">
-            Staff Sign In
+          <h1 className="bx-display text-4xl tracking-wider text-[#0C0C0C]">
+            STAFF SIGN IN
           </h1>
-          <p className="font-mono text-xs text-[#53657A] mt-1 mb-6">
-            Brandex Trademark Registry
+          <p className="bx-label text-xs text-[#59554C] mt-1 mb-6">
+            Brandex Trademark &amp; IP Registry
           </p>
-          <label className="mb-1.5 block font-sans text-xs font-semibold text-[#293A50]">
+          <label className="bx-label mb-1.5 block text-xs text-[#0C0C0C]">
             Email
           </label>
           <input
@@ -69,9 +66,9 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mb-4 h-11 w-full rounded-lg border border-[#C7D2DF] bg-white px-3.5 font-sans text-sm text-[#293A50] focus:border-[#C63D33] focus:outline-none focus:ring-2 focus:ring-[#C63D33]/20"
+            className="bx-input mb-4 h-11 w-full px-3.5 font-sans text-sm"
           />
-          <label className="mb-1.5 block font-sans text-xs font-semibold text-[#293A50]">
+          <label className="bx-label mb-1.5 block text-xs text-[#0C0C0C]">
             Password
           </label>
           <input
@@ -79,16 +76,16 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="h-11 w-full rounded-lg border border-[#C7D2DF] bg-white px-3.5 font-sans text-sm text-[#293A50] focus:border-[#C63D33] focus:outline-none focus:ring-2 focus:ring-[#C63D33]/20"
+            className="bx-input h-11 w-full px-3.5 font-sans text-sm"
           />
           {error && (
-            <p className="mt-3 font-sans text-xs font-semibold text-[#C63D33]">
+            <div className="bx-alert-error mt-4 px-3 py-2 font-mono text-xs font-medium">
               {error}
-            </p>
+            </div>
           )}
           <button
             disabled={submitting}
-            className="mt-6 h-11 w-full rounded-lg bg-[#C63D33] hover:bg-[#A82F28] font-sans text-sm font-semibold text-white shadow-[0_2px_8px_rgba(198,61,51,0.22)] transition-colors disabled:opacity-50 cursor-pointer"
+            className="bx-btn bx-btn-primary mt-6 h-11 w-full text-xs"
           >
             {submitting ? "Signing in…" : "Sign In"}
           </button>

@@ -69,8 +69,8 @@ interface RecordModalProps {
 
 function FieldLabel({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="block font-mono text-sm font-bold uppercase tracking-widest text-[#53657A] mb-1.5">
-      {children}{required && <span className="text-[#C63D33] ml-0.5">*</span>}
+    <label className="block font-mono text-sm font-bold uppercase tracking-widest text-[#59554C] mb-1.5">
+      {children}{required && <span className="text-[#C94A00] ml-0.5">*</span>}
     </label>
   );
 }
@@ -79,7 +79,7 @@ function FormInput({ className = "", ...props }: React.InputHTMLAttributes<HTMLI
   return (
     <input
       {...props}
-      className={`w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33] focus:outline-offset-0 disabled:opacity-40 disabled:bg-[#EAF0F5] ${className}`}
+      className={`w-full h-10 px-3 bg-white border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00] focus:outline-offset-0 disabled:opacity-40 disabled:bg-[#E8DFC7] ${className}`}
     />
   );
 }
@@ -88,7 +88,7 @@ function FormSelect({ children, className = "", ...props }: React.SelectHTMLAttr
   return (
     <select
       {...props}
-      className={`w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33] focus:outline-offset-0 disabled:opacity-40 disabled:bg-[#EAF0F5] ${className}`}
+      className={`w-full h-10 px-3 bg-white border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00] focus:outline-offset-0 disabled:opacity-40 disabled:bg-[#E8DFC7] ${className}`}
     >
       {children}
     </select>
@@ -98,8 +98,8 @@ function FormSelect({ children, className = "", ...props }: React.SelectHTMLAttr
 function SectionHead({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-2 mb-4">
-      <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#293A50]">{title}</div>
-      <div className="flex-1 h-0.5 bg-[#293A50]/10" />
+      <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#0C0C0C]">{title}</div>
+      <div className="flex-1 h-0.5 bg-[#0C0C0C]/10" />
     </div>
   );
 }
@@ -386,36 +386,36 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
   }, [trademark]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 animate-in fade-in duration-150">
-      <div className="relative w-full max-w-3xl max-h-full bg-[#F5F7FA] border border-[#C7D2DF] flex flex-col shadow-none overflow-hidden animate-in slide-in-from-bottom-4 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0C0C0C]/72 animate-in fade-in duration-150">
+      <div className="relative w-full max-w-3xl max-h-full bg-[#F0E8D0] border border-[#0C0C0C] flex flex-col shadow-none overflow-hidden animate-in slide-in-from-bottom-4 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#293A50] text-[#F5F7FA] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#0C0C0C] text-[#F0E8D0] shrink-0">
           <div>
             <div className="font-sans font-bold text-2xl uppercase tracking-widest leading-none">
               {creating ? "ADD RECORD" : "EDIT RECORD"}
             </div>
             {!creating && trademark && (
-              <div className="font-mono text-sm text-[#C7D2DF] uppercase tracking-widest mt-1">
+              <div className="font-mono text-sm text-[#0C0C0C] uppercase tracking-widest mt-1">
                 {trademark.caseNumber || trademark.id} · SECURE DATASHEET
               </div>
             )}
           </div>
-          <button onClick={onClose} disabled={isPending} className="text-[#C7D2DF] hover:text-white transition-colors">
+          <button onClick={onClose} disabled={isPending} className="text-[#0C0C0C] hover:text-white transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
         {!creating && isLoading ? (
-          <div className="flex-1 flex items-center justify-center p-12 font-mono font-bold text-[#53657A] animate-pulse">
+          <div className="flex-1 flex items-center justify-center p-12 font-mono font-bold text-[#59554C] animate-pulse">
             LOADING SECURE RECORD…
           </div>
         ) : (
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col flex-1 overflow-hidden">
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
               {isViewer && (
-                <div className="p-3 bg-[#F5EFE6] border-2 border-[#805D33] flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-[#C63D33] shrink-0" />
-                  <span className="font-mono text-sm font-bold text-[#C63D33] uppercase">
+                <div className="p-3 bg-[#FBF1C7] border-2 border-[#D4A800] flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#C94A00] shrink-0" />
+                  <span className="font-mono text-sm font-bold text-[#C94A00] uppercase">
                     VIEWER MODE: You have read-only access. Saving or deleting records is restricted.
                   </span>
                 </div>
@@ -429,7 +429,7 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                     <FieldLabel required>DATE</FieldLabel>
                     <FormInput type="date" {...form.register("date")} />
                     {form.formState.errors.date && (
-                      <p className="mt-1 text-sm font-mono text-[#C63D33]">{form.formState.errors.date.message}</p>
+                      <p className="mt-1 text-sm font-mono text-[#C94A00]">{form.formState.errors.date.message}</p>
                     )}
                   </div>
                   <div>
@@ -446,14 +446,14 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                       onChange={handleClientCodeChange}
                     />
                     {form.formState.errors.clientCode && (
-                      <p className="mt-1 text-sm font-mono text-[#C63D33]">{form.formState.errors.clientCode.message}</p>
+                      <p className="mt-1 text-sm font-mono text-[#C94A00]">{form.formState.errors.clientCode.message}</p>
                     )}
                   </div>
                   <div>
                     <FieldLabel required>CASE NUMBER</FieldLabel>
                     <FormInput placeholder="e.g. 001" {...form.register("caseNumber")} />
                     {form.formState.errors.caseNumber && (
-                      <p className="mt-1 text-sm font-mono text-[#C63D33]">{form.formState.errors.caseNumber.message}</p>
+                      <p className="mt-1 text-sm font-mono text-[#C94A00]">{form.formState.errors.caseNumber.message}</p>
                     )}
                   </div>
                 </div>
@@ -473,7 +473,7 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                     <FieldLabel required>APPLICATION NAME</FieldLabel>
                     <FormInput placeholder="Trademark / Application name" {...form.register("appName")} />
                     {form.formState.errors.appName && (
-                      <p className="mt-1 text-sm font-mono text-[#C63D33]">{form.formState.errors.appName.message}</p>
+                      <p className="mt-1 text-sm font-mono text-[#C94A00]">{form.formState.errors.appName.message}</p>
                     )}
                   </div>
                   <div>
@@ -531,19 +531,19 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                   <div
                     className={`mt-3 p-3 border-2 flex items-center justify-between ${
                       isStage2Paid
-                        ? "bg-[#E7F2EF] border-[#0F766E]"
-                        : "bg-[#F5EFE6] border-[#805D33]"
+                        ? "bg-[#E5F3EE] border-[#0D9970]"
+                        : "bg-[#FBF1C7] border-[#D4A800]"
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       {isStage2Paid ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0D9970] shrink-0" />
                       ) : (
-                        <AlertCircle className="w-4 h-4 text-[#805D33] shrink-0" />
+                        <AlertCircle className="w-4 h-4 text-[#8B6914] shrink-0" />
                       )}
                       <span
                         className={`font-mono text-sm font-bold ${
-                          isStage2Paid ? "text-[#0F766E]" : "text-[#C63D33]"
+                          isStage2Paid ? "text-[#0D9970]" : "text-[#C94A00]"
                         }`}
                       >
                         {isStage2Paid
@@ -551,7 +551,7 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                           : "Stage 2 payment is not cleared yet."}
                       </span>
                     </div>
-                    <span className="font-mono text-sm font-bold text-[#805D33] border border-[#805D33] px-1.5 py-0.5 bg-white shrink-0">
+                    <span className="font-mono text-sm font-bold text-[#8B6914] border border-[#D4A800] px-1.5 py-0.5 bg-white shrink-0">
                       MANUAL — NOT VERIFIED
                     </span>
                   </div>
@@ -608,14 +608,14 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                       {...form.register("notes")}
                       rows={3}
                       placeholder="Enter any notes here..."
-                      className="w-full p-3 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33] focus:outline-offset-0 resize-none"
+                      className="w-full p-3 bg-white border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00] focus:outline-offset-0 resize-none"
                     />
                   </div>
 
                   {/* Image Upload / Preview */}
                   <div>
                     <FieldLabel>TRADEMARK IMAGE</FieldLabel>
-                    <div className="border border-[#C7D2DF] bg-white p-4 space-y-3">
+                    <div className="border border-[#0C0C0C] bg-white p-4 space-y-3">
                       {/* Hidden File Input */}
                       <input
                         type="file"
@@ -630,7 +630,7 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           disabled={uploading}
-                          className="flex items-center gap-2 px-4 h-10 bg-[#293A50] text-[#F5F7FA] border border-[#C7D2DF] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C63D33] hover:border-[#C63D33] hover:text-white transition-colors disabled:opacity-50"
+                          className="flex items-center gap-2 px-4 h-10 bg-[#0C0C0C] text-[#F0E8D0] border border-[#0C0C0C] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C94A00] hover:border-[#C94A00] hover:text-white transition-colors disabled:opacity-50"
                         >
                           <UploadCloud className="w-4 h-4" />
                           {uploading ? "UPLOADING…" : watchImage ? "REPLACE IMAGE" : "BROWSE / UPLOAD IMAGE"}
@@ -640,7 +640,7 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                           <button
                             type="button"
                             onClick={() => { form.setValue("image", ""); setImagePreview(""); }}
-                            className="px-3 h-10 border-2 border-[#C63D33] text-[#C63D33] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C63D33] hover:text-white transition-colors"
+                            className="px-3 h-10 border-2 border-[#C94A00] text-[#C94A00] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C94A00] hover:text-white transition-colors"
                           >
                             REMOVE IMAGE
                           </button>
@@ -650,13 +650,13 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                       {/* Upload Progress Bar */}
                       {uploading && (
                         <div className="space-y-1">
-                          <div className="flex justify-between font-mono text-sm text-[#53657A]">
+                          <div className="flex justify-between font-mono text-sm text-[#59554C]">
                             <span>Uploading to secure storage…</span>
                             <span>{uploadProgress}%</span>
                           </div>
-                          <div className="w-full h-2 bg-[#EAF0F5] border border-[#293A50] overflow-hidden">
+                          <div className="w-full h-2 bg-[#E8DFC7] border border-[#0C0C0C] overflow-hidden">
                             <div
-                              className="h-full bg-[#C63D33] transition-all duration-300"
+                              className="h-full bg-[#C94A00] transition-all duration-300"
                               style={{ width: `${uploadProgress}%` }}
                             />
                           </div>
@@ -665,10 +665,10 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
 
                       {/* Thumbnail Preview */}
                       {watchImage && (
-                        <div className="flex items-center gap-4 pt-2 border-t border-[#C7D2DF]/70">
+                        <div className="flex items-center gap-4 pt-2 border-t border-[#0C0C0C]/20">
                           <div
                             onClick={() => setPreviewModalOpen(true)}
-                            className="w-16 h-16 border border-[#C7D2DF] bg-[#F5F7FA] flex items-center justify-center cursor-pointer hover:border-[#C63D33] overflow-hidden"
+                            className="w-16 h-16 border border-[#0C0C0C] bg-[#F0E8D0] flex items-center justify-center cursor-pointer hover:border-[#C94A00] overflow-hidden"
                             title="Click to enlarge"
                           >
                             <img
@@ -681,13 +681,13 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                             />
                           </div>
                           <div className="flex flex-col gap-1 font-mono text-sm">
-                            <div className="flex items-center gap-1.5 text-[#0F766E] font-bold text-sm uppercase">
+                            <div className="flex items-center gap-1.5 text-[#0D9970] font-bold text-sm uppercase">
                               <CheckCircle2 className="w-3.5 h-3.5" /> Image Attached
                             </div>
                             <button
                               type="button"
                               onClick={() => setPreviewModalOpen(true)}
-                              className="flex items-center gap-1 text-[#C63D33] text-sm font-bold hover:underline"
+                              className="flex items-center gap-1 text-[#C94A00] text-sm font-bold hover:underline"
                             >
                               <Eye className="w-3.5 h-3.5" /> View Large Preview
                             </button>
@@ -709,14 +709,14 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                 onClick={() => setPreviewModalOpen(false)}
               >
                 <div
-                  className="relative max-w-3xl max-h-[85vh] bg-[#F5F7FA] border-4 border-[#293A50] shadow-none overflow-hidden"
+                  className="relative max-w-3xl max-h-[85vh] bg-[#F0E8D0] border-4 border-[#0C0C0C] shadow-none overflow-hidden"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="flex items-center justify-between px-4 py-2 bg-[#293A50] text-[#F5F7FA]">
+                  <div className="flex items-center justify-between px-4 py-2 bg-[#0C0C0C] text-[#F0E8D0]">
                     <span className="font-mono font-bold text-sm uppercase tracking-widest">Image Preview</span>
                     <button
                       onClick={() => setPreviewModalOpen(false)}
-                      className="font-mono text-sm text-[#C7D2DF] hover:text-white"
+                      className="font-mono text-sm text-[#0C0C0C] hover:text-white"
                     >
                       ✕ CLOSE
                     </button>
@@ -731,13 +731,13 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
             )}
 
             {/* Footer */}
-            <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[#EAF0F5] border-t border-[#C7D2DF]">
+            <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[#E8DFC7] border-t border-[#0C0C0C]">
               {!creating && !isViewer ? (
                 <button
                   type="button"
                   onClick={handleDelete}
                   disabled={deleteMutation.isPending || isPending}
-                  className="flex items-center gap-2 bg-white text-[#C63D33] border-2 border-[#C63D33] px-4 h-10 font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C63D33] hover:text-white transition-colors disabled:opacity-50"
+                  className="flex items-center gap-2 bg-white text-[#C94A00] border-2 border-[#C94A00] px-4 h-10 font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C94A00] hover:text-white transition-colors disabled:opacity-50"
                 >
                   <Trash2 className="w-4 h-4" /> DELETE
                 </button>
@@ -747,14 +747,14 @@ export function RecordModal({ recordId, isNew: forceNew, onClose, onSaved }: Rec
                   type="button"
                   onClick={onClose}
                   disabled={isPending}
-                  className="px-5 h-10 bg-white border border-[#C7D2DF] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors disabled:opacity-50"
+                  className="px-5 h-10 bg-white border border-[#0C0C0C] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors disabled:opacity-50"
                 >
                   CANCEL
                 </button>
                 <button
                   type="submit"
                   disabled={isPending || isViewer}
-                  className="flex items-center gap-2 bg-[#C63D33] text-white border-2 border-[#C63D33] px-6 h-10 font-mono font-bold text-sm uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50"
+                  className="flex items-center gap-2 bg-[#C94A00] text-white border-2 border-[#C94A00] px-6 h-10 font-mono font-bold text-sm uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50"
                   title={isViewer ? "Admin role required" : undefined}
                 >
                   <Save className="w-4 h-4" />

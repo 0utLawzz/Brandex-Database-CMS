@@ -130,18 +130,18 @@ export function RecordReceiptModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-xl bg-[#FFFFFF] border-[3px] border-[#293A50] shadow-[0_2px_10px_rgba(41,58,80,0.07)] overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C0C0C]/72">
+      <div className="w-full max-w-xl bg-[#FAF6EE] rounded-[6px] border-[3px] border-[#0C0C0C] shadow-[8px_8px_0_#0C0C0C] overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="bg-[#293A50] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between border-b border-[#C7D2DF]">
-          <div className="flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-[#805D33]">
-            <CreditCard className="w-4 h-4 text-[#0F766E]" />
+        <div className="bg-[#0C0C0C] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between border-b border-[#0C0C0C]">
+          <div className="flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-[#8B6914]">
+            <CreditCard className="w-4 h-4 text-[#0D9970]" />
             <span>RECORD CLIENT RECEIPT (LEDGER)</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-[#6F8095] hover:text-white p-1 cursor-pointer transition-colors"
+            className="text-[#59554C] hover:text-white p-1 cursor-pointer transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -150,21 +150,21 @@ export function RecordReceiptModal({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
           {/* Case Context Card */}
-          <div className="border border-[#C7D2DF] bg-[#EAF0F5] p-3 font-mono text-xs space-y-1">
-            <div className="text-[10px] uppercase font-bold text-[#53657A]">Case Account</div>
-            <div className="font-sans font-bold text-base text-[#293A50] truncate uppercase">
+          <div className="border border-[#0C0C0C] bg-[#E8DFC7] p-3 font-mono text-xs space-y-1">
+            <div className="text-[10px] uppercase font-bold text-[#59554C]">Case Account</div>
+            <div className="font-sans font-bold text-base text-[#0C0C0C] truncate uppercase">
               {caseTitle}
             </div>
-            <div className="text-[#344C68]">
+            <div className="text-[#1C1C1C]">
               {clientCode ? `CLIENT: ${clientCode}` : "NO CLIENT CODE"} &middot; {tmNumber ? `TM NO: ${tmNumber}` : "PENDING TM NUMBER"}
             </div>
           </div>
 
           {errorMsg && (
-            <div className="p-3 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-xs font-bold">
+            <div className="p-3 border-2 border-[#C94A00] bg-[#FEE2E2] text-[#C94A00] font-mono text-xs font-bold">
               {errorMsg}
               {errorMsg.includes("no approved Ledger link") && (
-                <a href="/payments" className="mt-3 inline-block border border-[#C7D2DF] bg-white px-3 py-2 text-[#293A50] underline">
+                <a href="/payments" className="mt-3 inline-block border border-[#0C0C0C] bg-white px-3 py-2 text-[#0C0C0C] underline">
                   Open Client Ledger Payments
                 </a>
               )}
@@ -174,7 +174,7 @@ export function RecordReceiptModal({
           {/* Stage & Amount */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+              <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
                 Target Stage
               </label>
               <select
@@ -184,7 +184,7 @@ export function RecordReceiptModal({
                   setStage(s);
                   setDetails(`${STAGE_NAMES[s]} receipt for ${caseTitle}`);
                 }}
-                className="w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none"
+                className="w-full h-10 px-3 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#0C0C0C] focus:outline-none"
               >
                 <option value="S1">STAGE 1: FILING & EXAM</option>
                 <option value="S2">STAGE 2: ASSIGN & HEARING</option>
@@ -194,7 +194,7 @@ export function RecordReceiptModal({
             </div>
 
             <div>
-              <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+              <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
                 Amount Received (PKR) *
               </label>
               <div className="relative">
@@ -206,9 +206,9 @@ export function RecordReceiptModal({
                   placeholder="e.g. 15000"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value ? Number(e.target.value) : "")}
-                  className="w-full h-10 px-3 pr-12 bg-white border border-[#C7D2DF] font-mono text-sm font-bold shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none"
+                  className="w-full h-10 px-3 pr-12 bg-white border-2 border-[#0C0C0C] font-mono text-sm font-bold shadow-[3px_3px_0_#0C0C0C] focus:outline-none"
                 />
-                <span className="absolute right-3 top-2.5 font-mono text-xs font-bold text-[#53657A]">
+                <span className="absolute right-3 top-2.5 font-mono text-xs font-bold text-[#59554C]">
                   PKR
                 </span>
               </div>
@@ -218,7 +218,7 @@ export function RecordReceiptModal({
           {/* Date & Receipt No */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+              <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
                 Receipt Date
               </label>
               <input
@@ -226,12 +226,12 @@ export function RecordReceiptModal({
                 required
                 value={entryDate}
                 onChange={(e) => setEntryDate(e.target.value)}
-                className="w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-xs font-bold shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none"
+                className="w-full h-10 px-3 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold shadow-[3px_3px_0_#0C0C0C] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+              <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
                 Receipt Serial / No.
               </label>
               <input
@@ -239,7 +239,7 @@ export function RecordReceiptModal({
                 placeholder="Generated when receipt is posted"
                 value={receiptNo || "Generated when posted"}
                 readOnly
-                className="w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-xs font-bold shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none uppercase"
+                className="w-full h-10 px-3 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold shadow-[3px_3px_0_#0C0C0C] focus:outline-none uppercase"
               />
             </div>
           </div>
@@ -247,13 +247,13 @@ export function RecordReceiptModal({
           {/* Payment Method & Bank */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+              <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
                 Payment Channel
               </label>
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value as any)}
-                className="w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none"
+                className="w-full h-10 px-3 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#0C0C0C] focus:outline-none"
               >
                 <option value="bank_transfer">BANK TRANSFER / WIRE</option>
                 <option value="cash">CASH AT COUNTER</option>
@@ -264,14 +264,14 @@ export function RecordReceiptModal({
             </div>
 
             <div>
-              <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+              <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
                 Account / Bank Deposited
               </label>
               <select
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
                 disabled={paymentMethod === "cash"}
-                className="w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none disabled:opacity-50"
+                className="w-full h-10 px-3 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#0C0C0C] focus:outline-none disabled:opacity-50"
               >
                 {BANK_CHOICES.map((b) => (
                   <option key={b.name} value={b.name}>
@@ -284,7 +284,7 @@ export function RecordReceiptModal({
 
           {/* Cheque or Transaction Reference */}
           <div>
-            <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+            <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
               Bank Ref / Cheque No. / Transaction ID (Optional)
             </label>
             <input
@@ -292,13 +292,13 @@ export function RecordReceiptModal({
               placeholder="e.g. UBL-TRX-839210 or Cheque # 449201"
               value={chequeNo}
               onChange={(e) => setChequeNo(e.target.value)}
-              className="w-full h-10 px-3 bg-white border border-[#C7D2DF] font-mono text-xs font-bold shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none uppercase"
+              className="w-full h-10 px-3 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold shadow-[3px_3px_0_#0C0C0C] focus:outline-none uppercase"
             />
           </div>
 
           {/* Notes */}
           <div>
-            <label className="block font-mono text-xs font-bold uppercase text-[#293A50] mb-1">
+            <label className="block font-mono text-xs font-bold uppercase text-[#0C0C0C] mb-1">
               Accounting Notes (Optional)
             </label>
             <textarea
@@ -306,24 +306,24 @@ export function RecordReceiptModal({
               placeholder="e.g. Received via client representative, includes IPO official fee."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full p-2.5 bg-white border border-[#C7D2DF] font-mono text-xs shadow-[0_2px_10px_rgba(41,58,80,0.07)] focus:outline-none"
+              className="w-full p-2.5 bg-white border-2 border-[#0C0C0C] font-mono text-xs shadow-[3px_3px_0_#0C0C0C] focus:outline-none"
             />
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-3 border-t border-[#C7D2DF] flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#0C0C0C] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={mutation.isPending}
-              className="px-4 py-2 bg-white border border-[#C7D2DF] font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#EAF0F5]"
+              className="px-4 py-2 bg-white border-2 border-[#0C0C0C] font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#0C0C0C] hover:bg-[#E8DFC7]"
             >
               CANCEL
             </button>
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="px-5 py-2 bg-[#0F766E] text-white border border-[#C7D2DF] font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:brightness-110 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2 bg-[#0D9970] text-white border-2 border-[#0C0C0C] font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#0C0C0C] hover:brightness-110 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
               {mutation.isPending ? "POSTING RECEIPT…" : "POST RECEIPT & UNLOCK STAGE"}

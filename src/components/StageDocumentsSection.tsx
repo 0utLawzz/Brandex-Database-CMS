@@ -21,10 +21,10 @@ interface StageDocumentsSectionProps {
 }
 
 const STAGE_COLORS: Record<string, { bg: string; text: string }> = {
-  "STAGE 1": { bg: "bg-[#0F766E]", text: "text-white" },
-  "STAGE 2": { bg: "bg-[#805D33]", text: "text-white" },
-  "STAGE 3": { bg: "bg-[#C63D33]", text: "text-white" },
-  "STAGE 4": { bg: "bg-[#0F766E]", text: "text-white" },
+  "STAGE 1": { bg: "bg-[#0D9970]", text: "text-white" },
+  "STAGE 2": { bg: "bg-[#D4A800]", text: "text-[#0C0C0C]" },
+  "STAGE 3": { bg: "bg-[#C94A00]", text: "text-white" },
+  "STAGE 4": { bg: "bg-[#0D9970]", text: "text-white" },
 };
 
 function formatBytes(bytes: number): string {
@@ -203,13 +203,13 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
   const activeStageWorkflow = STAGE_DOCUMENT_WORKFLOW.find((s) => s.stage === targetStage);
 
   return (
-    <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+    <div className="print-avoid-break border border-[#0C0C0C] bg-white shadow-none print:shadow-none">
       {/* Section Header */}
-      <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
-        <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
-          <FolderArchive className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
+      <div className="px-4 py-3 border-b border-[#0C0C0C] bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
+        <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
+          <FolderArchive className="w-4 h-4 text-[#C94A00] print:w-3.5 print:h-3.5" />
           <span>Case Documents</span>
-          <span className="font-mono text-sm print:text-[8px] font-bold px-2 py-0.5 border border-[#293A50]/40 bg-white text-[#293A50] ml-1">
+          <span className="font-mono text-sm print:text-[8px] font-bold px-2 py-0.5 border border-[#0C0C0C]/40 bg-white text-[#0C0C0C] ml-1">
             {documents.length} {documents.length === 1 ? "FILE" : "FILES"}
           </span>
         </div>
@@ -218,7 +218,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
           <button
             type="button"
             onClick={() => openModal()}
-            className="print:hidden flex items-center gap-1.5 px-3 py-1.5 bg-[#0F766E] text-white font-mono text-sm font-bold uppercase border border-[#C7D2DF] shadow-none hover:brightness-110 active:translate-x-[1px] active:translate-y-[1px] transition-all"
+            className="print:hidden flex items-center gap-1.5 px-3 py-1.5 bg-[#0D9970] text-white font-mono text-sm font-bold uppercase border border-[#0C0C0C] shadow-none hover:brightness-110 active:translate-x-[1px] active:translate-y-[1px] transition-all"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Document</span>
@@ -230,7 +230,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
 
       {/* Section Success Banner */}
       {sectionSuccess && (
-        <div className="p-2.5 border-2 border-[#0F766E] bg-[#E7F2EF] text-[#0F766E] font-mono text-sm flex items-center justify-between gap-2 shadow-none print:hidden">
+        <div className="p-2.5 border-2 border-[#0D9970] bg-[#E5F3EE] text-[#0D9970] font-mono text-sm flex items-center justify-between gap-2 shadow-none print:hidden">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span className="font-bold">{sectionSuccess}</span>
@@ -238,7 +238,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
           <button
             type="button"
             onClick={() => setSectionSuccess(null)}
-            className="text-[#0F766E] hover:text-[#293A50] p-0.5"
+            className="text-[#0D9970] hover:text-[#0C0C0C] p-0.5"
             aria-label="Dismiss"
           >
             <X className="w-3.5 h-3.5" />
@@ -247,20 +247,20 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
       )}
 
       {isLoading && (
-        <div className="p-4 font-mono text-sm text-[#53657A] animate-pulse text-center">
+        <div className="p-4 font-mono text-sm text-[#59554C] animate-pulse text-center">
           LOADING CASE DOCUMENTS…
         </div>
       )}
 
       {loadError && (
-        <div className="p-3 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-sm">
+        <div className="p-3 border-2 border-[#C94A00] bg-[#FEE2E2] text-[#C94A00] font-mono text-sm">
           Failed to load case documents.
         </div>
       )}
 
       {/* Print-only fallback when no documents attached across any stage */}
       {documents.length === 0 && (
-        <div className="hidden print:block p-2 border border-dashed border-[#9FB0C4] bg-white font-mono text-sm text-[#53657A] italic text-center">
+        <div className="hidden print:block p-2 border border-dashed border-[#0C0C0C] bg-white font-mono text-sm text-[#59554C] italic text-center">
           No case documents attached to this record.
         </div>
       )}
@@ -280,26 +280,26 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
           }
 
           const colors = STAGE_COLORS[stageDef.stage] ?? {
-            bg: "bg-[#293A50]",
+            bg: "bg-[#0C0C0C]",
             text: "text-white",
           };
 
           return (
             <div
               key={stageDef.stage}
-              className={`border border-[#C7D2DF] bg-white shadow-none print:shadow-none p-3.5 print:p-2 space-y-3 print:space-y-1.5 ${
+              className={`border border-[#0C0C0C] bg-white shadow-none print:shadow-none p-3.5 print:p-2 space-y-3 print:space-y-1.5 ${
                 stageDocs.length === 0 ? "print:hidden" : ""
               }`}
             >
               {/* Stage Title and Available Sub-stages */}
-              <div className="flex items-center justify-between gap-2 flex-wrap border-b border-[#C7D2DF] pb-2 print:pb-1">
+              <div className="flex items-center justify-between gap-2 flex-wrap border-b border-[#0C0C0C] pb-2 print:pb-1">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`px-2.5 py-1 print:px-1.5 print:py-0.5 font-mono text-sm print:text-[9px] font-bold uppercase border border-[#C7D2DF] ${colors.bg} ${colors.text}`}
+                    className={`px-2.5 py-1 print:px-1.5 print:py-0.5 font-mono text-sm print:text-[9px] font-bold uppercase border border-[#0C0C0C] ${colors.bg} ${colors.text}`}
                   >
                     {stageDef.label}
                   </span>
-                  <span className="font-mono text-sm print:text-[8px] text-[#53657A]">
+                  <span className="font-mono text-sm print:text-[8px] text-[#59554C]">
                     ({stageDocs.length} {stageDocs.length === 1 ? "document" : "documents"})
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
                   <button
                     type="button"
                     onClick={() => openModal(stageDef.stage)}
-                    className="print:hidden flex items-center gap-1 text-sm font-mono font-bold uppercase px-2 py-1 border border-[#293A50] bg-[#F5F7FA] hover:bg-[#293A50] hover:text-white transition-colors"
+                    className="print:hidden flex items-center gap-1 text-sm font-mono font-bold uppercase px-2 py-1 border border-[#0C0C0C] bg-[#F0E8D0] hover:bg-[#0C0C0C] hover:text-white transition-colors"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Upload Document</span>
@@ -319,38 +319,38 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
               {/* Documents List */}
               <div className="space-y-2 print:space-y-1 pt-1 print:pt-0.5">
                 {stageDocs.length === 0 ? (
-                  <div className="p-3 border border-dashed border-[#9FB0C4] bg-[#F5F7FA]/40 font-mono text-sm text-[#53657A] italic text-center">
+                  <div className="p-3 border border-dashed border-[#0C0C0C] bg-[#F0E8D0]/40 font-mono text-sm text-[#59554C] italic text-center">
                     No documents attached for {stageDef.label}.
                   </div>
                 ) : (
                   stageDocs.map((doc: StageDocument) => (
                     <div
                       key={doc.id}
-                      className="p-3 print:p-1.5 border border-[#C7D2DF] bg-[#FFFFFF] shadow-none print:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 print:gap-1"
+                      className="p-3 print:p-1.5 border border-[#0C0C0C] bg-[#FFFFFF] shadow-none print:shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 print:gap-1"
                     >
                       <div className="min-w-0 flex-1 space-y-1 print:space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-sans font-bold text-base print:text-xs text-[#293A50] break-words">
+                          <span className="font-sans font-bold text-base print:text-xs text-[#0C0C0C] break-words">
                             {doc.title || doc.fileName}
                           </span>
                           {doc.subStage && (
-                            <span className="px-2 py-0.5 print:px-1.5 print:py-0 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#293A50]/40 bg-[#EAF0F5] text-[#293A50]">
+                            <span className="px-2 py-0.5 print:px-1.5 print:py-0 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#0C0C0C]/40 bg-[#E8DFC7] text-[#0C0C0C]">
                               {formatWorkflowLabel(doc.subStage)}
                             </span>
                           )}
-                          <span className="px-1.5 py-0.5 print:px-1 print:py-0 font-mono text-sm print:text-[8px] font-bold uppercase bg-[#C63D33]/10 text-[#C63D33] border border-[#C63D33]/30">
+                          <span className="px-1.5 py-0.5 print:px-1 print:py-0 font-mono text-sm print:text-[8px] font-bold uppercase bg-[#C94A00]/10 text-[#C94A00] border border-[#C94A00]/30">
                             {formatMimeBadge(doc.mimeType, doc.fileName)}
                           </span>
                         </div>
-                        <div className="font-mono text-sm print:text-[8px] text-[#53657A] flex flex-wrap gap-x-3 gap-y-0.5">
+                        <div className="font-mono text-sm print:text-[8px] text-[#59554C] flex flex-wrap gap-x-3 gap-y-0.5">
                           <span className="truncate max-w-xs">
-                            File: <strong className="text-[#293A50]">{doc.fileName}</strong>
+                            File: <strong className="text-[#0C0C0C]">{doc.fileName}</strong>
                           </span>
                           <span>
-                            Size: <strong className="text-[#293A50]">{formatBytes(doc.sizeBytes)}</strong>
+                            Size: <strong className="text-[#0C0C0C]">{formatBytes(doc.sizeBytes)}</strong>
                           </span>
                           <span>
-                            Uploaded: <strong className="text-[#293A50]">{formatDateShort(doc.createdAt)}</strong>
+                            Uploaded: <strong className="text-[#0C0C0C]">{formatDateShort(doc.createdAt)}</strong>
                           </span>
                         </div>
                       </div>
@@ -362,7 +362,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
                               <button
                                 type="button"
                                 onClick={() => setImagePreview({ url: doc.signedUrl!, title: doc.title || doc.fileName })}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#C7D2DF] font-mono text-sm font-bold uppercase text-[#293A50] shadow-none hover:bg-[#293A50] hover:text-white transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#0C0C0C] font-mono text-sm font-bold uppercase text-[#0C0C0C] shadow-none hover:bg-[#0C0C0C] hover:text-white transition-colors"
                               >
                                 <ZoomIn className="w-3.5 h-3.5" />
                                 <span>Preview</span>
@@ -372,14 +372,14 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
                               href={doc.signedUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#C7D2DF] font-mono text-sm font-bold uppercase text-[#293A50] shadow-none hover:bg-[#293A50] hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#0C0C0C] font-mono text-sm font-bold uppercase text-[#0C0C0C] shadow-none hover:bg-[#0C0C0C] hover:text-white transition-colors"
                             >
                               <ExternalLink className="w-3.5 h-3.5" />
                               <span>View</span>
                             </a>
                           </>
                         ) : (
-                          <span className="font-mono text-sm text-[#6F8095] border border-dashed border-[#6F8095] px-2 py-1">
+                          <span className="font-mono text-sm text-[#59554C] border border-dashed border-[#59554C] px-2 py-1">
                             URL Unavailable
                           </span>
                         )}
@@ -396,13 +396,13 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
 
       {/* Upload Document Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="border border-[#293A50] bg-[#F5F7FA] shadow-none max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[#0C0C0C]/72 z-50 flex items-center justify-center p-4">
+          <div className="border border-[#0C0C0C] bg-[#F0E8D0] shadow-none max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#C7D2DF] pb-3">
+            <div className="flex items-center justify-between border-b border-[#0C0C0C] pb-3">
               <div className="flex items-center gap-2">
-                <Upload className="w-4 h-4 text-[#C63D33]" />
-                <div className="font-sans font-bold text-lg uppercase text-[#293A50]">
+                <Upload className="w-4 h-4 text-[#C94A00]" />
+                <div className="font-sans font-bold text-lg uppercase text-[#0C0C0C]">
                   Upload Case Document
                 </div>
               </div>
@@ -410,7 +410,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
                 type="button"
                 onClick={closeModal}
                 disabled={uploadMutation.isPending}
-                className="p-1 border border-[#293A50] bg-white hover:bg-[#293A50] hover:text-white transition-colors disabled:opacity-50"
+                className="p-1 border border-[#0C0C0C] bg-white hover:bg-[#0C0C0C] hover:text-white transition-colors disabled:opacity-50"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -418,7 +418,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
 
             {/* Error Feedback */}
             {formError && (
-              <div className="p-2.5 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-sm flex items-center gap-2">
+              <div className="p-2.5 border-2 border-[#C94A00] bg-[#FEE2E2] text-[#C94A00] font-mono text-sm flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{formError}</span>
               </div>
@@ -427,24 +427,24 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
             {/* Success State View */}
             {successMessage ? (
               <div className="py-6 flex flex-col items-center justify-center text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#E7F2EF] border-2 border-[#0F766E] flex items-center justify-center">
-                  <CheckCircle2 className="w-7 h-7 text-[#0F766E]" />
+                <div className="w-12 h-12 rounded-full bg-[#E5F3EE] border-2 border-[#0D9970] flex items-center justify-center">
+                  <CheckCircle2 className="w-7 h-7 text-[#0D9970]" />
                 </div>
                 <div className="space-y-1">
-                  <div className="font-sans font-bold text-lg text-[#0F766E] uppercase tracking-wide">
+                  <div className="font-sans font-bold text-lg text-[#0D9970] uppercase tracking-wide">
                     Upload Successful
                   </div>
-                  <div className="font-mono text-sm text-[#293A50] max-w-xs break-words">
+                  <div className="font-mono text-sm text-[#0C0C0C] max-w-xs break-words">
                     {successMessage}
                   </div>
                 </div>
-                <div className="pt-2 font-mono text-sm text-[#53657A]">
+                <div className="pt-2 font-mono text-sm text-[#59554C]">
                   Closing window…
                 </div>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="mt-2 px-4 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white transition-colors"
+                  className="mt-2 px-4 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white transition-colors"
                 >
                   Done
                 </button>
@@ -454,27 +454,27 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
               <form onSubmit={handleUploadSubmit} className="space-y-3.5">
                 {/* Stage Display (read-only - current stage only) */}
                 <div>
-                  <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
+                  <label className="block font-mono text-sm font-bold uppercase text-[#C94A00] mb-1">
                     Workflow Stage
                   </label>
-                  <div className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-[#F5F7FA] font-mono text-sm font-bold text-[#293A50] flex items-center">
+                  <div className="w-full h-9 px-2.5 border border-[#0C0C0C] bg-[#F0E8D0] font-mono text-sm font-bold text-[#0C0C0C] flex items-center">
                     {activeStageWorkflow?.label || targetStage}
                   </div>
-                  <div className="mt-1 font-mono text-sm text-[#53657A]">
+                  <div className="mt-1 font-mono text-sm text-[#59554C]">
                     Documents can only be uploaded to the current workflow stage.
                   </div>
                 </div>
 
                 {/* Sub-stage Selection */}
                 <div>
-                  <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
+                  <label className="block font-mono text-sm font-bold uppercase text-[#C94A00] mb-1">
                     Sub-stage (Optional)
                   </label>
                   <select
                     value={targetSubStage}
                     onChange={(e) => setTargetSubStage(e.target.value)}
                     disabled={uploadMutation.isPending}
-                    className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm text-[#293A50]"
+                    className="w-full h-9 px-2.5 border border-[#0C0C0C] bg-white font-mono text-sm text-[#0C0C0C]"
                   >
                     <option value="">-- None / General Stage Document --</option>
                     {activeStageWorkflow?.subStages.map((sub) => (
@@ -487,7 +487,7 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
 
                 {/* Document Title */}
                 <div>
-                  <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
+                  <label className="block font-mono text-sm font-bold uppercase text-[#C94A00] mb-1">
                     Document Title (Optional)
                   </label>
                   <input
@@ -496,13 +496,13 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Filing Receipt, Examination Report, Power of Attorney"
                     disabled={uploadMutation.isPending}
-                    className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm text-[#293A50] placeholder:text-[#6F8095]"
+                    className="w-full h-9 px-2.5 border border-[#0C0C0C] bg-white font-mono text-sm text-[#0C0C0C] placeholder:text-[#59554C]"
                   />
                 </div>
 
                 {/* File Input */}
                 <div>
-                  <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
+                  <label className="block font-mono text-sm font-bold uppercase text-[#C94A00] mb-1">
                     Select File * (PDF, Word, Excel, Plain Text, Image — Max 10MB)
                   </label>
                   <input
@@ -511,29 +511,29 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
                     accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg,.gif,.webp"
                     onChange={handleFileChange}
                     disabled={uploadMutation.isPending}
-                    className="w-full text-sm font-mono file:mr-3 file:py-1.5 file:px-3 file:border-2 file:border-[#293A50] file:bg-white file:font-mono file:text-xs file:font-bold file:uppercase hover:file:bg-[#293A50] hover:file:text-white file:transition-colors cursor-pointer"
+                    className="w-full text-sm font-mono file:mr-3 file:py-1.5 file:px-3 file:border-2 file:border-[#0C0C0C] file:bg-white file:font-mono file:text-xs file:font-bold file:uppercase hover:file:bg-[#0C0C0C] hover:file:text-white file:transition-colors cursor-pointer"
                   />
                   {selectedFile && (
-                    <div className="mt-1 font-mono text-sm text-[#0F766E]">
+                    <div className="mt-1 font-mono text-sm text-[#0D9970]">
                       Selected: {selectedFile.name} ({formatBytes(selectedFile.size)})
                     </div>
                   )}
                 </div>
 
                 {/* Modal Actions */}
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#C7D2DF]">
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#0C0C0C]">
                   <button
                     type="button"
                     onClick={closeModal}
                     disabled={uploadMutation.isPending}
-                    className="px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white transition-colors disabled:opacity-50"
+                    className="px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white transition-colors disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={!selectedFile || uploadMutation.isPending}
-                    className="flex items-center gap-1.5 px-4 py-1.5 bg-[#0F766E] text-white font-mono text-sm font-bold uppercase border border-[#C7D2DF] shadow-none hover:brightness-110 disabled:opacity-50 active:translate-x-[1px] active:translate-y-[1px] transition-all"
+                    className="flex items-center gap-1.5 px-4 py-1.5 bg-[#0D9970] text-white font-mono text-sm font-bold uppercase border border-[#0C0C0C] shadow-none hover:brightness-110 disabled:opacity-50 active:translate-x-[1px] active:translate-y-[1px] transition-all"
                   >
                     {uploadMutation.isPending ? (
                       <>
@@ -558,14 +558,14 @@ export function StageDocumentsSection({ trademarkId, currentStage }: StageDocume
       {imagePreview && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setImagePreview(null)}>
           <div className="max-w-7xl max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between bg-[#F5F7FA] border border-[#C7D2DF] p-3">
-              <div className="font-sans font-bold text-lg uppercase text-[#293A50] truncate flex-1 mr-4">
+            <div className="flex items-center justify-between bg-[#F0E8D0] border border-[#0C0C0C] p-3">
+              <div className="font-sans font-bold text-lg uppercase text-[#0C0C0C] truncate flex-1 mr-4">
                 {imagePreview.title}
               </div>
               <button
                 type="button"
                 onClick={() => setImagePreview(null)}
-                className="p-1 border border-[#293A50] bg-white hover:bg-[#293A50] hover:text-white transition-colors"
+                className="p-1 border border-[#0C0C0C] bg-white hover:bg-[#0C0C0C] hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

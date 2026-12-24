@@ -7,10 +7,7 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        "bg-white border border-[#C7D2DF] shadow-[0_2px_10px_rgba(41,58,80,0.06)] rounded-xl p-6",
-        className,
-      )}
+      className={cn("bx-card p-6", className)}
       {...props}
     />
   );
@@ -23,7 +20,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-col space-y-1.5 pb-4 border-b border-[#C7D2DF] mb-5",
+        "flex flex-col space-y-1.5 pb-4 border-b-2 border-[#0C0C0C] mb-5",
         className,
       )}
       {...props}
@@ -37,7 +34,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-sans text-xl font-bold text-[#293A50] tracking-tight", className)}
+      className={cn("bx-display text-3xl tracking-wide text-[#0C0C0C]", className)}
       {...props}
     />
   );
@@ -57,7 +54,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "flex items-center pt-4 mt-5 border-t border-[#C7D2DF]",
+        "flex items-center pt-4 mt-5 border-t-2 border-[#0C0C0C]",
         className,
       )}
       {...props}

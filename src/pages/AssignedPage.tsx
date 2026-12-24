@@ -11,11 +11,11 @@ import { useToast } from "@/hooks/use-toast";
 const PAGE_SIZE = 50;
 
 const STAGE_BADGE: Record<string, string> = {
-  "STAGE 1": "bg-[#0F766E] text-white",
-  "STAGE 2": "bg-[#805D33] text-white",
-  "STAGE 3": "bg-[#C63D33] text-white",
-  "STAGE 4": "bg-[#0F766E] text-white",
-  "STOPPED": "bg-[#C63D33] text-white",
+  "STAGE 1": "bg-[#0D9970] text-white",
+  "STAGE 2": "bg-[#D4A800] text-[#0C0C0C]",
+  "STAGE 3": "bg-[#C94A00] text-white",
+  "STAGE 4": "bg-[#0D9970] text-white",
+  "STOPPED": "bg-[#C94A00] text-white",
 };
 
 interface Filters {
@@ -48,11 +48,11 @@ function FilterSelect({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="font-mono text-sm font-bold uppercase tracking-widest text-[#53657A]">{label}</label>
+      <label className="font-mono text-sm font-bold uppercase tracking-widest text-[#59554C]">{label}</label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-9 px-2 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33] min-w-[130px]"
+        className="h-9 px-2 bg-white border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00] min-w-[130px]"
       >
         <option value="">ALL</option>
         {options.map((o) => (
@@ -225,25 +225,25 @@ export function AssignedPage() {
   return (
     <AppShell>
       <div className="flex flex-col h-full bg-white">
-        <div className="shrink-0 px-6 py-4 bg-[#EAF0F5] border-b border-[#C7D2DF]">
+        <div className="shrink-0 px-6 py-4 bg-[#E8DFC7] border-b border-[#0C0C0C]">
           <div className="flex items-center gap-3 mb-4">
-            <Users2 className="w-5 h-5 text-[#0F766E]" />
-            <h1 className="font-sans font-bold text-2xl uppercase tracking-widest text-[#293A50] leading-none">ASSIGNED</h1>
-            <span className="ml-2 font-mono text-sm text-[#53657A] uppercase tracking-widest">
+            <Users2 className="w-5 h-5 text-[#0D9970]" />
+            <h1 className="font-sans font-bold text-2xl uppercase tracking-widest text-[#0C0C0C] leading-none">ASSIGNED</h1>
+            <span className="ml-2 font-mono text-sm text-[#59554C] uppercase tracking-widest">
               STAGE 2 · {queueView === "assigned" ? "ASSIGNED" : "ACCEPTED"}
             </span>
-            <span className="ml-auto font-mono text-sm text-[#53657A] font-bold uppercase tracking-widest">
+            <span className="ml-auto font-mono text-sm text-[#59554C] font-bold uppercase tracking-widest">
               {isLoading ? "LOADING…" : `${total} RECORDS`}
             </span>
           </div>
 
-          <div className="mt-4 flex gap-2 border-b border-[#C7D2DF]" role="tablist" aria-label="Stage 2 case queues">
+          <div className="mt-4 flex gap-2 border-b border-[#0C0C0C]" role="tablist" aria-label="Stage 2 case queues">
             <button
               type="button"
               role="tab"
               aria-selected={queueView === "assigned"}
               onClick={() => { setQueueView("assigned"); setPage(1); }}
-              className={`border border-b-0 px-4 py-2 font-mono text-sm font-bold uppercase ${queueView === "assigned" ? "bg-[#293A50] text-[#F5F7FA]" : "bg-white text-[#53657A]"}`}
+              className={`border border-b-0 px-4 py-2 font-mono text-sm font-bold uppercase ${queueView === "assigned" ? "bg-[#0C0C0C] text-[#F0E8D0]" : "bg-white text-[#59554C]"}`}
             >
               ASSIGNED QUEUE
             </button>
@@ -252,7 +252,7 @@ export function AssignedPage() {
               role="tab"
               aria-selected={queueView === "accepted"}
               onClick={() => { setQueueView("accepted"); setPage(1); }}
-              className={`border border-b-0 px-4 py-2 font-mono text-sm font-bold uppercase ${queueView === "accepted" ? "bg-[#293A50] text-[#F5F7FA]" : "bg-white text-[#53657A]"}`}
+              className={`border border-b-0 px-4 py-2 font-mono text-sm font-bold uppercase ${queueView === "accepted" ? "bg-[#0C0C0C] text-[#F0E8D0]" : "bg-white text-[#59554C]"}`}
             >
               ACCEPTED / AGENT PAYMENTS
             </button>
@@ -270,7 +270,7 @@ export function AssignedPage() {
             {hasFilters && (
               <button
                 onClick={() => { setFilters(EMPTY); setPage(1); }}
-                className="self-end flex items-center gap-1.5 h-9 px-4 border-2 border-[#C63D33] text-[#C63D33] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C63D33] hover:text-white transition-colors"
+                className="self-end flex items-center gap-1.5 h-9 px-4 border-2 border-[#C94A00] text-[#C94A00] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#C94A00] hover:text-white transition-colors"
               >
                 CLEAR
               </button>
@@ -280,10 +280,10 @@ export function AssignedPage() {
 
         <div className="flex-1 overflow-auto bg-white">
           <table className="w-full text-left font-mono text-sm whitespace-nowrap border-collapse">
-            <thead className="bg-[#293A50] text-[#F5F7FA] sticky top-0 z-10">
+            <thead className="bg-[#0C0C0C] text-[#F0E8D0] sticky top-0 z-10">
               <tr>
                 {["", "TYPE", "CLIENT CODE", "CASE NO", "APPLICATION NAME", "TM/CPR NO", "CLASS", "STAGE", "SUB-STAGE", "AGENT", "CITY", "S2 PMT", "DATE", "ACTIONS"].map((h) => (
-                  <th key={h || "img"} className="px-3 py-3 border-r border-[#293A50] font-bold tracking-wider uppercase text-sm last:border-r-0">
+                  <th key={h || "img"} className="px-3 py-3 border-r border-[#0C0C0C] font-bold tracking-wider uppercase text-sm last:border-r-0">
                     {h || "IMG"}
                   </th>
                 ))}
@@ -292,17 +292,17 @@ export function AssignedPage() {
             <tbody>
               {isLoading || isFetching ? (
                 <tr>
-                  <td colSpan={14} className="px-6 py-12 text-center font-bold text-[#53657A] animate-pulse">
+                  <td colSpan={14} className="px-6 py-12 text-center font-bold text-[#59554C] animate-pulse">
                     LOADING {queueView === "assigned" ? "ASSIGNED" : "ACCEPTED"} RECORDS…
                   </td>
                 </tr>
               ) : paged.length === 0 ? (
                 <tr>
                   <td colSpan={14} className="px-6 py-16 text-center">
-                    <div className="font-mono font-bold text-[#53657A] uppercase tracking-widest mb-1">
+                    <div className="font-mono font-bold text-[#59554C] uppercase tracking-widest mb-1">
                       No {queueView === "assigned" ? "assigned" : "accepted"} records found.
                     </div>
-                    <div className="font-mono text-sm text-[#6F8095]">
+                    <div className="font-mono text-sm text-[#59554C]">
                       Only Stage 2 / {queueView === "assigned" ? "Assigned" : "Accepted"} cases are listed here.
                     </div>
                   </td>
@@ -311,75 +311,75 @@ export function AssignedPage() {
                 paged.map((r, i) => (
                     <tr
                       key={r.id}
-                      className={`cursor-pointer border-b border-[#C7D2DF]/70 transition-colors ${
-                      i % 2 === 0 ? "bg-[#F5F7FA]" : "bg-white"
-                    } hover:bg-[#C7D2DF]`}
+                      className={`cursor-pointer border-b border-[#0C0C0C]/20 transition-colors ${
+                      i % 2 === 0 ? "bg-[#F0E8D0]" : "bg-white"
+                    } hover:bg-[#0C0C0C]`}
                   >
-                    <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70">
-                      <div className="w-9 h-9 border border-[#9FB0C4] bg-[#F5F7FA] overflow-hidden flex items-center justify-center">
-                        {r.image ? <img src={r.image} alt="" className="w-full h-full object-contain" /> : <span className="text-sm text-[#6F8095]">—</span>}
+                    <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20">
+                      <div className="w-9 h-9 border border-[#0C0C0C] bg-[#F0E8D0] overflow-hidden flex items-center justify-center">
+                        {r.image ? <img src={r.image} alt="" className="w-full h-full object-contain" /> : <span className="text-sm text-[#59554C]">—</span>}
                       </div>
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold text-[#C63D33]">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold text-[#C94A00]">
                       {r.type || "—"}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold">
                       {r.clientCode || "—"}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold text-[#0F766E]">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold text-[#0D9970]">
                       {r.caseNumber || ""}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 max-w-[180px] truncate">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 max-w-[180px] truncate">
                       {r.appName || ""}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold">
                       {r.tmCprNo || ""}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {r.appClass || ""}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {r.stage && (
-                        <span className={`inline-block px-1.5 py-0.5 text-sm font-bold uppercase border border-[#C7D2DF] ${STAGE_BADGE[r.stage] ?? "bg-[#EAF0F5]"}`}>
+                        <span className={`inline-block px-1.5 py-0.5 text-sm font-bold uppercase border border-[#0C0C0C] ${STAGE_BADGE[r.stage] ?? "bg-[#E8DFC7]"}`}>
                           {r.stage}
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 text-[#53657A] max-w-[110px] truncate">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 text-[#59554C] max-w-[110px] truncate">
                       {formatWorkflowLabel(r.subStage) || ""}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold max-w-[120px] truncate">
-                      {r.agent || <span className="text-[#6F8095] font-normal italic">unassigned</span>}
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold max-w-[120px] truncate">
+                      {r.agent || <span className="text-[#59554C] font-normal italic">unassigned</span>}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {r.city || ""}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {r.stage2Paid ? (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#E7F2EF] border border-[#0F766E] text-[#0F766E] text-sm font-bold uppercase">
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#E5F3EE] border border-[#0D9970] text-[#0D9970] text-sm font-bold uppercase">
                           <CheckCircle2 className="w-2.5 h-2.5" /> PAID
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#F5EFE6] border border-[#C63D33] text-[#C63D33] text-sm font-bold uppercase">
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#FBF1C7] border border-[#C94A00] text-[#C94A00] text-sm font-bold uppercase">
                           <AlertCircle className="w-2.5 h-2.5" /> UNPAID
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 text-[#53657A]">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 text-[#59554C]">
                       {formatDateShort(r.date)}
                     </td>
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-1.5">
-                        <button type="button" onClick={() => goToRecord(r.id)} className="inline-flex items-center gap-1 border border-[#C7D2DF] bg-white px-2 py-1 font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white" title="Open complete record detail">
+                        <button type="button" onClick={() => goToRecord(r.id)} className="inline-flex items-center gap-1 border border-[#0C0C0C] bg-white px-2 py-1 font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white" title="Open complete record detail">
                           <ExternalLink className="h-3 w-3" /> RECORD
                         </button>
                         {queueView === "assigned" ? (
-                          <button type="button" onClick={() => openAssignmentModal(r)} className="inline-flex items-center gap-1 border-2 border-[#0F766E] bg-[#E7F2EF] px-2 py-1 font-mono text-sm font-bold uppercase text-[#0F766E] hover:bg-[#0F766E] hover:text-white" disabled={!canEdit}
+                          <button type="button" onClick={() => openAssignmentModal(r)} className="inline-flex items-center gap-1 border-2 border-[#0D9970] bg-[#E5F3EE] px-2 py-1 font-mono text-sm font-bold uppercase text-[#0D9970] hover:bg-[#0D9970] hover:text-white" disabled={!canEdit}
                             title="Open assignment acceptance summary">
                             <ClipboardCheck className="h-3 w-3" /> ASSIGNMENT
                           </button>
                         ) : (
-                          <button type="button" onClick={() => openPaymentModal(r)} className="inline-flex items-center gap-1 border-2 border-[#0F766E] bg-[#E7F2EF] px-2 py-1 font-mono text-sm font-bold uppercase text-[#0F766E] hover:bg-[#0F766E] hover:text-white" disabled={!canEdit}
+                          <button type="button" onClick={() => openPaymentModal(r)} className="inline-flex items-center gap-1 border-2 border-[#0D9970] bg-[#E5F3EE] px-2 py-1 font-mono text-sm font-bold uppercase text-[#0D9970] hover:bg-[#0D9970] hover:text-white" disabled={!canEdit}
                             title="Record a payment against this accepted case payable">
                             <CheckCircle2 className="h-3 w-3" /> AGENT PAYMENT
                           </button>
@@ -394,36 +394,36 @@ export function AssignedPage() {
         </div>
 
         {totalPages > 1 && (
-          <div className="shrink-0 flex items-center justify-between px-6 py-3 bg-[#EAF0F5] border-t border-[#C7D2DF]">
-            <span className="font-mono text-sm text-[#53657A] font-bold uppercase tracking-widest">
+          <div className="shrink-0 flex items-center justify-between px-6 py-3 bg-[#E8DFC7] border-t border-[#0C0C0C]">
+            <span className="font-mono text-sm text-[#59554C] font-bold uppercase tracking-widest">
               PAGE {page} OF {totalPages} · {total} RECORDS
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setPage(1)}
                 disabled={page === 1}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 FIRST
               </button>
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> PREV
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 NEXT <ChevronRight className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => setPage(totalPages)}
                 disabled={page === totalPages}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 LAST
               </button>
@@ -431,56 +431,56 @@ export function AssignedPage() {
           </div>
         )}
         {assignmentRecord && canEdit && (
-          <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#293A50]/55 p-4" onClick={() => setAssignmentRecord(null)}>
-            <section className="w-full max-w-2xl rounded-xl border border-[#C7D2DF] bg-white p-5 shadow-[0_8px_28px_rgba(41,58,80,0.14)]" onClick={(event) => event.stopPropagation()}>
-              <div className="flex items-start gap-3 border-b border-[#C7D2DF] pb-3">
+          <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#0C0C0C]/55 p-4" onClick={() => setAssignmentRecord(null)}>
+            <section className="w-full max-w-2xl rounded-[6px] border border-[#0C0C0C] bg-white p-5 shadow-[8px_8px_0_#0C0C0C]" onClick={(event) => event.stopPropagation()}>
+              <div className="flex items-start gap-3 border-b border-[#0C0C0C] pb-3">
                 <div className="min-w-0 flex-1">
-                  <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C63D33]">AGENT ASSIGNMENT / ACCEPTANCE SUMMARY</div>
-                  <h2 className="mt-1 font-sans font-bold text-3xl uppercase leading-none text-[#293A50]">{assignmentRecord.appName || "UNTITLED CASE"}</h2>
+                  <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C94A00]">AGENT ASSIGNMENT / ACCEPTANCE SUMMARY</div>
+                  <h2 className="mt-1 font-sans font-bold text-3xl uppercase leading-none text-[#0C0C0C]">{assignmentRecord.appName || "UNTITLED CASE"}</h2>
                   <div className="mt-2 font-mono text-sm font-bold uppercase">CLIENT CODE: {assignmentRecord.clientCode || "—"} · CASE NO: {assignmentRecord.caseNumber || "—"} · TM NO: {assignmentRecord.tmCprNo || "—"}</div>
                 </div>
-                <button type="button" onClick={() => setAssignmentRecord(null)} className="border border-[#C7D2DF] bg-white p-1 hover:bg-[#293A50] hover:text-white" aria-label="Close assignment summary"><X className="h-4 w-4" /></button>
+                <button type="button" onClick={() => setAssignmentRecord(null)} className="border border-[#0C0C0C] bg-white p-1 hover:bg-[#0C0C0C] hover:text-white" aria-label="Close assignment summary"><X className="h-4 w-4" /></button>
               </div>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="border border-[#C7D2DF] bg-white p-3 shadow-none"><div className="font-mono text-sm font-bold uppercase text-[#53657A]">ASSIGNED QUEUE</div><div className="mt-1 font-sans font-bold text-3xl">{total}</div></div>
-                <div className="border border-[#C7D2DF] bg-[#E7F2EF] p-3 shadow-none"><div className="font-mono text-sm font-bold uppercase text-[#0F766E]">COMPLETED STAGE 3/4</div><div className="mt-1 font-sans font-bold text-3xl text-[#0F766E]">{completedQuery.data ?? "—"}</div></div>
-                <div className="border border-[#C7D2DF] bg-[#F5EFE6] p-3 shadow-none"><div className="font-mono text-sm font-bold uppercase text-[#C63D33]">PENDING IN ASSIGNED QUEUE</div><div className="mt-1 font-sans font-bold text-3xl text-[#C63D33]">{total}</div></div>
+                <div className="border border-[#0C0C0C] bg-white p-3 shadow-none"><div className="font-mono text-sm font-bold uppercase text-[#59554C]">ASSIGNED QUEUE</div><div className="mt-1 font-sans font-bold text-3xl">{total}</div></div>
+                <div className="border border-[#0C0C0C] bg-[#E5F3EE] p-3 shadow-none"><div className="font-mono text-sm font-bold uppercase text-[#0D9970]">COMPLETED STAGE 3/4</div><div className="mt-1 font-sans font-bold text-3xl text-[#0D9970]">{completedQuery.data ?? "—"}</div></div>
+                <div className="border border-[#0C0C0C] bg-[#FBF1C7] p-3 shadow-none"><div className="font-mono text-sm font-bold uppercase text-[#C94A00]">PENDING IN ASSIGNED QUEUE</div><div className="mt-1 font-sans font-bold text-3xl text-[#C94A00]">{total}</div></div>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 border border-[#C7D2DF] bg-white p-3 font-mono text-sm uppercase sm:grid-cols-4">
-                <div><span className="block text-sm font-bold text-[#53657A]">AGENT</span><strong>{assignmentRecord.agent || "—"}</strong></div>
-                <div><span className="block text-sm font-bold text-[#53657A]">CITY</span><strong>{assignmentRecord.city || "—"}</strong></div>
-                <div><span className="block text-sm font-bold text-[#53657A]">STATUS</span><strong>{assignmentRecord.stage || "—"}</strong></div>
-                <div><span className="block text-sm font-bold text-[#53657A]">SUB-STATUS</span><strong>{formatWorkflowLabel(assignmentRecord.subStage) || "—"}</strong></div>
+              <div className="mt-4 grid grid-cols-2 gap-3 border border-[#0C0C0C] bg-white p-3 font-mono text-sm uppercase sm:grid-cols-4">
+                <div><span className="block text-sm font-bold text-[#59554C]">AGENT</span><strong>{assignmentRecord.agent || "—"}</strong></div>
+                <div><span className="block text-sm font-bold text-[#59554C]">CITY</span><strong>{assignmentRecord.city || "—"}</strong></div>
+                <div><span className="block text-sm font-bold text-[#59554C]">STATUS</span><strong>{assignmentRecord.stage || "—"}</strong></div>
+                <div><span className="block text-sm font-bold text-[#59554C]">SUB-STATUS</span><strong>{formatWorkflowLabel(assignmentRecord.subStage) || "—"}</strong></div>
               </div>
-              <div className="mt-3 p-3 bg-[#E7F2EF] border-2 border-[#0F766E] flex items-center justify-between">
+              <div className="mt-3 p-3 bg-[#E5F3EE] border-2 border-[#0D9970] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0" />
-                  <span className="font-mono text-sm font-bold text-[#0F766E]">
+                  <CheckCircle2 className="w-4 h-4 text-[#0D9970] shrink-0" />
+                  <span className="font-mono text-sm font-bold text-[#0D9970]">
                     Agent assignment is part of Stage 2 workflow.
                   </span>
                 </div>
-                <span className="font-mono text-sm font-bold text-[#805D33] border border-[#805D33] px-1.5 py-0.5 bg-white shrink-0">
+                <span className="font-mono text-sm font-bold text-[#8B6914] border border-[#D4A800] px-1.5 py-0.5 bg-white shrink-0">
                   PAYMENT GATE REMOVED
                 </span>
               </div>
-              <div className="mt-3 p-3 bg-[#E7F2EF] border-2 border-[#0F766E] flex items-center justify-between">
+              <div className="mt-3 p-3 bg-[#E5F3EE] border-2 border-[#0D9970] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0" />
-                  <span className="font-mono text-sm font-bold text-[#0F766E]">
+                  <CheckCircle2 className="w-4 h-4 text-[#0D9970] shrink-0" />
+                  <span className="font-mono text-sm font-bold text-[#0D9970]">
                     Stage 2 Payment Confirmed ({assignmentRecord.stage2PaidDate || "Recorded"})
                   </span>
                 </div>
-                <span className="font-mono text-sm font-bold text-[#805D33] border border-[#805D33] px-1.5 py-0.5 bg-white shrink-0">
+                <span className="font-mono text-sm font-bold text-[#8B6914] border border-[#D4A800] px-1.5 py-0.5 bg-white shrink-0">
                   MANUAL CMS FLAGS — NOT LEDGER VERIFIED
                 </span>
               </div>
-              <div className="mt-3 p-3 bg-white border border-[#C7D2DF] shadow-none">
-                <div className="font-mono text-sm font-bold uppercase text-[#C63D33] mb-2 font-bold">
+              <div className="mt-3 p-3 bg-white border border-[#0C0C0C] shadow-none">
+                <div className="font-mono text-sm font-bold uppercase text-[#C94A00] mb-2 font-bold">
                   SELECT AGENT FROM AGENTS MASTER SYSTEM
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-mono text-sm font-bold text-[#53657A] mb-1">AGENT</label>
+                    <label className="block font-mono text-sm font-bold text-[#59554C] mb-1">AGENT</label>
                     <select
                       value={selectedAgentName}
                       onChange={(e) => {
@@ -491,7 +491,7 @@ export function AssignedPage() {
                           setSelectedAgentCity(matched.city);
                         }
                       }}
-                      className="w-full h-9 px-2 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
+                      className="w-full h-9 px-2 bg-white border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00]"
                     >
                       <option value="">-- SELECT AGENT --</option>
                       {selectedAgentName && !activeAgentProfiles.some((a) => a.name === selectedAgentName) && (
@@ -505,11 +505,11 @@ export function AssignedPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-mono text-sm font-bold text-[#53657A] mb-1">AGENT CITY</label>
+                    <label className="block font-mono text-sm font-bold text-[#59554C] mb-1">AGENT CITY</label>
                     <select
                       value={selectedAgentCity}
                       onChange={(e) => setSelectedAgentCity(e.target.value)}
-                      className="w-full h-9 px-2 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
+                      className="w-full h-9 px-2 bg-white border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00]"
                     >
                       <option value="">-- SELECT CITY --</option>
                       {CITIES.map((c) => (
@@ -524,41 +524,41 @@ export function AssignedPage() {
                     type="button"
                     onClick={handleAssignAgent}
                     disabled={!canEdit || isAssigning || !selectedAgentName.trim() || agentRate === "" || Number(agentRate) < 0}
-                    className="inline-flex items-center gap-1.5 border-2 border-[#0F766E] bg-[#0F766E] px-4 py-1.5 font-mono text-sm font-bold uppercase text-white hover:bg-[#115E59] disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 border-2 border-[#0D9970] bg-[#0D9970] px-4 py-1.5 font-mono text-sm font-bold uppercase text-white hover:bg-[#0A6B52] disabled:opacity-50 transition-colors"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {isAssigning ? "ASSIGNING…" : "CONFIRM ASSIGNMENT"}
                   </button>
                 </div>
               </div>
-              <p className="mt-4 border-l-4 border-[#C63D33] bg-[#F5EFE6] p-3 font-mono text-sm uppercase leading-relaxed">This view reports the current assignment queue from the trusted trademark status fields. Complete acceptance workflow history is available in the case detail record.</p>
-              <div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => goToRecord(assignmentRecord.id)} className="inline-flex items-center gap-2 border-2 border-[#C63D33] bg-[#C63D33] px-3 py-2 font-mono text-sm font-bold uppercase text-white"><ExternalLink className="h-4 w-4" /> OPEN RECORD</button></div>
+              <p className="mt-4 border-l-4 border-[#C94A00] bg-[#FBF1C7] p-3 font-mono text-sm uppercase leading-relaxed">This view reports the current assignment queue from the trusted trademark status fields. Complete acceptance workflow history is available in the case detail record.</p>
+              <div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => goToRecord(assignmentRecord.id)} className="inline-flex items-center gap-2 border-2 border-[#C94A00] bg-[#C94A00] px-3 py-2 font-mono text-sm font-bold uppercase text-white"><ExternalLink className="h-4 w-4" /> OPEN RECORD</button></div>
             </section>
           </div>
         )}
         {paymentRecord && canEdit && (
-          <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#293A50]/55 p-4" onClick={() => setPaymentRecord(null)}>
-            <section className="w-full max-w-2xl rounded-xl border border-[#C7D2DF] bg-white p-5 shadow-[0_8px_28px_rgba(41,58,80,0.14)]" onClick={(event) => event.stopPropagation()} aria-labelledby="agent-payment-title">
-              <div className="flex items-start gap-3 border-b border-[#C7D2DF] pb-3">
+          <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#0C0C0C]/55 p-4" onClick={() => setPaymentRecord(null)}>
+            <section className="w-full max-w-2xl rounded-[6px] border border-[#0C0C0C] bg-white p-5 shadow-[8px_8px_0_#0C0C0C]" onClick={(event) => event.stopPropagation()} aria-labelledby="agent-payment-title">
+              <div className="flex items-start gap-3 border-b border-[#0C0C0C] pb-3">
                 <div className="min-w-0 flex-1">
-                  <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C63D33]">ACCEPTED CASE · AGENT PAYABLE</div>
-                  <h2 id="agent-payment-title" className="mt-1 font-sans font-bold text-3xl uppercase leading-none text-[#293A50]">{paymentRecord.appName || "UNTITLED CASE"}</h2>
+                  <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C94A00]">ACCEPTED CASE · AGENT PAYABLE</div>
+                  <h2 id="agent-payment-title" className="mt-1 font-sans font-bold text-3xl uppercase leading-none text-[#0C0C0C]">{paymentRecord.appName || "UNTITLED CASE"}</h2>
                   <div className="mt-2 font-mono text-sm font-bold uppercase">CLIENT CODE: {paymentRecord.clientCode || "—"} · CASE NO: {paymentRecord.caseNumber || "—"}</div>
                 </div>
-                <button type="button" onClick={() => setPaymentRecord(null)} className="border border-[#C7D2DF] bg-white p-1 hover:bg-[#293A50] hover:text-white" aria-label="Close agent payment form"><X className="h-4 w-4" /></button>
+                <button type="button" onClick={() => setPaymentRecord(null)} className="border border-[#0C0C0C] bg-white p-1 hover:bg-[#0C0C0C] hover:text-white" aria-label="Close agent payment form"><X className="h-4 w-4" /></button>
               </div>
 
               {paymentFeesQuery.isLoading ? (
                 <p className="mt-4 p-4 text-center font-mono text-sm font-bold">LOADING PAYABLES…</p>
               ) : paymentFeesQuery.error ? (
-                <div className="mt-4 border border-[#C63D33] bg-white p-4" role="alert">
-                  <p className="font-mono text-sm text-[#C63D33]">{paymentFeesQuery.error.message}</p>
-                  <button type="button" onClick={() => void paymentFeesQuery.refetch()} className="mt-3 border border-[#C7D2DF] bg-white px-3 py-2 font-mono text-sm font-bold uppercase">RETRY</button>
+                <div className="mt-4 border border-[#C94A00] bg-white p-4" role="alert">
+                  <p className="font-mono text-sm text-[#C94A00]">{paymentFeesQuery.error.message}</p>
+                  <button type="button" onClick={() => void paymentFeesQuery.refetch()} className="mt-3 border border-[#0C0C0C] bg-white px-3 py-2 font-mono text-sm font-bold uppercase">RETRY</button>
                 </div>
               ) : paymentFeesQuery.data?.length ? (
                 <div className="mt-4 space-y-3">
                   {paymentFeesQuery.data.map((fee) => (
-                    <article key={fee.id} className="border border-[#C7D2DF] bg-white p-3">
+                    <article key={fee.id} className="border border-[#0C0C0C] bg-white p-3">
                       <div className="font-mono text-sm font-bold uppercase">{fee.description}</div>
                       <p className="mt-1 font-mono text-sm">Billed {formatCurrency(fee.amountBilled)} · Paid {formatCurrency(fee.amountPaid)} · Balance <strong>{formatCurrency(fee.balanceDue)}</strong></p>
                       {fee.balanceDue > 0 ? (
@@ -573,22 +573,22 @@ export function AssignedPage() {
                               required
                               value={paymentAmounts[fee.id] ?? ""}
                               onChange={(event) => setPaymentAmounts((current) => ({ ...current, [fee.id]: event.target.value }))}
-                              className="mt-1 block border border-[#C7D2DF] bg-white px-3 py-2 font-mono"
+                              className="mt-1 block border border-[#0C0C0C] bg-white px-3 py-2 font-mono"
                               disabled={paymentMutation.isPending}
                             />
                           </label>
-                          <button type="submit" disabled={paymentMutation.isPending || !paymentAmounts[fee.id] || Number(paymentAmounts[fee.id]) <= 0 || Number(paymentAmounts[fee.id]) > fee.balanceDue} className="border-2 border-[#0F766E] bg-[#0F766E] px-4 py-2 font-mono text-sm font-bold uppercase text-white disabled:opacity-50">
+                          <button type="submit" disabled={paymentMutation.isPending || !paymentAmounts[fee.id] || Number(paymentAmounts[fee.id]) <= 0 || Number(paymentAmounts[fee.id]) > fee.balanceDue} className="border-2 border-[#0D9970] bg-[#0D9970] px-4 py-2 font-mono text-sm font-bold uppercase text-white disabled:opacity-50">
                             {paymentMutation.isPending ? "RECORDING…" : "RECORD PAYMENT"}
                           </button>
                         </form>
                       ) : (
-                        <p className="mt-2 font-mono text-sm font-bold uppercase text-[#0F766E]">PAID IN FULL</p>
+                        <p className="mt-2 font-mono text-sm font-bold uppercase text-[#0D9970]">PAID IN FULL</p>
                       )}
                     </article>
                   ))}
                 </div>
               ) : (
-                <div className="mt-4 border border-[#C7D2DF] bg-white p-4 font-mono text-sm" role="status">
+                <div className="mt-4 border border-[#0C0C0C] bg-white p-4 font-mono text-sm" role="status">
                   No payable is recorded for this case yet. Payables are created when an eligible case reaches Accepted with an assigned agent and agreed rate.
                 </div>
               )}

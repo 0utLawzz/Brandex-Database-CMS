@@ -138,11 +138,11 @@ export function AgentsPage() {
   return (
     <AppShell>
       <div className="flex flex-col h-full bg-white">
-        <div className="shrink-0 px-6 py-4 bg-[#EAF0F5] border-b border-[#C7D2DF]">
+        <div className="shrink-0 px-6 py-4 bg-[#E8DFC7] border-b border-[#0C0C0C]">
           <div className="flex items-center gap-3 mb-4">
-            <Users className="w-5 h-5 text-[#0F766E]" />
-            <h1 className="font-sans font-bold text-2xl uppercase tracking-widest text-[#293A50] leading-none">AGENTS</h1>
-            <span className="ml-auto font-mono text-sm text-[#53657A] font-bold uppercase tracking-widest">
+            <Users className="w-5 h-5 text-[#0D9970]" />
+            <h1 className="font-sans font-bold text-2xl uppercase tracking-widest text-[#0C0C0C] leading-none">AGENTS</h1>
+            <span className="ml-auto font-mono text-sm text-[#59554C] font-bold uppercase tracking-widest">
               {isLoading ? "LOADING…" : `${filteredAgents.length} AGENTS`}
             </span>
           </div>
@@ -151,26 +151,26 @@ export function AgentsPage() {
             {!isViewer ? (
               <button
                 onClick={() => openEditModal()}
-                className="inline-flex items-center gap-2 border-2 border-[#0F766E] bg-[#E7F2EF] px-4 py-2 font-mono text-sm font-bold uppercase text-[#0F766E] hover:bg-[#0F766E] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 border-2 border-[#0D9970] bg-[#E5F3EE] px-4 py-2 font-mono text-sm font-bold uppercase text-[#0D9970] hover:bg-[#0D9970] hover:text-white transition-colors"
               >
                 <Plus className="h-4 w-4" /> NEW AGENT
               </button>
             ) : (
               <button
                 disabled
-                className="inline-flex items-center gap-2 border-2 border-[#0F766E]/40 bg-[#E7F2EF]/40 px-4 py-2 font-mono text-sm font-bold uppercase text-[#0F766E]/40 cursor-not-allowed"
+                className="inline-flex items-center gap-2 border-2 border-[#0D9970]/40 bg-[#E5F3EE]/40 px-4 py-2 font-mono text-sm font-bold uppercase text-[#0D9970]/40 cursor-not-allowed"
                 title="Admin role required"
               >
                 <Plus className="h-4 w-4" /> NEW AGENT
               </button>
             )}
 
-            <label className="flex items-center gap-2 font-mono text-sm text-[#53657A]">
+            <label className="flex items-center gap-2 font-mono text-sm text-[#59554C]">
               <input
                 type="checkbox"
                 checked={filters.showInactive}
                 onChange={(e) => setFilters({ showInactive: e.target.checked })}
-                className="w-4 h-4 border border-[#C7D2DF]"
+                className="w-4 h-4 border border-[#0C0C0C]"
               />
               SHOW INACTIVE
             </label>
@@ -179,10 +179,10 @@ export function AgentsPage() {
 
         <div className="flex-1 overflow-auto bg-white">
           <table className="w-full text-left font-mono text-sm whitespace-nowrap border-collapse">
-            <thead className="bg-[#293A50] text-[#F5F7FA] sticky top-0 z-10">
+            <thead className="bg-[#0C0C0C] text-[#F0E8D0] sticky top-0 z-10">
               <tr>
                 {["NAME", "CITY", "PHONE", "EMAIL", "CASES WITH FEES", "TOTAL BILLED", "TOTAL RECEIVED", "BALANCE", "UNPAID", "STATUS", "ACTIONS"].map((h) => (
-                  <th key={h} className="px-3 py-3 border-r border-[#293A50] font-bold tracking-wider uppercase text-sm last:border-r-0">
+                  <th key={h} className="px-3 py-3 border-r border-[#0C0C0C] font-bold tracking-wider uppercase text-sm last:border-r-0">
                     {h}
                   </th>
                 ))}
@@ -191,17 +191,17 @@ export function AgentsPage() {
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={11} className="px-6 py-12 text-center font-bold text-[#53657A] animate-pulse">
+                  <td colSpan={11} className="px-6 py-12 text-center font-bold text-[#59554C] animate-pulse">
                     LOADING AGENTS…
                   </td>
                 </tr>
               ) : pagedAgents.length === 0 ? (
                 <tr>
                   <td colSpan={11} className="px-6 py-16 text-center">
-                    <div className="font-mono font-bold text-[#53657A] uppercase tracking-widest mb-1">
+                    <div className="font-mono font-bold text-[#59554C] uppercase tracking-widest mb-1">
                       No agents found.
                     </div>
-                    <div className="font-mono text-sm text-[#6F8095]">
+                    <div className="font-mono text-sm text-[#59554C]">
                       Create your first agent to get started.
                     </div>
                   </td>
@@ -210,51 +210,51 @@ export function AgentsPage() {
                 pagedAgents.map((agent, i) => (
                   <tr
                     key={agent.id}
-                    className={`cursor-pointer border-b border-[#C7D2DF]/70 transition-colors ${
-                      i % 2 === 0 ? "bg-[#F5F7FA]" : "bg-white"
-                    } hover:bg-[#C7D2DF]`}
+                    className={`cursor-pointer border-b border-[#0C0C0C]/20 transition-colors ${
+                      i % 2 === 0 ? "bg-[#F0E8D0]" : "bg-white"
+                    } hover:bg-[#0C0C0C]`}
                     onClick={() => setSelectedAgent(agent)}
                   >
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold">
                       {agent.name}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {agent.city || "—"}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {agent.phone || "—"}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {agent.email || "—"}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold">
                       {agent.casesWithFees}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {formatCurrency(agent.totalBilled)}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 text-[#0F766E]">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 text-[#0D9970]">
                       {formatCurrency(agent.totalPaid)}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20 font-bold">
                       {formatCurrency(agent.balanceDue)}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {agent.unpaidEntries > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-[#C63D33] font-bold">
+                        <span className="inline-flex items-center gap-1 text-[#C94A00] font-bold">
                           <AlertCircle className="h-3 w-3" /> {agent.unpaidEntries}
                         </span>
                       ) : (
-                        <span className="text-[#0F766E]">0</span>
+                        <span className="text-[#0D9970]">0</span>
                       )}
                     </td>
-                    <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
+                    <td className="px-3 py-2 border-r border-[#0C0C0C]/20">
                       {agent.isActive ? (
-                        <span className="inline-block px-1.5 py-0.5 text-sm font-bold uppercase border border-[#C7D2DF] bg-[#E7F2EF] text-[#0F766E]">
+                        <span className="inline-block px-1.5 py-0.5 text-sm font-bold uppercase border border-[#0C0C0C] bg-[#E5F3EE] text-[#0D9970]">
                           ACTIVE
                         </span>
                       ) : (
-                        <span className="inline-block px-1.5 py-0.5 text-sm font-bold uppercase border border-[#C7D2DF] bg-[#F5F7FA] text-[#53657A]">
+                        <span className="inline-block px-1.5 py-0.5 text-sm font-bold uppercase border border-[#0C0C0C] bg-[#F0E8D0] text-[#59554C]">
                           INACTIVE
                         </span>
                       )}
@@ -267,12 +267,12 @@ export function AgentsPage() {
                             e.stopPropagation();
                             openEditModal(agent);
                           }}
-                          className="inline-flex items-center gap-1 border border-[#C7D2DF] bg-white px-2 py-1 font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white"
+                          className="inline-flex items-center gap-1 border border-[#0C0C0C] bg-white px-2 py-1 font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white"
                         >
                           <Edit className="h-3 w-3" /> EDIT
                         </button>
                       ) : (
-                        <span className="font-mono text-sm text-[#6F8095] uppercase">—</span>
+                        <span className="font-mono text-sm text-[#59554C] uppercase">—</span>
                       )}
                     </td>
                   </tr>
@@ -283,36 +283,36 @@ export function AgentsPage() {
         </div>
 
         {totalPages > 1 && (
-          <div className="shrink-0 flex items-center justify-between px-6 py-3 bg-[#EAF0F5] border-t border-[#C7D2DF]">
-            <span className="font-mono text-sm text-[#53657A] font-bold uppercase tracking-widest">
+          <div className="shrink-0 flex items-center justify-between px-6 py-3 bg-[#E8DFC7] border-t border-[#0C0C0C]">
+            <span className="font-mono text-sm text-[#59554C] font-bold uppercase tracking-widest">
               PAGE {page} OF {totalPages} · {filteredAgents.length} AGENTS
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setPage(1)}
                 disabled={page === 1}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 FIRST
               </button>
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> PREV
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 NEXT <ChevronRight className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => setPage(totalPages)}
                 disabled={page === totalPages}
-                className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#293A50] hover:text-[#F5F7FA] transition-colors"
+                className="flex items-center gap-1 px-3 py-1.5 border border-[#0C0C0C] bg-white font-mono text-sm font-bold uppercase tracking-wider disabled:opacity-40 hover:bg-[#0C0C0C] hover:text-[#F0E8D0] transition-colors"
               >
                 LAST
               </button>
@@ -323,73 +323,73 @@ export function AgentsPage() {
 
       {/* Agent Detail Modal */}
       {selectedAgent && !isEditing && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#293A50]/55 p-4" onClick={() => setSelectedAgent(null)}>
-          <section className="w-full max-w-7xl rounded-xl border border-[#C7D2DF] bg-white p-5 shadow-[0_8px_28px_rgba(41,58,80,0.14)] max-h-[90vh] overflow-auto" onClick={(event) => event.stopPropagation()}>
-            <div className="flex items-start gap-3 border-b border-[#C7D2DF] pb-3">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#0C0C0C]/55 p-4" onClick={() => setSelectedAgent(null)}>
+          <section className="w-full max-w-7xl rounded-[6px] border border-[#0C0C0C] bg-white p-5 shadow-[8px_8px_0_#0C0C0C] max-h-[90vh] overflow-auto" onClick={(event) => event.stopPropagation()}>
+            <div className="flex items-start gap-3 border-b border-[#0C0C0C] pb-3">
               <div className="min-w-0 flex-1">
-                <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C63D33]">AGENT DETAIL</div>
-                <h2 className="mt-1 font-sans font-bold text-3xl uppercase leading-none text-[#293A50]">{selectedAgent.name}</h2>
+                <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C94A00]">AGENT DETAIL</div>
+                <h2 className="mt-1 font-sans font-bold text-3xl uppercase leading-none text-[#0C0C0C]">{selectedAgent.name}</h2>
                 <div className="mt-2 font-mono text-sm font-bold uppercase">
                   {selectedAgent.city || "NO CITY"} · {selectedAgent.phone || "NO PHONE"} · {selectedAgent.email || "NO EMAIL"}
                 </div>
               </div>
-              <button type="button" onClick={() => setSelectedAgent(null)} className="border border-[#C7D2DF] bg-white p-1 hover:bg-[#293A50] hover:text-white" aria-label="Close">
+              <button type="button" onClick={() => setSelectedAgent(null)} className="border border-[#0C0C0C] bg-white p-1 hover:bg-[#0C0C0C] hover:text-white" aria-label="Close">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Case assignment stats — sourced from trademarks.agent text field */}
             <div className="mt-4">
-              <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C63D33] mb-2">CASE ASSIGNMENT (from trademark records)</div>
+              <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C94A00] mb-2">CASE ASSIGNMENT (from trademark records)</div>
               <div className="grid grid-cols-3 gap-2">
-                <div className="border border-[#C7D2DF] bg-white p-3 shadow-none">
-                  <span className="block text-sm font-bold text-[#53657A] uppercase">ASSIGNED (STAGE 2)</span>
-                  <strong className="font-sans font-bold text-2xl text-[#805D33]">
+                <div className="border border-[#0C0C0C] bg-white p-3 shadow-none">
+                  <span className="block text-sm font-bold text-[#59554C] uppercase">ASSIGNED (STAGE 2)</span>
+                  <strong className="font-sans font-bold text-2xl text-[#8B6914]">
                     {caseCountsLoading ? "…" : (caseCounts?.assignedCases ?? "—")}
                   </strong>
                 </div>
-                <div className="border border-[#C7D2DF] bg-white p-3 shadow-none">
-                  <span className="block text-sm font-bold text-[#53657A] uppercase">ACCEPTED (STAGE 2)</span>
-                  <strong className="font-sans font-bold text-2xl text-[#0F766E]">
+                <div className="border border-[#0C0C0C] bg-white p-3 shadow-none">
+                  <span className="block text-sm font-bold text-[#59554C] uppercase">ACCEPTED (STAGE 2)</span>
+                  <strong className="font-sans font-bold text-2xl text-[#0D9970]">
                     {caseCountsLoading ? "…" : (caseCounts?.acceptedCases ?? "—")}
                   </strong>
                 </div>
-                <div className="border border-[#C7D2DF] bg-white p-3 shadow-none">
-                  <span className="block text-sm font-bold text-[#53657A] uppercase">TOTAL CASES</span>
+                <div className="border border-[#0C0C0C] bg-white p-3 shadow-none">
+                  <span className="block text-sm font-bold text-[#59554C] uppercase">TOTAL CASES</span>
                   <strong className="font-sans font-bold text-2xl">
                     {caseCountsLoading ? "…" : (caseCounts?.totalAssignedCases ?? "—")}
                   </strong>
                 </div>
               </div>
-              <p className="mt-1 font-mono text-sm text-[#6F8095] uppercase tracking-wider">
+              <p className="mt-1 font-mono text-sm text-[#59554C] uppercase tracking-wider">
                 Matched by exact agent name — trademarks.agent text field
               </p>
             </div>
 
             {/* Fee financial stats — from agent_fees via agent_summary view */}
             <div className="mt-3">
-              <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C63D33] mb-2">FEE FINANCIAL SUMMARY (from agent_fees)</div>
-              <div className="grid grid-cols-2 gap-3 border border-[#C7D2DF] bg-white p-3 font-mono text-sm uppercase sm:grid-cols-4">
-                <div><span className="block text-sm font-bold text-[#53657A]">CASES W/ FEES</span><strong>{selectedAgent.casesWithFees}</strong></div>
-                <div><span className="block text-sm font-bold text-[#53657A]">TOTAL BILLED</span><strong>{formatCurrency(selectedAgent.totalBilled)}</strong></div>
-                <div><span className="block text-sm font-bold text-[#53657A]">TOTAL RECEIVED</span><strong className="text-[#0F766E]">{formatCurrency(selectedAgent.totalPaid)}</strong></div>
-                <div><span className="block text-sm font-bold text-[#53657A]">BALANCE</span><strong className={selectedAgent.balanceDue > 0 ? "text-[#C63D33]" : "text-[#0F766E]"}>{formatCurrency(selectedAgent.balanceDue)}</strong></div>
+              <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C94A00] mb-2">FEE FINANCIAL SUMMARY (from agent_fees)</div>
+              <div className="grid grid-cols-2 gap-3 border border-[#0C0C0C] bg-white p-3 font-mono text-sm uppercase sm:grid-cols-4">
+                <div><span className="block text-sm font-bold text-[#59554C]">CASES W/ FEES</span><strong>{selectedAgent.casesWithFees}</strong></div>
+                <div><span className="block text-sm font-bold text-[#59554C]">TOTAL BILLED</span><strong>{formatCurrency(selectedAgent.totalBilled)}</strong></div>
+                <div><span className="block text-sm font-bold text-[#59554C]">TOTAL RECEIVED</span><strong className="text-[#0D9970]">{formatCurrency(selectedAgent.totalPaid)}</strong></div>
+                <div><span className="block text-sm font-bold text-[#59554C]">BALANCE</span><strong className={selectedAgent.balanceDue > 0 ? "text-[#C94A00]" : "text-[#0D9970]"}>{formatCurrency(selectedAgent.balanceDue)}</strong></div>
               </div>
             </div>
 
             <div className="mt-4">
-              <h3 className="font-mono text-sm font-bold uppercase text-[#293A50]">Fee Entries</h3>
-              <p className="font-mono text-sm text-[#53657A] mt-1">
+              <h3 className="font-mono text-sm font-bold uppercase text-[#0C0C0C]">Fee Entries</h3>
+              <p className="font-mono text-sm text-[#59554C] mt-1">
                 Fees are managed per-case. Open a specific trademark record to add or edit fees.
               </p>
             </div>
 
-            <div className="mt-3 border border-[#C7D2DF] bg-white overflow-auto max-h-60">
+            <div className="mt-3 border border-[#0C0C0C] bg-white overflow-auto max-h-60">
               <table className="w-full text-left font-mono text-sm whitespace-nowrap">
-                <thead className="bg-[#293A50] text-[#F5F7FA]">
+                <thead className="bg-[#0C0C0C] text-[#F0E8D0]">
                   <tr>
                     {["CASE", "APP NAME", "DESCRIPTION", "BILLED", "PAID", "BALANCE", "DATE", "STATUS", "ACTIONS"].map((h, i) => (
-                      <th key={`${h}-${i}`} className="px-2 py-2 border-r border-[#293A50] font-bold tracking-wider uppercase text-sm last:border-r-0">
+                      <th key={`${h}-${i}`} className="px-2 py-2 border-r border-[#0C0C0C] font-bold tracking-wider uppercase text-sm last:border-r-0">
                         {h}
                       </th>
                     ))}
@@ -398,24 +398,24 @@ export function AgentsPage() {
                 <tbody>
                   {feesLoading ? (
                     <tr>
-                      <td colSpan={9} className="px-4 py-8 text-center font-bold text-[#53657A] animate-pulse">
+                      <td colSpan={9} className="px-4 py-8 text-center font-bold text-[#59554C] animate-pulse">
                         LOADING FEES…
                       </td>
                     </tr>
                   ) : agentFees.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="px-4 py-8 text-center font-mono text-sm text-[#6F8095]">
+                      <td colSpan={9} className="px-4 py-8 text-center font-mono text-sm text-[#59554C]">
                         No fee entries yet.
                       </td>
                     </tr>
                   ) : (
                     agentFees.map((fee) => (
-                      <tr key={fee.id} className="border-b border-[#C7D2DF]/70">
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70 font-bold">
+                      <tr key={fee.id} className="border-b border-[#0C0C0C]/20">
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20 font-bold">
                           {fee.trademarkId ? (
                             <Link
                               href={`/record/${fee.trademarkId}`}
-                              className="inline-flex items-center gap-1 text-[#C63D33] hover:underline"
+                              className="inline-flex items-center gap-1 text-[#C94A00] hover:underline"
                               title={`View record ${fee.caseNumber || ""}`}
                             >
                               <span>{fee.caseNumber || "—"}</span>
@@ -425,17 +425,17 @@ export function AgentsPage() {
                             fee.caseNumber || "—"
                           )}
                         </td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70 max-w-[150px] truncate">{fee.appName || "—"}</td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70">{fee.description}</td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70">{formatCurrency(fee.amountBilled)}</td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70 text-[#0F766E]">{formatCurrency(fee.amountPaid)}</td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70 font-bold">{formatCurrency(fee.balanceDue)}</td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70">{fee.feeDate}</td>
-                        <td className="px-2 py-1.5 border-r border-[#C7D2DF]/70">
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20 max-w-[150px] truncate">{fee.appName || "—"}</td>
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20">{fee.description}</td>
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20">{formatCurrency(fee.amountBilled)}</td>
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20 text-[#0D9970]">{formatCurrency(fee.amountPaid)}</td>
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20 font-bold">{formatCurrency(fee.balanceDue)}</td>
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20">{fee.feeDate}</td>
+                        <td className="px-2 py-1.5 border-r border-[#0C0C0C]/20">
                           {fee.paid ? (
-                            <CheckCircle className="h-4 w-4 text-[#0F766E]" />
+                            <CheckCircle className="h-4 w-4 text-[#0D9970]" />
                           ) : (
-                            <AlertCircle className="h-4 w-4 text-[#C63D33]" />
+                            <AlertCircle className="h-4 w-4 text-[#C94A00]" />
                           )}
                         </td>
                         <td className="px-2 py-1.5">
@@ -447,7 +447,7 @@ export function AgentsPage() {
                                 }
                               }}
                               disabled={deleteFeeMutation.isPending}
-                              className="border-2 border-[#C63D33] bg-white px-2 py-1 font-mono text-sm font-bold uppercase text-[#C63D33] hover:bg-[#C63D33] hover:text-white transition-colors disabled:opacity-50"
+                              className="border-2 border-[#C94A00] bg-white px-2 py-1 font-mono text-sm font-bold uppercase text-[#C94A00] hover:bg-[#C94A00] hover:text-white transition-colors disabled:opacity-50"
                               title="Delete fee"
                             >
                               <Trash2 className="h-3 w-3" />
@@ -466,60 +466,60 @@ export function AgentsPage() {
 
       {/* Edit/Create Modal */}
       {isEditing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#293A50]/55 p-4" onClick={() => setIsEditing(false)}>
-          <section className="w-full max-w-md rounded-xl border border-[#C7D2DF] bg-white p-5 shadow-[0_8px_28px_rgba(41,58,80,0.14)]" onClick={(event) => event.stopPropagation()}>
-            <div className="flex items-start gap-3 border-b border-[#C7D2DF] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0C0C]/55 p-4" onClick={() => setIsEditing(false)}>
+          <section className="w-full max-w-md rounded-[6px] border border-[#0C0C0C] bg-white p-5 shadow-[8px_8px_0_#0C0C0C]" onClick={(event) => event.stopPropagation()}>
+            <div className="flex items-start gap-3 border-b border-[#0C0C0C] pb-3">
               <div className="min-w-0 flex-1">
-                <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C63D33]">
+                <div className="font-mono text-sm font-bold uppercase tracking-widest text-[#C94A00]">
                   {selectedAgent ? "EDIT AGENT" : "NEW AGENT"}
                 </div>
-                <h2 className="mt-1 font-sans font-bold text-2xl uppercase leading-none text-[#293A50]">
+                <h2 className="mt-1 font-sans font-bold text-2xl uppercase leading-none text-[#0C0C0C]">
                   {selectedAgent ? selectedAgent.name : "CREATE AGENT"}
                 </h2>
               </div>
-              <button type="button" onClick={() => setIsEditing(false)} className="border border-[#C7D2DF] bg-white p-1 hover:bg-[#293A50] hover:text-white" aria-label="Close">
+              <button type="button" onClick={() => setIsEditing(false)} className="border border-[#0C0C0C] bg-white p-1 hover:bg-[#0C0C0C] hover:text-white" aria-label="Close">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="mt-4 flex flex-col gap-3">
               <div>
-                <label className="font-mono text-sm font-bold uppercase text-[#53657A]">NAME *</label>
+                <label className="font-mono text-sm font-bold uppercase text-[#59554C]">NAME *</label>
                 <input
                   type="text"
                   value={editForm.name}
                   onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                  className="mt-1 h-10 w-full px-3 border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
+                  className="mt-1 h-10 w-full px-3 border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00]"
                   placeholder="Agent name"
                 />
               </div>
               <div>
-                <label className="font-mono text-sm font-bold uppercase text-[#53657A]">CITY</label>
+                <label className="font-mono text-sm font-bold uppercase text-[#59554C]">CITY</label>
                 <input
                   type="text"
                   value={editForm.city || ""}
                   onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                  className="mt-1 h-10 w-full px-3 border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
+                  className="mt-1 h-10 w-full px-3 border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00]"
                   placeholder="City"
                 />
               </div>
               <div>
-                <label className="font-mono text-sm font-bold uppercase text-[#53657A]">PHONE</label>
+                <label className="font-mono text-sm font-bold uppercase text-[#59554C]">PHONE</label>
                 <input
                   type="text"
                   value={editForm.phone || ""}
                   onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                  className="mt-1 h-10 w-full px-3 border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
+                  className="mt-1 h-10 w-full px-3 border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00]"
                   placeholder="Phone number"
                 />
               </div>
               <div>
-                <label className="font-mono text-sm font-bold uppercase text-[#53657A]">EMAIL</label>
+                <label className="font-mono text-sm font-bold uppercase text-[#59554C]">EMAIL</label>
                 <input
                   type="email"
                   value={editForm.email || ""}
                   onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                  className="mt-1 h-10 w-full px-3 border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
+                  className="mt-1 h-10 w-full px-3 border border-[#0C0C0C] font-mono text-sm focus:outline-2 focus:outline-[#C94A00]"
                   placeholder="Email address"
                 />
               </div>
@@ -530,9 +530,9 @@ export function AgentsPage() {
                     id="isActive"
                     checked={editForm.isActive ?? true}
                     onChange={(e) => setEditForm({ ...editForm, isActive: e.target.checked })}
-                    className="w-4 h-4 border border-[#C7D2DF]"
+                    className="w-4 h-4 border border-[#0C0C0C]"
                   />
-                  <label htmlFor="isActive" className="font-mono text-sm text-[#53657A]">ACTIVE</label>
+                  <label htmlFor="isActive" className="font-mono text-sm text-[#59554C]">ACTIVE</label>
                 </div>
               )}
             </div>
@@ -541,13 +541,13 @@ export function AgentsPage() {
               <button
                 onClick={selectedAgent ? handleUpdateAgent : handleCreateAgent}
                 disabled={createMutation.isPending || updateMutation.isPending}
-                className="flex-1 border-2 border-[#0F766E] bg-[#E7F2EF] px-3 py-2 font-mono text-sm font-bold uppercase text-[#0F766E] hover:bg-[#0F766E] hover:text-white transition-colors disabled:opacity-50"
+                className="flex-1 border-2 border-[#0D9970] bg-[#E5F3EE] px-3 py-2 font-mono text-sm font-bold uppercase text-[#0D9970] hover:bg-[#0D9970] hover:text-white transition-colors disabled:opacity-50"
               >
                 {createMutation.isPending || updateMutation.isPending ? "SAVING…" : selectedAgent ? "UPDATE" : "CREATE"}
               </button>
               <button
                 onClick={() => setIsEditing(false)}
-                className="flex-1 border-2 border-[#C63D33] bg-white px-3 py-2 font-mono text-sm font-bold uppercase text-[#C63D33] hover:bg-[#C63D33] hover:text-white transition-colors"
+                className="flex-1 border-2 border-[#C94A00] bg-white px-3 py-2 font-mono text-sm font-bold uppercase text-[#C94A00] hover:bg-[#C94A00] hover:text-white transition-colors"
               >
                 CANCEL
               </button>

@@ -41,79 +41,79 @@ export function ReceiptPrintModal({ isOpen, onClose, receipt }: ReceiptPrintModa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-2xl bg-[#FFFFFF] border-[3px] border-[#293A50] shadow-[0_2px_10px_rgba(41,58,80,0.07)] flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C0C0C]/72">
+      <div className="w-full max-w-2xl bg-[#FAF6EE] rounded-[6px] border-[3px] border-[#0C0C0C] shadow-[8px_8px_0_#0C0C0C] flex flex-col max-h-[92vh] overflow-hidden">
         {/* Modal Controls (Hidden in Print) */}
-        <div className="bg-[#293A50] text-[#FFFFFF] px-5 py-3 flex items-center justify-between border-b border-[#C7D2DF] print:hidden">
-          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#805D33]">
-            <CheckCircle className="w-4 h-4 text-[#0F766E]" />
+        <div className="bg-[#0C0C0C] text-[#FFFFFF] px-5 py-3 flex items-center justify-between border-b border-[#0C0C0C] print:hidden">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#8B6914]">
+            <CheckCircle className="w-4 h-4 text-[#0D9970]" />
             <span>OFFICIAL RECEIPT VOUCHER &middot; {receiptNumber}</span>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="bg-[#0F766E] text-white border-2 border-white px-3 py-1 font-mono text-xs font-bold uppercase flex items-center gap-1.5 shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:brightness-110"
+              className="bg-[#0D9970] text-white border-2 border-white px-3 py-1 font-mono text-xs font-bold uppercase flex items-center gap-1.5 shadow-[3px_3px_0_#0C0C0C] hover:brightness-110"
             >
               <Printer className="w-3.5 h-3.5" />
               PRINT RECEIPT
             </button>
-            <button onClick={onClose} className="text-[#6F8095] hover:text-white p-1">
+            <button onClick={onClose} className="text-[#59554C] hover:text-white p-1">
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         {/* Printable Receipt Paper */}
-        <div className="p-6 sm:p-8 overflow-y-auto bg-white font-sans text-[#293A50] space-y-6 print:p-0 print:m-0">
+        <div className="p-6 sm:p-8 overflow-y-auto bg-white font-sans text-[#0C0C0C] space-y-6 print:p-0 print:m-0">
           {/* Header */}
-          <div className="border-b-[3px] border-[#293A50] pb-4 flex items-start justify-between gap-4">
+          <div className="border-b-[3px] border-[#0C0C0C] pb-4 flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-[#C63D33] border border-[#C7D2DF] rounded-[4px] flex items-center justify-center font-sans font-bold text-3xl text-white">
+              <div className="w-12 h-12 bg-[#C94A00] border border-[#0C0C0C] rounded-[4px] flex items-center justify-center font-sans font-bold text-3xl text-white">
                 B
               </div>
               <div>
-                <h1 className="font-sans font-bold text-2xl sm:text-3xl tracking-wide leading-none text-[#293A50]">
+                <h1 className="font-sans font-bold text-2xl sm:text-3xl tracking-wide leading-none text-[#0C0C0C]">
                   BRANDEX LAW ASSOCIATES
                 </h1>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C63D33] mt-0.5">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C94A00] mt-0.5">
                   Advocates &bull; Trademark Attorneys &bull; IP Consultants
                 </p>
-                <p className="font-mono text-[10px] text-[#53657A] mt-0.5">
+                <p className="font-mono text-[10px] text-[#59554C] mt-0.5">
                   info@brandex.pk &bull; brandex.pk &bull; +92 336 0015009
                 </p>
               </div>
             </div>
 
             <div className="text-right font-mono">
-              <div className="text-[10px] font-bold uppercase text-[#53657A]">RECEIPT NO.</div>
-              <div className="text-base font-bold text-[#293A50]">{receiptNumber}</div>
-              <div className="text-[11px] text-[#53657A] mt-1">DATE: {date}</div>
+              <div className="text-[10px] font-bold uppercase text-[#59554C]">RECEIPT NO.</div>
+              <div className="text-base font-bold text-[#0C0C0C]">{receiptNumber}</div>
+              <div className="text-[11px] text-[#59554C] mt-1">DATE: {date}</div>
             </div>
           </div>
 
           {/* Acknowledgement Statement */}
-          <div className="bg-[#FFFFFF] border border-[#C7D2DF] p-4 font-mono text-xs space-y-2">
-            <div className="flex items-center justify-between border-b border-[#C7D2DF] pb-2">
-              <span className="text-[#53657A] uppercase">Received With Thanks From:</span>
-              <span className="font-bold text-[#293A50] text-sm uppercase">
+          <div className="bg-[#FFFFFF] border border-[#0C0C0C] p-4 font-mono text-xs space-y-2">
+            <div className="flex items-center justify-between border-b border-[#0C0C0C] pb-2">
+              <span className="text-[#59554C] uppercase">Received With Thanks From:</span>
+              <span className="font-bold text-[#0C0C0C] text-sm uppercase">
                 {receipt.clientCode || "CLIENT ACCOUNT"}
               </span>
             </div>
-            <div className="flex items-center justify-between border-b border-[#C7D2DF] pb-2">
-              <span className="text-[#53657A] uppercase">Trademark Application / Case:</span>
-              <span className="font-bold text-[#293A50] text-sm uppercase">
+            <div className="flex items-center justify-between border-b border-[#0C0C0C] pb-2">
+              <span className="text-[#59554C] uppercase">Trademark Application / Case:</span>
+              <span className="font-bold text-[#0C0C0C] text-sm uppercase">
                 {caseName}
               </span>
             </div>
             {receipt.tmNumber && (
-              <div className="flex items-center justify-between border-b border-[#C7D2DF] pb-2">
-                <span className="text-[#53657A] uppercase">IPO TM CPR Number:</span>
-                <span className="font-bold text-[#293A50]">{receipt.tmNumber}</span>
+              <div className="flex items-center justify-between border-b border-[#0C0C0C] pb-2">
+                <span className="text-[#59554C] uppercase">IPO TM CPR Number:</span>
+                <span className="font-bold text-[#0C0C0C]">{receipt.tmNumber}</span>
               </div>
             )}
             <div className="flex items-center justify-between">
-              <span className="text-[#53657A] uppercase">Stage Allocation:</span>
-              <span className="font-bold text-[#0F766E] uppercase bg-[#0F766E]/10 border border-[#0F766E] px-2 py-0.5">
+              <span className="text-[#59554C] uppercase">Stage Allocation:</span>
+              <span className="font-bold text-[#0D9970] uppercase bg-[#0D9970]/10 border border-[#0D9970] px-2 py-0.5">
                 {stage === "S1"
                   ? "Stage 1 (Filing & Examination)"
                   : stage === "S2"
@@ -126,50 +126,50 @@ export function ReceiptPrintModal({ isOpen, onClose, receipt }: ReceiptPrintModa
           </div>
 
           {/* Payment Amount Card */}
-          <div className="border-[3px] border-[#293A50] bg-[#FFFFFF] p-5 flex items-center justify-between shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+          <div className="border-[3px] border-[#0C0C0C] bg-[#FFFFFF] p-5 flex items-center justify-between shadow-[3px_3px_0_#0C0C0C]">
             <div>
-              <div className="font-mono text-xs uppercase font-bold text-[#53657A]">
+              <div className="font-mono text-xs uppercase font-bold text-[#59554C]">
                 Amount Received (Net Cleared)
               </div>
-              <div className="font-mono text-xs text-[#53657A] mt-1">
-                Via: <span className="font-bold uppercase text-[#293A50]">{method}</span> &bull; {bank}
+              <div className="font-mono text-xs text-[#59554C] mt-1">
+                Via: <span className="font-bold uppercase text-[#0C0C0C]">{method}</span> &bull; {bank}
                 {ref ? ` (Ref: ${ref})` : ""}
               </div>
             </div>
             <div className="text-right">
-              <div className="font-sans font-bold text-3xl sm:text-4xl text-[#0F766E] leading-none">
+              <div className="font-sans font-bold text-3xl sm:text-4xl text-[#0D9970] leading-none">
                 PKR {amount.toLocaleString()}
               </div>
-              <div className="font-mono text-[10px] font-bold uppercase text-[#0F766E] mt-1">
+              <div className="font-mono text-[10px] font-bold uppercase text-[#0D9970] mt-1">
                 STATUS: FULLY CLEARED / VERIFIED
               </div>
             </div>
           </div>
 
           {receipt.notes && (
-            <div className="border border-[#C7D2DF] p-3 font-mono text-xs text-[#344C68] bg-[#F5F7FA]">
-              <span className="font-bold text-[#293A50]">Notes: </span>
+            <div className="border border-[#0C0C0C] p-3 font-mono text-xs text-[#1C1C1C] bg-[#F0E8D0]">
+              <span className="font-bold text-[#0C0C0C]">Notes: </span>
               {receipt.notes}
             </div>
           )}
 
           {/* Bank Accounts Footer for Client Verification */}
-          <div className="pt-4 border-t border-[#C7D2DF] text-[10px] font-mono text-[#53657A] space-y-1">
-            <div className="font-bold uppercase text-[#293A50]">Brandex Official Accounts:</div>
+          <div className="pt-4 border-t border-[#0C0C0C] text-[10px] font-mono text-[#59554C] space-y-1">
+            <div className="font-bold uppercase text-[#0C0C0C]">Brandex Official Accounts:</div>
             <div>&bull; United Bank Limited (UBL) - Title: Brandex Pk - A/C: 0209301813886 (IBAN: PK85UNIL0109000301813886)</div>
             <div>&bull; Meezan Bank Limited - Title: Brandex.pk - A/C: 9814-0104862477 (IBAN: PK12MEZN0098140104862477)</div>
             <div>&bull; EasyPaisa (Till 214114) / JazzCash (Raast): 0336-0015009</div>
           </div>
 
           {/* Signatures */}
-          <div className="pt-8 flex justify-between items-end font-mono text-xs border-t border-dashed border-[#C7D2DF]">
+          <div className="pt-8 flex justify-between items-end font-mono text-xs border-t border-dashed border-[#0C0C0C]">
             <div>
-              <div className="w-36 border-b border-[#293A50] mb-1" />
-              <div className="text-[10px] uppercase text-[#53657A]">Prepared By (Staff)</div>
+              <div className="w-36 border-b border-[#0C0C0C] mb-1" />
+              <div className="text-[10px] uppercase text-[#59554C]">Prepared By (Staff)</div>
             </div>
             <div className="text-right">
-              <div className="w-48 border-b border-[#293A50] mb-1 ml-auto" />
-              <div className="text-[10px] uppercase text-[#53657A]">Authorized Signatory / Seal</div>
+              <div className="w-48 border-b border-[#0C0C0C] mb-1 ml-auto" />
+              <div className="text-[10px] uppercase text-[#59554C]">Authorized Signatory / Seal</div>
             </div>
           </div>
         </div>

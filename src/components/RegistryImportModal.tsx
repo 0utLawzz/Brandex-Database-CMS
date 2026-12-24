@@ -142,21 +142,21 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
   const hasDryRun = kind === "trademark" ? Boolean(tmDryRun) : Boolean(dryRun);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col border border-[#C7D2DF] bg-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0C0C]/72 p-4">
+      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-[6px] border-[3px] border-[#0C0C0C] bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
         {/* Header */}
-        <div className="flex items-center gap-3 border-b border-[#C7D2DF] bg-[#EAF0F5] px-4 py-3">
-          <FileSpreadsheet className="h-5 w-5 text-[#C63D33]" />
-          <h2 className="font-sans font-bold text-xl uppercase tracking-widest text-[#293A50]">
+        <div className="flex items-center gap-3 border-b border-[#0C0C0C] bg-[#E8DFC7] px-4 py-3">
+          <FileSpreadsheet className="h-5 w-5 text-[#C94A00]" />
+          <h2 className="font-sans font-bold text-xl uppercase tracking-widest text-[#0C0C0C]">
             Admin CSV Import
           </h2>
-          <span className="ml-auto font-mono text-[10px] font-bold uppercase tracking-widest text-[#53657A]">
+          <span className="ml-auto font-mono text-[10px] font-bold uppercase tracking-widest text-[#59554C]">
             Dry-run first
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 border border-transparent hover:border-[#293A50] hover:bg-white transition-colors"
+            className="p-1 border border-transparent hover:border-[#0C0C0C] hover:bg-white transition-colors"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -164,7 +164,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
         </div>
 
         {/* Kind toggle */}
-        <div className="flex flex-wrap gap-2 border-b border-[#C7D2DF] bg-[#F5F7FA] px-4 py-3">
+        <div className="flex flex-wrap gap-2 border-b border-[#0C0C0C] bg-[#F0E8D0] px-4 py-3">
           {(() => {
             const kinds: Kind[] = showOnly ? [showOnly] : ["form", "journal", "trademark"];
             return kinds.map((k) => (
@@ -175,8 +175,8 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                   setKind(k);
                   resetState();
                 }}
-                className={`h-9 px-4 font-mono text-xs font-bold uppercase tracking-wider border border-[#C7D2DF] transition-all ${
-                  kind === k ? "bg-[#C63D33] text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]" : "bg-white text-[#293A50] hover:bg-[#EAF0F5]"
+                className={`h-9 px-4 font-mono text-xs font-bold uppercase tracking-wider border border-[#0C0C0C] transition-all ${
+                  kind === k ? "bg-[#C94A00] text-white shadow-[3px_3px_0_#0C0C0C]" : "bg-white text-[#0C0C0C] hover:bg-[#E8DFC7]"
                 }`}
               >
                 {k === "form"
@@ -190,22 +190,22 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
         </div>
 
         {/* File + actions */}
-        <div className="space-y-3 border-b border-[#C7D2DF] px-4 py-4">
+        <div className="space-y-3 border-b border-[#0C0C0C] px-4 py-4">
           {/* Column hints */}
           {kind === "trademark" ? (
             <div className="space-y-1">
-              <p className="font-mono text-[11px] text-[#53657A]">
-                <span className="font-bold text-[#C63D33]">Required:</span>{" "}
+              <p className="font-mono text-[11px] text-[#59554C]">
+                <span className="font-bold text-[#C94A00]">Required:</span>{" "}
                 type (X/A/N), client_code, case_number, application_name, city
               </p>
-              <p className="font-mono text-[11px] text-[#53657A]">
+              <p className="font-mono text-[11px] text-[#59554C]">
                 <span className="font-bold">Optional:</span>{" "}
                 filing_date, client_name, tm_cpr_number, nice_class, case_type, agent, notes (status defaults to STAGE 1 / Filing)
               </p>
-              <div className="mt-1 flex items-start gap-2 border border-[#805D33]/50 bg-[#805D33]/8 px-3 py-2">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#805D33]" />
-                <p className="font-mono text-[10px] text-[#53657A]">
-                  <span className="font-bold text-[#805D33]">Safety rules:</span>{" "}
+              <div className="mt-1 flex items-start gap-2 border border-[#D4A800]/50 bg-[#D4A800]/8 px-3 py-2">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B6914]" />
+                <p className="font-mono text-[10px] text-[#59554C]">
+                  <span className="font-bold text-[#8B6914]">Safety rules:</span>{" "}
                   Imported records start at Stage&nbsp;1 / Filing with payment <span className="font-bold">UNVERIFIED</span>.
                   Use the Record&nbsp;View payment section to manually attest payment after import.
                   System fields (id, version, payment fields, image fields) are never imported.
@@ -213,7 +213,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
               </div>
             </div>
           ) : (
-            <p className="font-mono text-[11px] text-[#53657A]">
+            <p className="font-mono text-[11px] text-[#59554C]">
               {kind === "form"
                 ? "Expected columns: serial, office, TM number, class, type (tm5/tm6/tm11/tm16/tm56), status, date (col G)."
                 : "Expected columns: Journal No, Journal Date, Application No (TM), Class, Applicant, Agent, Date of Filing, Generated Doc."}
@@ -221,7 +221,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
           )}
 
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex h-10 cursor-pointer items-center gap-2 border border-[#C7D2DF] bg-white px-4 font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#EAF0F5]">
+            <label className="flex h-10 cursor-pointer items-center gap-2 border border-[#0C0C0C] bg-white px-4 font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#E8DFC7]">
               <Upload className="h-4 w-4" />
               Choose CSV
               <input
@@ -231,25 +231,25 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                 onChange={(e) => onFile(e.target.files?.[0] ?? null)}
               />
             </label>
-            <span className="font-mono text-xs text-[#293A50]">{fileName || "No file selected"}</span>
+            <span className="font-mono text-xs text-[#0C0C0C]">{fileName || "No file selected"}</span>
             <button
               type="button"
               onClick={runDry}
               disabled={running || !csvText}
-              className="ml-auto flex h-10 items-center gap-2 border-2 border-[#0F766E] bg-[#0F766E] px-4 font-mono text-xs font-bold uppercase tracking-wider text-white disabled:opacity-40"
+              className="ml-auto flex h-10 items-center gap-2 border-2 border-[#0D9970] bg-[#0D9970] px-4 font-mono text-xs font-bold uppercase tracking-wider text-white disabled:opacity-40"
             >
               {running ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {running ? "Running…" : "Dry-run"}
             </button>
           </div>
           {error && (
-            <div className="flex items-start gap-2 border-2 border-[#C63D33] bg-[#C63D33]/10 px-3 py-2 font-mono text-xs text-[#C63D33]">
+            <div className="flex items-start gap-2 border-2 border-[#C94A00] bg-[#C94A00]/10 px-3 py-2 font-mono text-xs text-[#C94A00]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
           {commitMsg && (
-            <div className="flex items-start gap-2 border-2 border-[#0F766E] bg-[#0F766E]/10 px-3 py-2 font-mono text-xs text-[#0F766E]">
+            <div className="flex items-start gap-2 border-2 border-[#0D9970] bg-[#0D9970]/10 px-3 py-2 font-mono text-xs text-[#0D9970]">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{commitMsg}</span>
             </div>
@@ -259,7 +259,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
         {/* Results */}
         <div className="min-h-0 flex-1 overflow-auto px-4 py-3">
           {!hasDryRun && (
-            <p className="py-8 text-center font-mono text-xs font-bold uppercase tracking-widest text-[#6F8095]">
+            <p className="py-8 text-center font-mono text-xs font-bold uppercase tracking-widest text-[#59554C]">
               Upload a CSV and run dry-run to preview inserts.
             </p>
           )}
@@ -278,18 +278,18 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                 ].map(([label, value]) => (
                   <div
                     key={String(label)}
-                    className="border border-[#C7D2DF] bg-white px-3 py-2 text-center shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
+                    className="border-2 border-[#0C0C0C] bg-white px-3 py-2 text-center shadow-[3px_3px_0_#0C0C0C]"
                   >
-                    <div className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#53657A]">
+                    <div className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#59554C]">
                       {label}
                     </div>
-                    <div className="font-sans font-bold text-2xl text-[#293A50]">{value}</div>
+                    <div className="font-sans font-bold text-2xl text-[#0C0C0C]">{value}</div>
                   </div>
                 ))}
               </div>
 
               {tmDryRun.errors.length > 0 && (
-                <div className="max-h-28 overflow-auto border border-[#C63D33]/40 bg-[#C63D33]/5 p-2 font-mono text-[10px] text-[#C63D33]">
+                <div className="max-h-28 overflow-auto border border-[#C94A00]/40 bg-[#C94A00]/5 p-2 font-mono text-[10px] text-[#C94A00]">
                   {tmDryRun.errors.slice(0, 40).map((e, i) => (
                     <div key={i}>{e}</div>
                   ))}
@@ -299,9 +299,9 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                 </div>
               )}
 
-              <div className="max-h-56 overflow-auto border border-[#C7D2DF] bg-white">
+              <div className="max-h-56 overflow-auto border border-[#0C0C0C] bg-white">
                 <table className="w-full font-mono text-[10px]">
-                  <thead className="sticky top-0 bg-[#293A50] text-[#F5F7FA]">
+                  <thead className="sticky top-0 bg-[#0C0C0C] text-[#F0E8D0]">
                     <tr>
                       <th className="px-2 py-1.5 text-left">Row</th>
                       <th className="px-2 py-1.5 text-left">Action</th>
@@ -317,13 +317,13 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                         key={idx}
                         className={
                           item.action === "insert"
-                            ? "border-b border-[#C7D2DF]/70 bg-[#0F766E]/5"
+                            ? "border-b border-[#0C0C0C]/20 bg-[#0D9970]/5"
                             : item.action === "skip_db_dup"
-                              ? "border-b border-[#C7D2DF]/70 bg-[#805D33]/8"
-                              : "border-b border-[#C7D2DF]/70 bg-[#6F8095]/10"
+                              ? "border-b border-[#0C0C0C]/20 bg-[#D4A800]/8"
+                              : "border-b border-[#0C0C0C]/20 bg-[#59554C]/10"
                         }
                       >
-                        <td className="px-2 py-1 text-[#53657A]">{item.sourceRow}</td>
+                        <td className="px-2 py-1 text-[#59554C]">{item.sourceRow}</td>
                         <td className="px-2 py-1 font-bold uppercase">
                           {item.action === "insert"
                             ? "INSERT"
@@ -340,7 +340,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                   </tbody>
                 </table>
                 {tmDryRun.items.length > 200 && (
-                  <p className="px-2 py-1 text-center font-mono text-[10px] text-[#53657A]">
+                  <p className="px-2 py-1 text-center font-mono text-[10px] text-[#59554C]">
                     Showing first 200 of {tmDryRun.items.length}
                   </p>
                 )}
@@ -360,18 +360,18 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                 ].map(([label, value]) => (
                   <div
                     key={String(label)}
-                    className="border border-[#C7D2DF] bg-white px-3 py-2 text-center shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
+                    className="border-2 border-[#0C0C0C] bg-white px-3 py-2 text-center shadow-[3px_3px_0_#0C0C0C]"
                   >
-                    <div className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#53657A]">
+                    <div className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#59554C]">
                       {label}
                     </div>
-                    <div className="font-sans font-bold text-2xl text-[#293A50]">{value}</div>
+                    <div className="font-sans font-bold text-2xl text-[#0C0C0C]">{value}</div>
                   </div>
                 ))}
               </div>
 
               {dryRun.errors.length > 0 && (
-                <div className="max-h-28 overflow-auto border border-[#C63D33]/40 bg-[#C63D33]/5 p-2 font-mono text-[10px] text-[#C63D33]">
+                <div className="max-h-28 overflow-auto border border-[#C94A00]/40 bg-[#C94A00]/5 p-2 font-mono text-[10px] text-[#C94A00]">
                   {dryRun.errors.slice(0, 40).map((e, i) => (
                     <div key={i}>{e}</div>
                   ))}
@@ -381,9 +381,9 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                 </div>
               )}
 
-              <div className="max-h-56 overflow-auto border border-[#C7D2DF] bg-white">
+              <div className="max-h-56 overflow-auto border border-[#0C0C0C] bg-white">
                 <table className="w-full font-mono text-[10px]">
-                  <thead className="sticky top-0 bg-[#293A50] text-[#F5F7FA]">
+                  <thead className="sticky top-0 bg-[#0C0C0C] text-[#F0E8D0]">
                     <tr>
                       <th className="px-2 py-1.5 text-left">Action</th>
                       <th className="px-2 py-1.5 text-left">Detail</th>
@@ -395,8 +395,8 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                         key={idx}
                         className={
                           item.action === "insert"
-                            ? "border-b border-[#C7D2DF]/70 bg-[#0F766E]/5"
-                            : "border-b border-[#C7D2DF]/70 bg-[#6F8095]/10"
+                            ? "border-b border-[#0C0C0C]/20 bg-[#0D9970]/5"
+                            : "border-b border-[#0C0C0C]/20 bg-[#59554C]/10"
                         }
                       >
                         <td className="px-2 py-1 font-bold uppercase">
@@ -408,7 +408,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
                   </tbody>
                 </table>
                 {dryRun.items.length > 200 && (
-                  <p className="px-2 py-1 text-center text-[#53657A]">
+                  <p className="px-2 py-1 text-center text-[#59554C]">
                     Showing first 200 of {dryRun.items.length}
                   </p>
                 )}
@@ -418,16 +418,16 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-3 border-t border-[#C7D2DF] bg-[#EAF0F5] px-4 py-3">
+        <div className="flex items-center gap-3 border-t border-[#0C0C0C] bg-[#E8DFC7] px-4 py-3">
           <button
             type="button"
             onClick={onClose}
-            className="h-10 border border-[#C7D2DF] bg-white px-4 font-mono text-xs font-bold uppercase tracking-wider"
+            className="h-10 border border-[#0C0C0C] bg-white px-4 font-mono text-xs font-bold uppercase tracking-wider"
           >
             Close
           </button>
           {kind === "trademark" && (
-            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#53657A]">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#59554C]">
               <Database className="h-3.5 w-3.5" />
               Main trademark database
             </div>
@@ -436,7 +436,7 @@ export function RegistryImportModal({ onClose, onCommitted, defaultKind = "form"
             type="button"
             onClick={runCommit}
             disabled={commitDisabled}
-            className="ml-auto flex h-10 items-center gap-2 border-2 border-[#C63D33] bg-[#C63D33] px-4 font-mono text-xs font-bold uppercase tracking-wider text-white disabled:opacity-40"
+            className="ml-auto flex h-10 items-center gap-2 border-2 border-[#C94A00] bg-[#C94A00] px-4 font-mono text-xs font-bold uppercase tracking-wider text-white disabled:opacity-40"
           >
             {committing ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             {committing ? "Importing…" : commitLabel}

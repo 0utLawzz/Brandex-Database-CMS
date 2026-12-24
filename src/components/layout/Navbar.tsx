@@ -56,29 +56,34 @@ export function Navbar() {
 
   return (
     <>
-      <header className="header-strip sticky top-0 z-40 bg-[#293A50] min-h-[60px] border-b-[3px] border-[#C63D33] text-white flex items-center px-4 sm:px-6 gap-4 sm:gap-6 shrink-0 print:hidden justify-between shadow-[0_2px_10px_rgba(41,58,80,0.18)]">
+      <header className="bx-nav min-h-[58px] bg-[#0C0C0C] border-b-[3px] border-[#C94A00] shadow-[0_4px_0_#0C0C0C] text-[#FAF6EE] flex items-center px-4 sm:px-6 gap-4 sm:gap-6 shrink-0 print:hidden justify-between">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 text-white no-underline hover:opacity-95 transition-opacity whitespace-nowrap">
-          <div className="w-8 h-8 bg-[#C63D33] border border-white/30 rounded-lg flex items-center justify-center font-sans font-extrabold text-base leading-none text-white shrink-0">
-            B
+        <Link href="/" className="flex items-center gap-3 shrink-0 text-[#FAF6EE] no-underline hover:opacity-95 transition-opacity whitespace-nowrap">
+          <div className="w-9 h-9 bg-[#7A1F1F] border-2 border-[#C9A227] rounded-[4px] flex items-center justify-center bx-display text-2xl leading-none text-[#C9A227] shrink-0">
+            R
           </div>
-          <span className="font-sans font-bold text-base sm:text-lg tracking-tight leading-none text-white whitespace-nowrap">
-            Brandex Law Associates
-          </span>
+          <div className="flex flex-col leading-none">
+            <span className="bx-display text-2xl sm:text-[1.7rem] tracking-wider text-[#FAF6EE] whitespace-nowrap">
+              BRANDEX LAW ASSOCIATES
+            </span>
+            <span className="font-mono text-[10px] text-[#C9A227] uppercase tracking-widest mt-0.5">
+              Trademark &amp; IP Registry
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="header-nav hidden xl:flex flex-1 items-center justify-center gap-1">
+        <nav className="hidden xl:flex flex-1 items-center justify-center gap-1">
           {NAV_ITEMS.map(({ href, label }) => {
             const active = isActive(href);
             return (
               <Link
                 key={href}
                 href={href}
-                className={`px-3 py-1.5 rounded-lg font-sans text-xs font-semibold tracking-wide transition-colors whitespace-nowrap shrink-0 no-underline ${
+                className={`px-3 py-1.5 rounded-[4px] font-mono text-[11px] font-medium uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 no-underline border-2 ${
                   active
-                    ? "bg-[#C63D33] text-white"
-                    : "text-white/75 hover:text-white hover:bg-[#344C68]"
+                    ? "bg-[#C94A00] text-white border-[#C94A00] shadow-[2px_2px_0_#0C0C0C]"
+                    : "text-[#FAF6EE]/80 border-transparent hover:text-white hover:border-[#C94A00]"
                 }`}
               >
                 {label}
@@ -92,7 +97,7 @@ export function Navbar() {
           {isAdmin && (
             <button
               onClick={() => setBrandingModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 bg-[#805D33] hover:bg-[#6E4F2A] border border-white/20 text-white font-sans font-semibold text-xs px-3 py-1.5 rounded-lg cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-[#D4A800] text-[#0C0C0C] border-2 border-[#FAF6EE] rounded-[6px] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider cursor-pointer shadow-[2px_2px_0_#0C0C0C] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform whitespace-nowrap shrink-0"
             >
               <Palette className="w-3.5 h-3.5" />
               Branding
@@ -102,7 +107,7 @@ export function Navbar() {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="hidden sm:inline-flex items-center gap-1.5 bg-[#C63D33] hover:bg-[#A82F28] border border-white/20 text-white font-sans font-semibold text-xs px-3 py-1.5 rounded-lg cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-[#C94A00] hover:bg-[#A83D00] text-white border-2 border-[#FAF6EE] rounded-[6px] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider cursor-pointer shadow-[2px_2px_0_#0C0C0C] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform disabled:opacity-45 whitespace-nowrap shrink-0"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
             {refreshing ? "Refreshing…" : "Refresh"}
@@ -110,15 +115,16 @@ export function Navbar() {
 
           <button
             onClick={() => supabase.auth.signOut()}
-            title="Sign out"
+            title="Exit / Sign out"
             aria-label="Sign out"
-            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-white/25 p-1.5 text-white/80 hover:text-white hover:bg-[#344C68] transition-colors cursor-pointer shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white border-2 border-[#FAF6EE] rounded-[4px] px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider cursor-pointer transition-colors shrink-0"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden 2xl:inline">Exit</span>
           </button>
 
           <button
-            className="xl:hidden p-2 rounded-lg text-white hover:bg-[#344C68] transition-colors"
+            className="xl:hidden p-2 rounded-[4px] border-2 border-[#C94A00] text-[#FAF6EE] hover:bg-[#C94A00] transition-colors"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -133,8 +139,8 @@ export function Navbar() {
       />
 
       {mobileOpen && (
-        <div className="xl:hidden fixed inset-0 top-[60px] z-50 bg-[#293A50] border-t border-[#344C68] flex flex-col p-4 print:hidden">
-          <nav className="flex-1 space-y-1.5 overflow-y-auto">
+        <div className="xl:hidden fixed inset-0 top-[61px] z-50 bg-[#0C0C0C] border-t-[3px] border-[#C94A00] flex flex-col p-4 print:hidden">
+          <nav className="flex-1 space-y-2 overflow-y-auto">
             {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
               return (
@@ -142,10 +148,10 @@ export function Navbar() {
                   key={href}
                   href={href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg font-sans font-semibold text-sm transition-colors no-underline ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-[6px] font-mono text-xs font-medium uppercase tracking-wider transition-colors no-underline border-2 ${
                     active
-                      ? "bg-[#C63D33] text-white"
-                      : "text-white/80 hover:text-white hover:bg-[#344C68]"
+                      ? "bg-[#C94A00] text-white border-[#FAF6EE]"
+                      : "text-[#FAF6EE]/85 border-[#FAF6EE]/20 hover:border-[#C94A00] hover:text-white"
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -155,11 +161,11 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="pt-4 border-t border-white/15 flex flex-col gap-2">
+          <div className="pt-4 border-t-2 border-[#C94A00]/50 flex flex-col gap-2">
             {isAdmin && (
               <button
                 onClick={() => { setBrandingModalOpen(true); setMobileOpen(false); }}
-                className="w-full bg-[#805D33] hover:bg-[#6E4F2A] text-white font-sans font-semibold text-xs py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors"
+                className="w-full bx-btn bg-[#D4A800] text-[#0C0C0C] py-2.5 text-xs"
               >
                 <Palette className="w-4 h-4" />
                 Branding Settings
@@ -168,17 +174,17 @@ export function Navbar() {
             <button
               onClick={() => { handleRefresh(); setMobileOpen(false); }}
               disabled={refreshing}
-              className="w-full bg-[#C63D33] hover:bg-[#A82F28] text-white font-sans font-semibold text-xs py-2.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-50 transition-colors"
+              className="w-full bx-btn bx-btn-primary py-2.5 text-xs"
             >
               <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
               {refreshing ? "Refreshing…" : "Refresh Data"}
             </button>
             <button
               onClick={() => supabase.auth.signOut()}
-              className="w-full border border-white/25 text-white hover:bg-[#344C68] font-sans font-semibold text-xs py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors"
+              className="w-full bx-btn bx-btn-danger py-2.5 text-xs"
             >
               <LogOut className="w-4 h-4" />
-              Sign Out
+              Exit
             </button>
           </div>
         </div>
