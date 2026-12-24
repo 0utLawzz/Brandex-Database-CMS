@@ -1126,20 +1126,20 @@ export function PaymentsPage() {
       const caseItem = entry.ledger_cases || casesList.find((c) => c.id === entry.case_id);
 
       const renderCopy = (label: string) => (
-        <div className="ack-page border-4 border-[#8B3A00] bg-white p-6 text-black mb-8">
-          <div className="flex items-center justify-between border-b-2 border-[#8B3A00] pb-4">
+        <div className="ack-page border-4 border-[#805D33] bg-white p-6 text-black mb-8">
+          <div className="flex items-center justify-between border-b-2 border-[#805D33] pb-4">
             <div className="flex items-center gap-4">
               <img src="/brandex-logo-15.png" alt="Brandex" className="h-12 w-12 object-contain" />
               <div>
-                <h1 className="font-serif text-2xl font-bold uppercase tracking-wider text-[#8B3A00]">
+                <h1 className="font-sans font-bold text-2xl uppercase tracking-wider text-[#805D33]">
                   BRANDEX LAW ASSOCIATES
                 </h1>
-                <p className="font-mono text-xs font-bold text-[#C94A00]">TRADEMARK REGISTRY ATTORNEYS</p>
-                <p className="font-mono text-[11px] text-stone-600">info@brandex.pk · brandex.pk</p>
+                <p className="font-mono text-xs font-bold text-[#C63D33]">TRADEMARK REGISTRY ATTORNEYS</p>
+                <p className="font-mono text-[11px] text-[#53657A]">info@brandex.pk · brandex.pk</p>
               </div>
             </div>
             <div className="text-right">
-              <span className="inline-block border-2 border-black bg-[#C94A00] px-3 py-1 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]">
+              <span className="inline-block border-2 border-black bg-[#C63D33] px-3 py-1 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
                 {label}
               </span>
               <p className="mt-2 font-mono text-xs font-bold">RECEIPT: {entry.receipt_no || "REC-" + entry.id.slice(0, 8)}</p>
@@ -1148,16 +1148,16 @@ export function PaymentsPage() {
 
           <div className="my-4 grid grid-cols-2 gap-4 border-b pb-4 text-xs">
             <div>
-              <p className="font-mono font-bold uppercase text-stone-500">Client Information</p>
+              <p className="font-mono font-bold uppercase text-[#53657A]">Client Information</p>
               <p className="text-base font-bold uppercase">{client?.client_code} · {client?.client_name || "Client"}</p>
-              <p className="text-stone-600">{client?.phone || "Phone not provided"} · {client?.email || "Email not provided"}</p>
-              <p className="text-stone-600">{client?.city || "Head Office"}</p>
+              <p className="text-[#53657A]">{client?.phone || "Phone not provided"} · {client?.email || "Email not provided"}</p>
+              <p className="text-[#53657A]">{client?.city || "Head Office"}</p>
             </div>
             <div>
-              <p className="font-mono font-bold uppercase text-stone-500">Matter / Trademark</p>
+              <p className="font-mono font-bold uppercase text-[#53657A]">Matter / Trademark</p>
               <p className="text-base font-bold font-mono">TM: {caseItem?.tm_no || "General / Client Account"}</p>
-              <p className="text-stone-600">Application: {caseItem?.application_name || "Matter"}</p>
-              <p className="font-bold text-[#C94A00]">{entry.stage ? `STAGE: ${entry.stage}` : "General Client Receiving"}</p>
+              <p className="text-[#53657A]">Application: {caseItem?.application_name || "Matter"}</p>
+              <p className="font-bold text-[#C63D33]">{entry.stage ? `STAGE: ${entry.stage}` : "General Client Receiving"}</p>
             </div>
           </div>
 
@@ -1174,27 +1174,27 @@ export function PaymentsPage() {
               <span>Transaction Details:</span>
               <span>{entry.details || "Payment received"}</span>
             </div>
-            <div className="flex justify-between bg-stone-100 p-2 text-base font-bold">
+            <div className="flex justify-between bg-[#EAF0F5] p-2 text-base font-bold">
               <span>AMOUNT RECEIVED:</span>
-              <span className="text-[#0A6B52]">PKR {fmt(entry.amount_received)}</span>
+              <span className="text-[#0F766E]">PKR {fmt(entry.amount_received)}</span>
             </div>
           </div>
 
           {/* Bank Accounts Section */}
-          <div className="my-4 border border-stone-300 p-3 text-[11px]">
-            <p className="font-mono font-bold uppercase text-[#8B3A00] mb-2">Designated Bank Accounts & Digital Wallets</p>
+          <div className="my-4 border border-[#C7D2DF] p-3 text-[11px]">
+            <p className="font-mono font-bold uppercase text-[#805D33] mb-2">Designated Bank Accounts & Digital Wallets</p>
             <div className="grid grid-cols-2 gap-3 font-mono">
               {BRAND_BANKS.map((b) => (
-                <div key={b.name} className="border border-stone-200 p-2 bg-stone-50">
-                  <p className="font-bold text-stone-800">{b.name}</p>
+                <div key={b.name} className="border border-[#D8E0EA] p-2 bg-[#F5F7FA]">
+                  <p className="font-bold text-[#293A50]">{b.name}</p>
                   <p>Title: {b.title}</p>
                   <p>A/C: {b.account}</p>
                   <p>IBAN: {b.iban}</p>
                 </div>
               ))}
               {BRAND_WALLETS.map((w) => (
-                <div key={w.name} className="border border-stone-200 p-2 bg-stone-50">
-                  <p className="font-bold text-stone-800">{w.name}</p>
+                <div key={w.name} className="border border-[#D8E0EA] p-2 bg-[#F5F7FA]">
+                  <p className="font-bold text-[#293A50]">{w.name}</p>
                   <p>Title: {w.title}</p>
                   <p>Number: {w.account}</p>
                 </div>
@@ -1203,10 +1203,10 @@ export function PaymentsPage() {
           </div>
 
           <div className="mt-8 flex justify-between pt-6 text-xs font-mono">
-            <div className="text-center border-t-2 border-stone-400 pt-1 w-44">Received by (Brandex)</div>
-            <div className="text-center border-t-2 border-stone-400 pt-1 w-44">Client / Authorized Bearer</div>
+            <div className="text-center border-t-2 border-[#9FB0C4] pt-1 w-44">Received by (Brandex)</div>
+            <div className="text-center border-t-2 border-[#9FB0C4] pt-1 w-44">Client / Authorized Bearer</div>
           </div>
-          <p className="mt-6 text-center text-[10px] text-stone-500 font-mono">Thank you · Brandex Law Associates · brandex.pk</p>
+          <p className="mt-6 text-center text-[10px] text-[#53657A] font-mono">Thank you · Brandex Law Associates · brandex.pk</p>
         </div>
       );
 
@@ -1226,27 +1226,27 @@ export function PaymentsPage() {
 
       return (
         <div id="printArea" className="bg-white p-6 text-black text-xs font-sans">
-          <div className="border-b-4 border-[#8B3A00] pb-4 mb-4 flex justify-between items-end">
+          <div className="border-b-4 border-[#805D33] pb-4 mb-4 flex justify-between items-end">
             <div>
-              <h1 className="font-serif text-3xl font-bold uppercase text-[#8B3A00]">BRANDEX LAW ASSOCIATES</h1>
-              <p className="font-mono text-xs font-bold text-[#C94A00]">CLIENT STATEMENT OF ACCOUNT</p>
+              <h1 className="font-sans font-bold text-3xl uppercase text-[#805D33]">BRANDEX LAW ASSOCIATES</h1>
+              <p className="font-mono text-xs font-bold text-[#C63D33]">CLIENT STATEMENT OF ACCOUNT</p>
             </div>
             <div className="text-right font-mono">
               <p className="text-lg font-bold uppercase">{activeClient.client_code}</p>
               <p className="font-bold">{activeClient.client_name}</p>
-              <p className="text-stone-600">{activeClient.city} · {activeClient.phone}</p>
+              <p className="text-[#53657A]">{activeClient.city} · {activeClient.phone}</p>
             </div>
           </div>
 
           <div className="mb-4 grid grid-cols-3 gap-3 border p-3 font-mono">
             <div>Opening Balance: PKR {fmt(activeClient.header_balance)}</div>
             <div>Total Charges: PKR {fmt(totalDue)}</div>
-            <div className="font-bold text-[#0A6B52]">Outstanding: PKR {fmt(totalOutstanding)}</div>
+            <div className="font-bold text-[#0F766E]">Outstanding: PKR {fmt(totalOutstanding)}</div>
           </div>
 
           <table className="w-full border-collapse border border-black text-left">
             <thead>
-              <tr className="bg-stone-200 font-mono uppercase text-[10px]">
+              <tr className="bg-[#D8E0EA] font-mono uppercase text-[10px]">
                 <th className="border border-black p-2">Date</th>
                 <th className="border border-black p-2">Type</th>
                 <th className="border border-black p-2">Stage</th>
@@ -1277,10 +1277,10 @@ export function PaymentsPage() {
     if (printType === "report") {
       return (
         <div id="printArea" className="bg-white p-6 text-black text-xs font-sans">
-          <div className="border-b-4 border-[#8B3A00] pb-4 mb-4 flex justify-between items-end">
+          <div className="border-b-4 border-[#805D33] pb-4 mb-4 flex justify-between items-end">
             <div>
-              <h1 className="font-serif text-3xl font-bold uppercase text-[#8B3A00]">BRANDEX LAW ASSOCIATES</h1>
-              <p className="font-mono text-xs font-bold text-[#C94A00]">PAYMENT RECONCILIATION REPORT</p>
+              <h1 className="font-sans font-bold text-3xl uppercase text-[#805D33]">BRANDEX LAW ASSOCIATES</h1>
+              <p className="font-mono text-xs font-bold text-[#C63D33]">PAYMENT RECONCILIATION REPORT</p>
             </div>
             <div className="text-right font-mono">
               <p>Generated: {new Date().toLocaleDateString("en-GB")}</p>
@@ -1291,12 +1291,12 @@ export function PaymentsPage() {
           <div className="grid grid-cols-3 gap-3 border p-3 font-mono mb-4">
             <div>Total Charges: PKR {fmt(reportsData.charges)}</div>
             <div>Total Received: PKR {fmt(reportsData.receivings)}</div>
-            <div className="font-bold text-[#0A6B52]">Net Outstanding: PKR {fmt(reportsData.balance)}</div>
+            <div className="font-bold text-[#0F766E]">Net Outstanding: PKR {fmt(reportsData.balance)}</div>
           </div>
 
           <table className="w-full border-collapse border border-black text-left">
             <thead>
-              <tr className="bg-stone-200 font-mono uppercase text-[10px]">
+              <tr className="bg-[#D8E0EA] font-mono uppercase text-[10px]">
                 <th className="border border-black p-2">Date</th>
                 <th className="border border-black p-2">Client</th>
                 <th className="border border-black p-2">Type</th>
@@ -1338,7 +1338,7 @@ export function PaymentsPage() {
 
   return (
     <AppShell>
-      <div className="min-h-full flex-1 overflow-auto bg-[#F0E8D0] text-[#0C0C0C]">
+      <div className="min-h-full flex-1 overflow-auto bg-[#F5F7FA] text-[#293A50]">
         {/* Print Styles */}
         <style>{`
           @media print {
@@ -1363,14 +1363,14 @@ export function PaymentsPage() {
 
         <div className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-8">
           {/* Top Navbar Header matching Brandex Client Ledger */}
-          <nav className="flex flex-wrap items-center justify-between border-b-[3px] border-[#0C0C0C] bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
+          <nav className="flex flex-wrap items-center justify-between border-b-[3px] border-[#293A50] bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
             <div className="flex items-center gap-3">
               <img src="/brandex-logo-15.png" alt="Brandex" className="h-10 w-10 object-contain" />
               <div>
-                <div className="font-serif text-2xl font-bold uppercase leading-none tracking-wider text-[#0C0C0C]">
+                <div className="font-sans font-bold text-2xl uppercase leading-none tracking-wider text-[#293A50]">
                   BRANDEX
                 </div>
-                <div className="font-mono text-xs uppercase tracking-wider text-[#C94A00]">
+                <div className="font-mono text-xs uppercase tracking-wider text-[#C63D33]">
                   Law Associates · Client Ledger
                 </div>
               </div>
@@ -1380,24 +1380,24 @@ export function PaymentsPage() {
             <div className="my-2 flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setCurrentPage("dashboard")}
-                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] transition ${
-                  currentPage === "dashboard" ? "bg-[#0C0C0C] text-white" : "bg-white hover:bg-stone-100"
+                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] transition ${
+                  currentPage === "dashboard" ? "bg-[#293A50] text-white" : "bg-white hover:bg-[#EAF0F5]"
                 }`}
               >
                 Dashboard
               </button>
               <button
                 onClick={() => setCurrentPage("clients")}
-                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] transition ${
-                  currentPage === "clients" ? "bg-[#0C0C0C] text-white" : "bg-white hover:bg-stone-100"
+                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] transition ${
+                  currentPage === "clients" ? "bg-[#293A50] text-white" : "bg-white hover:bg-[#EAF0F5]"
                 }`}
               >
                 Clients
               </button>
               <button
                 onClick={() => setCurrentPage("reports")}
-                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] transition ${
-                  currentPage === "reports" ? "bg-[#0C0C0C] text-white" : "bg-white hover:bg-stone-100"
+                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] transition ${
+                  currentPage === "reports" ? "bg-[#293A50] text-white" : "bg-white hover:bg-[#EAF0F5]"
                 }`}
               >
                 Reports
@@ -1405,8 +1405,8 @@ export function PaymentsPage() {
               {activeClient && (
                 <button
                   onClick={() => setCurrentPage("ledger")}
-                  className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] transition ${
-                    currentPage === "ledger" ? "bg-[#C94A00] text-white" : "bg-[#FFF4E6] text-[#8B3A00]"
+                  className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] transition ${
+                    currentPage === "ledger" ? "bg-[#C63D33] text-white" : "bg-[#F5EFE6] text-[#805D33]"
                   }`}
                 >
                   {activeClient.client_code} · Ledger
@@ -1416,22 +1416,22 @@ export function PaymentsPage() {
 
             {/* Top Stats Banner */}
             <div className="flex items-center gap-4 font-mono text-xs">
-              <div className="border border-stone-400 bg-white px-3 py-1 text-center shadow-[2px_2px_0_#0C0C0C]">
-                <strong className="block text-sm font-bold text-[#0C0C0C]">{clientsList.length}</strong>
-                <span className="text-[10px] uppercase text-stone-500">Clients</span>
+              <div className="border border-[#9FB0C4] bg-white px-3 py-1 text-center shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <strong className="block text-sm font-bold text-[#293A50]">{clientsList.length}</strong>
+                <span className="text-[10px] uppercase text-[#53657A]">Clients</span>
               </div>
-              <div className="border border-stone-400 bg-white px-3 py-1 text-center shadow-[2px_2px_0_#0C0C0C]">
-                <strong className={`block text-sm font-bold ${totalOutstanding > 0 ? "text-red-700" : "text-[#0A6B52]"}`}>
+              <div className="border border-[#9FB0C4] bg-white px-3 py-1 text-center shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <strong className={`block text-sm font-bold ${totalOutstanding > 0 ? "text-[#C63D33]" : "text-[#0F766E]"}`}>
                   PKR {fmt(totalOutstanding)}
                 </strong>
-                <span className="text-[10px] uppercase text-stone-500">Outstanding</span>
+                <span className="text-[10px] uppercase text-[#53657A]">Outstanding</span>
               </div>
             </div>
           </nav>
 
           {/* Errors banner */}
           {(clientsQuery.isError || entriesQuery.isError || casesQuery.isError) && (
-            <div className="border-2 border-red-700 bg-red-50 p-4 font-mono text-xs font-bold text-red-800">
+            <div className="border-2 border-red-700 bg-[#FCECEB] p-4 font-mono text-xs font-bold text-[#A82F28]">
               <AlertCircle className="mr-2 inline h-4 w-4" />
               {String(clientsQuery.error?.message || entriesQuery.error?.message || "Ledger sync error")}
             </div>
@@ -1443,59 +1443,59 @@ export function PaymentsPage() {
           {currentPage === "dashboard" && (
             <div className="space-y-6">
               <header className="border-b-2 border-black pb-3">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#C94A00]">
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#C63D33]">
                   BRANDEX / The daily overview
                 </p>
-                <h1 className="font-serif text-4xl font-bold uppercase sm:text-5xl">Dashboard</h1>
-                <p className="text-sm text-stone-600">A clear view of payments, balances and recent activity.</p>
+                <h1 className="font-sans font-bold text-4xl uppercase sm:text-5xl">Dashboard</h1>
+                <p className="text-sm text-[#53657A]">A clear view of payments, balances and recent activity.</p>
               </header>
 
               {/* 5 KPI Stat Cards */}
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Clients</div>
-                  <div className="mt-2 text-3xl font-bold text-[#0C0C0C]">{clientsList.length}</div>
-                  <div className="mt-1 font-mono text-[10px] text-stone-500">Client accounts</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-[11px] font-bold uppercase text-[#53657A]">Clients</div>
+                  <div className="mt-2 text-3xl font-bold text-[#293A50]">{clientsList.length}</div>
+                  <div className="mt-1 font-mono text-[10px] text-[#53657A]">Client accounts</div>
                 </div>
 
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Total Received</div>
-                  <div className="mt-2 text-3xl font-bold text-[#0A6B52]">{fmt(totalReceived)}</div>
-                  <div className="mt-1 font-mono text-[10px] text-stone-500">PKR</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-[11px] font-bold uppercase text-[#53657A]">Total Received</div>
+                  <div className="mt-2 text-3xl font-bold text-[#0F766E]">{fmt(totalReceived)}</div>
+                  <div className="mt-1 font-mono text-[10px] text-[#53657A]">PKR</div>
                 </div>
 
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Outstanding</div>
-                  <div className="mt-2 text-3xl font-bold text-[#C94A00]">{fmt(totalOutstanding)}</div>
-                  <div className="mt-1 font-mono text-[10px] text-stone-500">PKR · Charges − Received</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-[11px] font-bold uppercase text-[#53657A]">Outstanding</div>
+                  <div className="mt-2 text-3xl font-bold text-[#C63D33]">{fmt(totalOutstanding)}</div>
+                  <div className="mt-1 font-mono text-[10px] text-[#53657A]">PKR · Charges − Received</div>
                 </div>
 
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Entries</div>
-                  <div className="mt-2 text-3xl font-bold text-stone-800">{entriesList.length}</div>
-                  <div className="mt-1 font-mono text-[10px] text-stone-500">All time</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-[11px] font-bold uppercase text-[#53657A]">Entries</div>
+                  <div className="mt-2 text-3xl font-bold text-[#293A50]">{entriesList.length}</div>
+                  <div className="mt-1 font-mono text-[10px] text-[#53657A]">All time</div>
                 </div>
 
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Today</div>
-                  <div className="mt-2 text-3xl font-bold text-stone-800">{todayCount}</div>
-                  <div className="mt-1 font-mono text-[10px] text-stone-500">Entries posted today</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-[11px] font-bold uppercase text-[#53657A]">Today</div>
+                  <div className="mt-2 text-3xl font-bold text-[#293A50]">{todayCount}</div>
+                  <div className="mt-1 font-mono text-[10px] text-[#53657A]">Entries posted today</div>
                 </div>
               </div>
 
               {/* 6-Month Monthly Charges & Receivings Bar Chart */}
-              <section className="border-2 border-black bg-[#FAF6EE] p-5 shadow-[4px_4px_0_#0C0C0C]">
+              <section className="border-2 border-black bg-[#FFFFFF] p-5 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
-                  <h2 className="font-serif text-2xl font-bold uppercase tracking-wide">
+                  <h2 className="font-sans font-bold text-2xl uppercase tracking-wide">
                     MONTHLY CHARGES & RECEIVINGS
                   </h2>
                   <div className="flex items-center gap-4 font-mono text-xs font-bold uppercase">
                     <span className="flex items-center gap-1.5">
-                      <span className="inline-block h-3 w-3 border border-black bg-[#C94A00]" />
+                      <span className="inline-block h-3 w-3 border border-black bg-[#C63D33]" />
                       CHARGES
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="inline-block h-3 w-3 border border-black bg-[#0A6B52]" />
+                      <span className="inline-block h-3 w-3 border border-black bg-[#0F766E]" />
                       RECEIVINGS
                     </span>
                   </div>
@@ -1511,17 +1511,17 @@ export function PaymentsPage() {
                           {/* Charge bar */}
                           <div
                             style={{ height: `${m.charges > 0 ? chargePct : 4}%` }}
-                            className="w-1/2 max-w-[24px] border border-black bg-[#C94A00] transition-all"
+                            className="w-1/2 max-w-[24px] border border-black bg-[#C63D33] transition-all"
                             title={`Charges: PKR ${fmt(m.charges)}`}
                           />
                           {/* Receiving bar */}
                           <div
                             style={{ height: `${m.receivings > 0 ? recPct : 4}%` }}
-                            className="w-1/2 max-w-[24px] border border-black bg-[#0A6B52] transition-all"
+                            className="w-1/2 max-w-[24px] border border-black bg-[#0F766E] transition-all"
                             title={`Received: PKR ${fmt(m.receivings)}`}
                           />
                         </div>
-                        <div className="mt-2 text-center font-mono text-[10px] font-bold text-stone-700">
+                        <div className="mt-2 text-center font-mono text-[10px] font-bold text-[#344C68]">
                           {m.label}
                         </div>
                       </div>
@@ -1537,7 +1537,7 @@ export function PaymentsPage() {
                     setChClientId(activeClientId || clientsList[0]?.id || "");
                     setShowChargeModal(true);
                   }}
-                  className="inline-flex items-center gap-2 border-2 border-black bg-[#C94A00] px-4 py-2 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] hover:bg-[#A83D00]"
+                  className="inline-flex items-center gap-2 border-2 border-black bg-[#C63D33] px-4 py-2 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#A82F28]"
                 >
                   <FilePlus className="h-4 w-4" /> + Charge
                 </button>
@@ -1546,13 +1546,13 @@ export function PaymentsPage() {
                     setRcClientId(activeClientId || clientsList[0]?.id || "");
                     setShowReceivingModal(true);
                   }}
-                  className="inline-flex items-center gap-2 border-2 border-black bg-[#0A6B52] px-4 py-2 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] hover:bg-[#085541]"
+                  className="inline-flex items-center gap-2 border-2 border-black bg-[#0F766E] px-4 py-2 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#115E59]"
                 >
                   <ReceiptText className="h-4 w-4" /> + Payment
                 </button>
                 <button
                   onClick={() => setCurrentPage("clients")}
-                  className="inline-flex items-center gap-2 border-2 border-black bg-white px-4 py-2 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] hover:bg-stone-50"
+                  className="inline-flex items-center gap-2 border-2 border-black bg-white px-4 py-2 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#F5F7FA]"
                 >
                   <Users className="h-4 w-4" /> View Clients
                 </button>
@@ -1562,26 +1562,26 @@ export function PaymentsPage() {
                     void queryClient.invalidateQueries({ queryKey: ["ledger_entries"] });
                     void queryClient.invalidateQueries({ queryKey: ["ledger_cases"] });
                   }}
-                  className="inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-2 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                  className="inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-2 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                 >
                   <RefreshCw className="h-4 w-4" /> Refresh
                 </button>
               </div>
 
               {/* Recent Activity Table */}
-              <section className="border-2 border-black bg-[#FAF6EE] shadow-[4px_4px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
+              <section className="border-2 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
                   <div>
-                    <h2 className="font-serif text-xl font-bold uppercase tracking-wide">Recent Activity</h2>
-                    <p className="text-xs text-stone-300">The latest charges and receivings posted to the ledger.</p>
+                    <h2 className="font-sans font-bold text-xl uppercase tracking-wide">Recent Activity</h2>
+                    <p className="text-xs text-white/75">The latest charges and receivings posted to the ledger.</p>
                   </div>
-                  <span className="font-mono text-xs font-bold text-stone-300">Amounts in PKR</span>
+                  <span className="font-mono text-xs font-bold text-white/75">Amounts in PKR</span>
                 </div>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-black bg-stone-200 font-mono text-[11px] uppercase">
+                      <tr className="border-b border-black bg-[#D8E0EA] font-mono text-[11px] uppercase">
                         <th className="p-3">Date</th>
                         <th className="p-3">Client</th>
                         <th className="p-3">Type</th>
@@ -1598,8 +1598,8 @@ export function PaymentsPage() {
                         return (
                           <tr
                             key={e.id}
-                            className={`hover:bg-[#FFF9EC] ${
-                              isVoid ? "opacity-50 line-through bg-stone-100" : ""
+                            className={`hover:bg-[#F5EFE6] ${
+                              isVoid ? "opacity-50 line-through bg-[#EAF0F5]" : ""
                             }`}
                           >
                             <td className="p-3">{shortDate(e.entry_date)}</td>
@@ -1608,8 +1608,8 @@ export function PaymentsPage() {
                               <span
                                 className={`inline-block border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                                   e.entry_type === "charge"
-                                    ? "border-[#C94A00] bg-[#FFF4E6] text-[#C94A00]"
-                                    : "border-[#0A6B52] bg-[#E6F7F1] text-[#0A6B52]"
+                                    ? "border-[#C63D33] bg-[#F5EFE6] text-[#C63D33]"
+                                    : "border-[#0F766E] bg-[#E7F2EF] text-[#0F766E]"
                                 }`}
                               >
                                 {e.entry_type}
@@ -1627,19 +1627,19 @@ export function PaymentsPage() {
                             </td>
                             <td className="p-3 font-sans">
                               <strong>{e.ledger_cases?.tm_no || e.ledger_cases?.application_name || "—"}</strong>
-                              {e.details && <span className="ml-1 text-stone-600">· {e.details}</span>}
+                              {e.details && <span className="ml-1 text-[#53657A]">· {e.details}</span>}
                             </td>
-                            <td className="p-3 text-right font-bold text-[#C94A00]">
+                            <td className="p-3 text-right font-bold text-[#C63D33]">
                               {e.amount_due ? fmt(e.amount_due) : ""}
                             </td>
-                            <td className="p-3 text-right font-bold text-[#0A6B52]">
+                            <td className="p-3 text-right font-bold text-[#0F766E]">
                               {e.amount_received ? fmt(e.amount_received) : ""}
                             </td>
                             <td className="p-3 text-right">
                               {e.entry_type === "receiving" && !isVoid && (
                                 <button
                                   onClick={() => triggerPrint("ack", e.id)}
-                                  className="border border-black bg-white px-2 py-0.5 text-[10px] font-bold hover:bg-stone-100"
+                                  className="border border-black bg-white px-2 py-0.5 text-[10px] font-bold hover:bg-[#EAF0F5]"
                                 >
                                   Print Ack
                                 </button>
@@ -1650,7 +1650,7 @@ export function PaymentsPage() {
                       })}
                       {!entriesList.length && (
                         <tr>
-                          <td colSpan={8} className="p-6 text-center text-sm font-sans text-stone-500">
+                          <td colSpan={8} className="p-6 text-center text-sm font-sans text-[#53657A]">
                             No entries yet — add a client account, then post a charge or receiving.
                           </td>
                         </tr>
@@ -1668,21 +1668,21 @@ export function PaymentsPage() {
           {currentPage === "clients" && (
             <div className="space-y-6">
               <header className="border-b-2 border-black pb-3">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#C94A00]">
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#C63D33]">
                   BRANDEX / The client directory
                 </p>
-                <h1 className="font-serif text-4xl font-bold uppercase sm:text-5xl">Clients</h1>
-                <p className="text-sm text-stone-600">Your accounts, contact details and balances, together.</p>
+                <h1 className="font-sans font-bold text-4xl uppercase sm:text-5xl">Clients</h1>
+                <p className="text-sm text-[#53657A]">Your accounts, contact details and balances, together.</p>
               </header>
 
               {/* Filter Panel */}
-              <div className="flex flex-wrap items-end gap-3 border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
+              <div className="flex flex-wrap items-end gap-3 border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
                 <div className="min-w-[240px] flex-1">
-                  <label className="block font-mono text-xs font-bold uppercase text-stone-600">
+                  <label className="block font-mono text-xs font-bold uppercase text-[#53657A]">
                     Find a client
                   </label>
                   <div className="mt-1 flex items-center border-2 border-black bg-white px-2">
-                    <Search className="h-4 w-4 text-stone-500" />
+                    <Search className="h-4 w-4 text-[#53657A]" />
                     <input
                       value={clientSearch}
                       onChange={(e) => setClientSearch(e.target.value)}
@@ -1693,7 +1693,7 @@ export function PaymentsPage() {
                 </div>
 
                 <div className="min-w-[180px]">
-                  <label className="block font-mono text-xs font-bold uppercase text-stone-600">Series</label>
+                  <label className="block font-mono text-xs font-bold uppercase text-[#53657A]">Series</label>
                   <select
                     value={selectedSeriesFilter}
                     onChange={(e) => setSelectedSeriesFilter(e.target.value)}
@@ -1711,13 +1711,13 @@ export function PaymentsPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={handleOpenNewClient}
-                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-[#C94A00] px-4 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] hover:bg-[#A83D00]"
+                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-[#C63D33] px-4 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#A82F28]"
                   >
                     <Plus className="h-4 w-4" /> New Client
                   </button>
                   <button
                     onClick={() => setShowSeriesModal(true)}
-                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] hover:bg-stone-50"
+                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#F5F7FA]"
                   >
                     <Layers className="h-4 w-4" /> New Series
                   </button>
@@ -1726,8 +1726,8 @@ export function PaymentsPage() {
 
               {/* Quick CMS Suggestions Pill Strip */}
               {cmsSuggestions.length > 0 && (
-                <div className="border border-stone-300 bg-white p-3 text-xs">
-                  <span className="font-mono font-bold uppercase text-stone-500 mr-2">
+                <div className="border border-[#C7D2DF] bg-white p-3 text-xs">
+                  <span className="font-mono font-bold uppercase text-[#53657A] mr-2">
                     CMS Client Suggestions (1-Click Add):
                   </span>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -1746,7 +1746,7 @@ export function PaymentsPage() {
                             setCHeader("0");
                             setShowClientModal(true);
                           }}
-                          className="border border-stone-400 bg-stone-100 px-2.5 py-1 font-mono text-xs font-bold hover:bg-[#FFF4E6] hover:border-[#C94A00]"
+                          className="border border-[#9FB0C4] bg-[#EAF0F5] px-2.5 py-1 font-mono text-xs font-bold hover:bg-[#F5EFE6] hover:border-[#C63D33]"
                         >
                           + {s.code} ({s.name})
                         </button>
@@ -1762,13 +1762,13 @@ export function PaymentsPage() {
                   <div key={group.seriesCode} className="space-y-4">
                     {/* Series Banner */}
                     <div className="flex items-baseline gap-3 border-b-2 border-black pb-1">
-                      <span className="font-serif text-3xl font-bold uppercase text-[#C94A00]">
+                      <span className="font-sans font-bold text-3xl uppercase text-[#C63D33]">
                         {group.seriesCode}
                       </span>
-                      <span className="font-serif text-lg font-bold uppercase text-stone-800">
+                      <span className="font-sans font-bold text-lg uppercase text-[#293A50]">
                         {group.seriesName}
                       </span>
-                      <span className="font-mono text-xs text-stone-500">
+                      <span className="font-mono text-xs text-[#53657A]">
                         ({group.clients.length} {group.clients.length === 1 ? "account" : "accounts"})
                       </span>
                     </div>
@@ -1783,10 +1783,10 @@ export function PaymentsPage() {
                         const bal = stats.balance;
                         const balClass =
                           bal > 0
-                            ? "border-red-700 bg-[#FFF4E6] text-[#8B3A00]"
+                            ? "border-red-700 bg-[#F5EFE6] text-[#805D33]"
                             : bal < 0
-                            ? "border-emerald-700 bg-[#E6F7F1] text-[#0A6B52]"
-                            : "border-stone-400 bg-stone-100 text-stone-700";
+                            ? "border-emerald-700 bg-[#E7F2EF] text-[#0F766E]"
+                            : "border-[#9FB0C4] bg-[#EAF0F5] text-[#344C68]";
                         const balLabel =
                           bal > 0 ? "Outstanding" : bal < 0 ? "Credit balance" : "Settled balance";
 
@@ -1797,10 +1797,10 @@ export function PaymentsPage() {
                               setActiveClientId(c.id);
                               setCurrentPage("ledger");
                             }}
-                            className="group relative cursor-pointer border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0C0C0C]"
+                            className="group relative cursor-pointer border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)] transition hover:-translate-y-0.5 hover:shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                           >
                             <div className="flex items-center justify-between border-b border-black pb-2">
-                              <span className="font-serif text-2xl font-bold uppercase text-[#0C0C0C]">
+                              <span className="font-sans font-bold text-2xl uppercase text-[#293A50]">
                                 {c.client_code}
                               </span>
                               <span className="border border-black bg-white px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
@@ -1808,11 +1808,11 @@ export function PaymentsPage() {
                               </span>
                             </div>
 
-                            <h3 className="mt-2 text-base font-bold uppercase text-[#0C0C0C] line-clamp-1">
+                            <h3 className="mt-2 text-base font-bold uppercase text-[#293A50] line-clamp-1">
                               {c.client_name || "Unnamed Client"}
                             </h3>
 
-                            <div className="mt-2 flex items-center gap-3 font-mono text-xs text-stone-600">
+                            <div className="mt-2 flex items-center gap-3 font-mono text-xs text-[#53657A]">
                               <span>
                                 <strong>{stats.casesCount}</strong> {stats.casesCount === 1 ? "case" : "cases"}
                               </span>
@@ -1822,7 +1822,7 @@ export function PaymentsPage() {
                               </span>
                             </div>
 
-                            <div className="mt-3 space-y-1 text-xs text-stone-600 font-mono">
+                            <div className="mt-3 space-y-1 text-xs text-[#53657A] font-mono">
                               <div>City: {c.city || "Not provided"}</div>
                               <div>Phone: {c.phone || "Not provided"}</div>
                             </div>
@@ -1843,7 +1843,7 @@ export function PaymentsPage() {
                                   setActiveClientId(c.id);
                                   setCurrentPage("ledger");
                                 }}
-                                className="inline-flex items-center gap-1 border-2 border-black bg-[#C94A00] px-3 py-1 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]"
+                                className="inline-flex items-center gap-1 border-2 border-black bg-[#C63D33] px-3 py-1 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                               >
                                 Open Ledger ↗
                               </button>
@@ -1853,7 +1853,7 @@ export function PaymentsPage() {
                                   e.stopPropagation();
                                   handleOpenEditClient(c);
                                 }}
-                                className="border border-stone-400 bg-white p-1 text-stone-600 hover:text-black"
+                                className="border border-[#9FB0C4] bg-white p-1 text-[#53657A] hover:text-black"
                                 title="Edit client details"
                               >
                                 <Edit2 className="h-4 w-4" />
@@ -1867,11 +1867,11 @@ export function PaymentsPage() {
                 ))}
 
                 {!filteredClients.length && (
-                  <div className="border-2 border-black bg-[#FAF6EE] p-8 text-center font-mono">
+                  <div className="border-2 border-black bg-[#FFFFFF] p-8 text-center font-mono">
                     <p className="text-sm font-bold">No clients match your filter.</p>
                     <button
                       onClick={handleOpenNewClient}
-                      className="mt-3 inline-flex items-center gap-1 border-2 border-black bg-[#C94A00] px-3 py-1 text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]"
+                      className="mt-3 inline-flex items-center gap-1 border-2 border-black bg-[#C63D33] px-3 py-1 text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       + Create New Client
                     </button>
@@ -1891,25 +1891,25 @@ export function PaymentsPage() {
                 <div>
                   <button
                     onClick={() => setCurrentPage("clients")}
-                    className="mb-2 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-stone-600 hover:text-black"
+                    className="mb-2 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-[#53657A] hover:text-black"
                   >
                     <ArrowLeft className="h-4 w-4" /> Back to Clients Directory
                   </button>
-                  <h1 className="font-serif text-4xl font-bold uppercase sm:text-5xl">
+                  <h1 className="font-sans font-bold text-4xl uppercase sm:text-5xl">
                     {activeClient.client_code} · LEDGER
                   </h1>
-                  <p className="text-base font-bold uppercase text-stone-800">
+                  <p className="text-base font-bold uppercase text-[#293A50]">
                     {activeClient.client_name} · {activeClient.city || "Head Office"}
                     {activeClient.phone ? ` · Tel: ${activeClient.phone}` : ""}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="border-2 border-black bg-white p-3 font-mono shadow-[3px_3px_0_#0C0C0C]">
-                    <span className="block text-[10px] font-bold uppercase text-stone-500">Net Outstanding</span>
+                  <div className="border-2 border-black bg-white p-3 font-mono shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                    <span className="block text-[10px] font-bold uppercase text-[#53657A]">Net Outstanding</span>
                     <strong
                       className={`text-2xl ${
-                        (clientStats[activeClient.id]?.balance || 0) > 0 ? "text-[#C94A00]" : "text-[#0A6B52]"
+                        (clientStats[activeClient.id]?.balance || 0) > 0 ? "text-[#C63D33]" : "text-[#0F766E]"
                       }`}
                     >
                       PKR {fmt(clientStats[activeClient.id]?.balance || 0)}
@@ -1918,19 +1918,19 @@ export function PaymentsPage() {
 
                   <button
                     onClick={() => handleOpenEditClient(activeClient)}
-                    className="inline-flex h-10 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] hover:bg-stone-50"
+                    className="inline-flex h-10 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#F5F7FA]"
                   >
                     <Edit2 className="h-4 w-4" /> Edit Client
                   </button>
                   <button
                     onClick={() => triggerPrint("ledger")}
-                    className="inline-flex h-10 items-center gap-1.5 border-2 border-black bg-[#0A6B52] px-3 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]"
+                    className="inline-flex h-10 items-center gap-1.5 border-2 border-black bg-[#0F766E] px-3 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                   >
                     <Printer className="h-4 w-4" /> Print A4 Ledger
                   </button>
                   <button
                     onClick={() => handleExportCsv(activeClientEntries, `${activeClient.client_code}_ledger`)}
-                    className="inline-flex h-10 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                    className="inline-flex h-10 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                   >
                     <Download className="h-4 w-4" /> Export CSV
                   </button>
@@ -1945,15 +1945,15 @@ export function PaymentsPage() {
                   return (
                     <div
                       key={st}
-                      className={`border-2 border-black p-3 font-mono shadow-[3px_3px_0_#0C0C0C] ${
-                        isCleared ? "bg-[#E6F7F1]" : sData.outstanding > 0 ? "bg-[#FFF4E6]" : "bg-[#FAF6EE]"
+                      className={`border-2 border-black p-3 font-mono shadow-[0_2px_10px_rgba(41,58,80,0.07)] ${
+                        isCleared ? "bg-[#E7F2EF]" : sData.outstanding > 0 ? "bg-[#F5EFE6]" : "bg-[#FFFFFF]"
                       }`}
                     >
-                      <div className="text-[11px] font-bold uppercase text-stone-600">
+                      <div className="text-[11px] font-bold uppercase text-[#53657A]">
                         {st} OUTSTANDING
                       </div>
                       <div className="mt-1 text-2xl font-bold">PKR {fmt(sData.outstanding)}</div>
-                      <div className="mt-1 text-[10px] font-bold text-stone-500">
+                      <div className="mt-1 text-[10px] font-bold text-[#53657A]">
                         {isCleared
                           ? "CLEARED"
                           : sData.due > 0
@@ -1966,20 +1966,20 @@ export function PaymentsPage() {
               </div>
 
               {/* Section 1: Cases Table with CMS Linking */}
-              <section className="border-2 border-black bg-[#FAF6EE] shadow-[4px_4px_0_#0C0C0C]">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black bg-[#E8DFC7] p-4">
+              <section className="border-2 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black bg-[#EAF0F5] p-4">
                   <div>
-                    <h2 className="font-serif text-2xl font-bold uppercase">
+                    <h2 className="font-sans font-bold text-2xl uppercase">
                       Client Cases & Trademarks ({activeClientCases.length})
                     </h2>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-[#53657A]">
                       Trademark matters tracked for this client in the ledger.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={handleOpenNewCase}
-                      className="inline-flex h-9 items-center gap-1 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C] hover:bg-stone-50"
+                      className="inline-flex h-9 items-center gap-1 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:bg-[#F5F7FA]"
                     >
                       <FolderPlus className="h-4 w-4" /> + Add Case
                     </button>
@@ -1988,7 +1988,7 @@ export function PaymentsPage() {
                         setChClientId(activeClient.id);
                         setShowChargeModal(true);
                       }}
-                      className="inline-flex h-9 items-center gap-1 border-2 border-black bg-[#C94A00] px-3 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]"
+                      className="inline-flex h-9 items-center gap-1 border-2 border-black bg-[#C63D33] px-3 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       <FilePlus className="h-4 w-4" /> + Charge
                     </button>
@@ -1997,7 +1997,7 @@ export function PaymentsPage() {
                         setRcClientId(activeClient.id);
                         setShowReceivingModal(true);
                       }}
-                      className="inline-flex h-9 items-center gap-1 border-2 border-black bg-[#0A6B52] px-3 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]"
+                      className="inline-flex h-9 items-center gap-1 border-2 border-black bg-[#0F766E] px-3 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       <ReceiptText className="h-4 w-4" /> + Payment
                     </button>
@@ -2005,7 +2005,7 @@ export function PaymentsPage() {
                 </div>
 
                 {/* Case Filter Bar */}
-                <div className="flex flex-wrap gap-2 border-b border-black p-3 bg-stone-50 font-mono text-xs">
+                <div className="flex flex-wrap gap-2 border-b border-black p-3 bg-[#F5F7FA] font-mono text-xs">
                   <input
                     value={caseSearchQuery}
                     onChange={(e) => setCaseSearchQuery(e.target.value)}
@@ -2038,7 +2038,7 @@ export function PaymentsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-black bg-stone-200 font-mono text-[11px] uppercase">
+                      <tr className="border-b border-black bg-[#D8E0EA] font-mono text-[11px] uppercase">
                         <th className="p-3">Case / TM</th>
                         <th className="p-3">Folder</th>
                         <th className="p-3">Application Name</th>
@@ -2062,14 +2062,14 @@ export function PaymentsPage() {
                           : null;
 
                         return (
-                          <tr key={cs.id} className="hover:bg-[#FFF9EC]">
+                          <tr key={cs.id} className="hover:bg-[#F5EFE6]">
                             <td className="p-3 font-bold">
                               <button
                                 onClick={() =>
                                   setLedgerCaseFilter(ledgerCaseFilter === cs.id ? "" : cs.id)
                                 }
                                 className={`text-left underline ${
-                                  ledgerCaseFilter === cs.id ? "text-[#C94A00] font-extrabold" : ""
+                                  ledgerCaseFilter === cs.id ? "text-[#C63D33] font-extrabold" : ""
                                 }`}
                                 title="Click to filter ledger entries for this case"
                               >
@@ -2088,8 +2088,8 @@ export function PaymentsPage() {
                                       key={st}
                                       className={`inline-block border px-1.5 py-0.5 text-[9px] font-bold ${
                                         stData.paid
-                                          ? "border-emerald-700 bg-emerald-50 text-emerald-800"
-                                          : "border-red-700 bg-red-50 text-red-800"
+                                          ? "border-emerald-700 bg-[#E7F2EF] text-[#115E59]"
+                                          : "border-red-700 bg-[#FCECEB] text-[#A82F28]"
                                       }`}
                                     >
                                       {st} {stData.paid ? "CLEARED" : "DUE"}
@@ -2100,7 +2100,7 @@ export function PaymentsPage() {
                             </td>
                             <td className="p-3">
                               {isLinked ? (
-                                <span className="inline-flex items-center gap-1 border border-emerald-700 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                                <span className="inline-flex items-center gap-1 border border-emerald-700 bg-[#E7F2EF] px-2 py-0.5 text-[10px] font-bold text-[#115E59]">
                                   <Check className="h-3 w-3" /> Linked ({cmsTrademark?.stage_status || "CMS"})
                                 </span>
                               ) : (
@@ -2114,13 +2114,13 @@ export function PaymentsPage() {
                                     if (match) setLinkCmsId(match.id);
                                     setShowLinkCmsModal(true);
                                   }}
-                                  className="inline-flex items-center gap-1 border border-amber-600 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 hover:bg-amber-100"
+                                  className="inline-flex items-center gap-1 border border-amber-600 bg-[#F5EFE6] px-2 py-0.5 text-[10px] font-bold text-[#805D33] hover:bg-[#F5EFE6]"
                                 >
                                   <LinkIcon className="h-3 w-3" /> Link to CMS
                                 </button>
                               )}
                             </td>
-                            <td className="p-3 text-right font-bold text-[#C94A00]">
+                            <td className="p-3 text-right font-bold text-[#C63D33]">
                               PKR {fmt(totalCaseDue)}
                             </td>
                             <td className="p-3 text-right">
@@ -2134,7 +2134,7 @@ export function PaymentsPage() {
                               </button>
                               <button
                                 onClick={() => handleOpenEditCase(cs)}
-                                className="text-xs font-bold text-stone-600 underline"
+                                className="text-xs font-bold text-[#53657A] underline"
                               >
                                 Edit
                               </button>
@@ -2144,7 +2144,7 @@ export function PaymentsPage() {
                       })}
                       {!filteredActiveCases.length && (
                         <tr>
-                          <td colSpan={7} className="p-6 text-center text-sm font-sans text-stone-500">
+                          <td colSpan={7} className="p-6 text-center text-sm font-sans text-[#53657A]">
                             No cases match the filters. Click <b>+ Add Case</b> to register one.
                           </td>
                         </tr>
@@ -2155,13 +2155,13 @@ export function PaymentsPage() {
               </section>
 
               {/* Section 2: Client Ledger Entries Table */}
-              <section className="border-2 border-black bg-[#FAF6EE] shadow-[4px_4px_0_#0C0C0C]">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
+              <section className="border-2 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black bg-[#293A50] p-4 text-white">
                   <div>
-                    <h2 className="font-serif text-2xl font-bold uppercase tracking-wide">
+                    <h2 className="font-sans font-bold text-2xl uppercase tracking-wide">
                       Client Ledger Entries ({activeClientEntries.length})
                     </h2>
-                    <p className="text-xs text-stone-300">
+                    <p className="text-xs text-white/75">
                       Chronological statement of charges and receivings.
                     </p>
                   </div>
@@ -2175,7 +2175,7 @@ export function PaymentsPage() {
                     {selectedEntryIds.length > 0 && (
                       <button
                         onClick={() => triggerPrint("ledger")}
-                        className="border border-white/40 bg-[#0A6B52] px-3 py-1 font-mono text-xs font-bold uppercase hover:bg-[#085541]"
+                        className="border border-white/40 bg-[#0F766E] px-3 py-1 font-mono text-xs font-bold uppercase hover:bg-[#115E59]"
                       >
                         Print Selected ({selectedEntryIds.length})
                       </button>
@@ -2184,7 +2184,7 @@ export function PaymentsPage() {
                 </div>
 
                 {/* Entries Filter Toolbar */}
-                <div className="flex flex-wrap gap-2 border-b border-black p-3 bg-stone-100 font-mono text-xs">
+                <div className="flex flex-wrap gap-2 border-b border-black p-3 bg-[#EAF0F5] font-mono text-xs">
                   <div className="flex items-center gap-1">
                     <span>Case:</span>
                     <select
@@ -2228,7 +2228,7 @@ export function PaymentsPage() {
                         setLedgerDateFrom("");
                         setLedgerDateTo("");
                       }}
-                      className="border border-stone-400 bg-white px-2 text-stone-600 hover:text-black"
+                      className="border border-[#9FB0C4] bg-white px-2 text-[#53657A] hover:text-black"
                     >
                       Reset Filters
                     </button>
@@ -2239,7 +2239,7 @@ export function PaymentsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-black bg-stone-200 font-mono text-[11px] uppercase">
+                      <tr className="border-b border-black bg-[#D8E0EA] font-mono text-[11px] uppercase">
                         <th className="p-3 w-8">
                           <input
                             type="checkbox"
@@ -2274,9 +2274,9 @@ export function PaymentsPage() {
                         return (
                           <tr
                             key={e.id}
-                            className={`hover:bg-[#FFF9EC] ${
-                              isVoid ? "opacity-45 line-through bg-stone-100" : ""
-                            } ${isSelected ? "bg-[#FFF4E6]" : ""}`}
+                            className={`hover:bg-[#F5EFE6] ${
+                              isVoid ? "opacity-45 line-through bg-[#EAF0F5]" : ""
+                            } ${isSelected ? "bg-[#F5EFE6]" : ""}`}
                           >
                             <td className="p-3">
                               <input
@@ -2296,8 +2296,8 @@ export function PaymentsPage() {
                               <span
                                 className={`inline-block border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                                   e.entry_type === "charge"
-                                    ? "border-[#C94A00] bg-[#FFF4E6] text-[#C94A00]"
-                                    : "border-[#0A6B52] bg-[#E6F7F1] text-[#0A6B52]"
+                                    ? "border-[#C63D33] bg-[#F5EFE6] text-[#C63D33]"
+                                    : "border-[#0F766E] bg-[#E7F2EF] text-[#0F766E]"
                                 }`}
                               >
                                 {e.entry_type}
@@ -2319,16 +2319,16 @@ export function PaymentsPage() {
                             <td className="p-3 font-sans">
                               {e.details}
                               {e.payment_method && (
-                                <span className="ml-1 text-stone-500 font-mono">· {e.payment_method}</span>
+                                <span className="ml-1 text-[#53657A] font-mono">· {e.payment_method}</span>
                               )}
                             </td>
-                            <td className="p-3 text-right font-bold text-[#C94A00]">
+                            <td className="p-3 text-right font-bold text-[#C63D33]">
                               {e.amount_due ? fmt(e.amount_due) : ""}
                             </td>
-                            <td className="p-3 text-right font-bold text-[#0A6B52]">
+                            <td className="p-3 text-right font-bold text-[#0F766E]">
                               {e.amount_received ? fmt(e.amount_received) : ""}
                             </td>
-                            <td className="p-3 text-right font-mono text-stone-600">
+                            <td className="p-3 text-right font-mono text-[#53657A]">
                               {e.receipt_no || "—"}
                             </td>
                             <td className="p-3 text-right">
@@ -2336,7 +2336,7 @@ export function PaymentsPage() {
                                 {e.entry_type === "receiving" && !isVoid && (
                                   <button
                                     onClick={() => triggerPrint("ack", e.id)}
-                                    className="border border-black bg-white px-2 py-0.5 text-[10px] font-bold hover:bg-stone-100"
+                                    className="border border-black bg-white px-2 py-0.5 text-[10px] font-bold hover:bg-[#EAF0F5]"
                                   >
                                     Print Ack
                                   </button>
@@ -2347,7 +2347,7 @@ export function PaymentsPage() {
                                       setVoidEntryId(e.id);
                                       setVoidReason("");
                                     }}
-                                    className="border border-red-700 bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-800 hover:bg-red-100"
+                                    className="border border-red-700 bg-[#FCECEB] px-2 py-0.5 text-[10px] font-bold text-[#A82F28] hover:bg-[#FCECEB]"
                                   >
                                     Void
                                   </button>
@@ -2359,7 +2359,7 @@ export function PaymentsPage() {
                       })}
                       {!activeClientEntries.length && (
                         <tr>
-                          <td colSpan={10} className="p-6 text-center text-sm font-sans text-stone-500">
+                          <td colSpan={10} className="p-6 text-center text-sm font-sans text-[#53657A]">
                             No ledger entries found. Click <b>+ Charge</b> or <b>+ Payment</b> above.
                           </td>
                         </tr>
@@ -2377,19 +2377,19 @@ export function PaymentsPage() {
           {currentPage === "reports" && (
             <div className="space-y-6">
               <header className="border-b-2 border-black pb-3">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#C94A00]">
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#C63D33]">
                   BRANDEX / Financial Reports
                 </p>
-                <h1 className="font-serif text-4xl font-bold uppercase sm:text-5xl">Reports</h1>
-                <p className="text-sm text-stone-600">
+                <h1 className="font-sans font-bold text-4xl uppercase sm:text-5xl">Reports</h1>
+                <p className="text-sm text-[#53657A]">
                   Audit, filter and export client charges, stage receipts and balances.
                 </p>
               </header>
 
               {/* Reports Filter Toolbar */}
-              <div className="flex flex-wrap items-end gap-3 border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
+              <div className="flex flex-wrap items-end gap-3 border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
                 <div className="min-w-[220px] flex-1">
-                  <label className="block font-mono text-xs font-bold uppercase text-stone-600">Client</label>
+                  <label className="block font-mono text-xs font-bold uppercase text-[#53657A]">Client</label>
                   <select
                     value={reportClientId}
                     onChange={(e) => setReportClientId(e.target.value)}
@@ -2405,7 +2405,7 @@ export function PaymentsPage() {
                 </div>
 
                 <div className="min-w-[150px]">
-                  <label className="block font-mono text-xs font-bold uppercase text-stone-600">From Date</label>
+                  <label className="block font-mono text-xs font-bold uppercase text-[#53657A]">From Date</label>
                   <input
                     type="date"
                     value={reportDateFrom}
@@ -2415,7 +2415,7 @@ export function PaymentsPage() {
                 </div>
 
                 <div className="min-w-[150px]">
-                  <label className="block font-mono text-xs font-bold uppercase text-stone-600">To Date</label>
+                  <label className="block font-mono text-xs font-bold uppercase text-[#53657A]">To Date</label>
                   <input
                     type="date"
                     value={reportDateTo}
@@ -2427,13 +2427,13 @@ export function PaymentsPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => triggerPrint("report")}
-                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-[#0A6B52] px-4 font-mono text-xs font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C]"
+                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-[#0F766E] px-4 font-mono text-xs font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                   >
                     <Printer className="h-4 w-4" /> Print Report
                   </button>
                   <button
                     onClick={() => handleExportCsv(reportsData.entries, "brandex_financial_report")}
-                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                    className="inline-flex h-9 items-center gap-1.5 border-2 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                   >
                     <Download className="h-4 w-4" /> Export CSV
                   </button>
@@ -2442,27 +2442,27 @@ export function PaymentsPage() {
 
               {/* Reports Summary KPI Cards */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-xs font-bold uppercase text-stone-500">Total Billed Charges</div>
-                  <div className="mt-2 text-3xl font-bold text-[#C94A00]">PKR {fmt(reportsData.charges)}</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-xs font-bold uppercase text-[#53657A]">Total Billed Charges</div>
+                  <div className="mt-2 text-3xl font-bold text-[#C63D33]">PKR {fmt(reportsData.charges)}</div>
                 </div>
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-xs font-bold uppercase text-stone-500">Total Receivings</div>
-                  <div className="mt-2 text-3xl font-bold text-[#0A6B52]">PKR {fmt(reportsData.receivings)}</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-xs font-bold uppercase text-[#53657A]">Total Receivings</div>
+                  <div className="mt-2 text-3xl font-bold text-[#0F766E]">PKR {fmt(reportsData.receivings)}</div>
                 </div>
-                <div className="border-2 border-black bg-[#FAF6EE] p-4 shadow-[4px_4px_0_#0C0C0C]">
-                  <div className="font-mono text-xs font-bold uppercase text-stone-500">Net Outstanding</div>
-                  <div className="mt-2 text-3xl font-bold text-stone-900">PKR {fmt(reportsData.balance)}</div>
+                <div className="border-2 border-black bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                  <div className="font-mono text-xs font-bold uppercase text-[#53657A]">Net Outstanding</div>
+                  <div className="mt-2 text-3xl font-bold text-[#293A50]">PKR {fmt(reportsData.balance)}</div>
                 </div>
               </div>
 
               {/* Stage Breakdown Grid */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 font-mono text-xs">
                 {(["S1", "S2", "S3", "S4"] as const).map((st) => (
-                  <div key={st} className="border-2 border-black bg-[#FAF6EE] p-3 shadow-[3px_3px_0_#0C0C0C]">
-                    <div className="font-bold uppercase text-stone-600">{st} Breakdown</div>
-                    <div className="mt-2 text-stone-700">Due: PKR {fmt(reportsData.stagesBreakdown[st]?.charges || 0)}</div>
-                    <div className="text-[#0A6B52] font-bold">
+                  <div key={st} className="border-2 border-black bg-[#FFFFFF] p-3 shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                    <div className="font-bold uppercase text-[#53657A]">{st} Breakdown</div>
+                    <div className="mt-2 text-[#344C68]">Due: PKR {fmt(reportsData.stagesBreakdown[st]?.charges || 0)}</div>
+                    <div className="text-[#0F766E] font-bold">
                       Rec: PKR {fmt(reportsData.stagesBreakdown[st]?.receivings || 0)}
                     </div>
                   </div>
@@ -2470,14 +2470,14 @@ export function PaymentsPage() {
               </div>
 
               {/* Transactions Table */}
-              <section className="border-2 border-black bg-[#FAF6EE] shadow-[4px_4px_0_#0C0C0C]">
-                <div className="border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h2 className="font-serif text-xl font-bold uppercase">Transactions Audit ({reportsData.entries.length})</h2>
+              <section className="border-2 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h2 className="font-sans font-bold text-xl uppercase">Transactions Audit ({reportsData.entries.length})</h2>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-black bg-stone-200 font-mono text-[11px] uppercase">
+                      <tr className="border-b border-black bg-[#D8E0EA] font-mono text-[11px] uppercase">
                         <th className="p-3">Date</th>
                         <th className="p-3">Client</th>
                         <th className="p-3">Type</th>
@@ -2489,23 +2489,23 @@ export function PaymentsPage() {
                     </thead>
                     <tbody className="divide-y divide-stone-300 font-mono">
                       {reportsData.entries.map((e) => (
-                        <tr key={e.id} className="hover:bg-[#FFF9EC]">
+                        <tr key={e.id} className="hover:bg-[#F5EFE6]">
                           <td className="p-3">{shortDate(e.entry_date)}</td>
                           <td className="p-3 font-bold">{e.ledger_clients?.client_code || "—"}</td>
                           <td className="p-3 uppercase">{e.entry_type}</td>
                           <td className="p-3">{e.stage || "General"}</td>
                           <td className="p-3 font-sans">{e.ledger_cases?.tm_no || e.details || "—"}</td>
-                          <td className="p-3 text-right text-[#C94A00] font-bold">
+                          <td className="p-3 text-right text-[#C63D33] font-bold">
                             {e.amount_due ? fmt(e.amount_due) : ""}
                           </td>
-                          <td className="p-3 text-right text-[#0A6B52] font-bold">
+                          <td className="p-3 text-right text-[#0F766E] font-bold">
                             {e.amount_received ? fmt(e.amount_received) : ""}
                           </td>
                         </tr>
                       ))}
                       {!reportsData.entries.length && (
                         <tr>
-                          <td colSpan={7} className="p-6 text-center text-sm font-sans text-stone-500">
+                          <td colSpan={7} className="p-6 text-center text-sm font-sans text-[#53657A]">
                             No records found for the selected criteria.
                           </td>
                         </tr>
@@ -2524,14 +2524,14 @@ export function PaymentsPage() {
           {/* 1. Client Modal (New / Edit) */}
           {showClientModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-xl border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+              <div className="w-full max-w-xl border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">
                     {editingClientId ? "EDIT CLIENT ACCOUNT" : "NEW CLIENT ACCOUNT"}
                   </h3>
                   <button
                     onClick={() => setShowClientModal(false)}
-                    className="text-white hover:text-[#C94A00]"
+                    className="text-white hover:text-[#C63D33]"
                   >
                     <X className="h-6 w-6" />
                   </button>
@@ -2545,7 +2545,7 @@ export function PaymentsPage() {
                   className="space-y-4 p-6 text-xs font-mono"
                 >
                   {clientFormError && (
-                    <div className="border-2 border-red-700 bg-red-50 p-2 font-bold text-red-800">
+                    <div className="border-2 border-red-700 bg-[#FCECEB] p-2 font-bold text-[#A82F28]">
                       {clientFormError}
                     </div>
                   )}
@@ -2628,13 +2628,13 @@ export function PaymentsPage() {
                         onChange={(e) => setCHeader(e.target.value)}
                         className="mt-1 h-9 w-full border-2 border-black px-2"
                       />
-                      <span className="text-[10px] text-stone-500">Carried forward from legacy sheets</span>
+                      <span className="text-[10px] text-[#53657A]">Carried forward from legacy sheets</span>
                     </div>
                   </div>
 
                   {/* Agreed Stage Rates */}
                   <div className="border-t-2 border-black pt-4">
-                    <div className="font-bold uppercase text-stone-700 mb-2">
+                    <div className="font-bold uppercase text-[#344C68] mb-2">
                       Agreed Stage Rates (PKR)
                     </div>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -2677,17 +2677,17 @@ export function PaymentsPage() {
                     </div>
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setShowClientModal(false)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={saveClientMutation.isPending}
-                      className="border-2 border-black bg-[#C94A00] px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-[#C63D33] px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {saveClientMutation.isPending ? "Saving…" : "Save Client"}
                     </button>
@@ -2700,10 +2700,10 @@ export function PaymentsPage() {
           {/* 2. Series Modal */}
           {showSeriesModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-md border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">NEW ACCOUNT SERIES</h3>
-                  <button onClick={() => setShowSeriesModal(false)} className="text-white hover:text-[#C94A00]">
+              <div className="w-full max-w-md border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">NEW ACCOUNT SERIES</h3>
+                  <button onClick={() => setShowSeriesModal(false)} className="text-white hover:text-[#C63D33]">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
@@ -2716,7 +2716,7 @@ export function PaymentsPage() {
                   className="space-y-4 p-6 text-xs font-mono"
                 >
                   {seriesFormError && (
-                    <div className="border-2 border-red-700 bg-red-50 p-2 font-bold text-red-800">
+                    <div className="border-2 border-red-700 bg-[#FCECEB] p-2 font-bold text-[#A82F28]">
                       {seriesFormError}
                     </div>
                   )}
@@ -2753,17 +2753,17 @@ export function PaymentsPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setShowSeriesModal(false)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={saveSeriesMutation.isPending}
-                      className="border-2 border-black bg-[#C94A00] px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-[#C63D33] px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {saveSeriesMutation.isPending ? "Creating…" : "Save Series"}
                     </button>
@@ -2776,12 +2776,12 @@ export function PaymentsPage() {
           {/* 3. Add Record · Charge Modal */}
           {showChargeModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-lg border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+              <div className="w-full max-w-lg border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">
                     ADD RECORD · CHARGE
                   </h3>
-                  <button onClick={() => setShowChargeModal(false)} className="text-white hover:text-[#C94A00]">
+                  <button onClick={() => setShowChargeModal(false)} className="text-white hover:text-[#C63D33]">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
@@ -2794,7 +2794,7 @@ export function PaymentsPage() {
                   className="space-y-4 p-6 text-xs font-mono"
                 >
                   {chargeFormError && (
-                    <div className="border-2 border-red-700 bg-red-50 p-2 font-bold text-red-800">
+                    <div className="border-2 border-red-700 bg-[#FCECEB] p-2 font-bold text-[#A82F28]">
                       {chargeFormError}
                     </div>
                   )}
@@ -2845,7 +2845,7 @@ export function PaymentsPage() {
                   </div>
 
                   {chTmMatchInfo && (
-                    <div className="border border-stone-400 bg-white p-2 text-[11px] text-[#0A6B52] font-bold">
+                    <div className="border border-[#9FB0C4] bg-white p-2 text-[11px] text-[#0F766E] font-bold">
                       {chTmMatchInfo}
                     </div>
                   )}
@@ -2916,17 +2916,17 @@ export function PaymentsPage() {
                     </div>
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setShowChargeModal(false)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={saveChargeMutation.isPending}
-                      className="border-2 border-black bg-[#C94A00] px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-[#C63D33] px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {saveChargeMutation.isPending ? "Posting…" : "Post Charge"}
                     </button>
@@ -2939,12 +2939,12 @@ export function PaymentsPage() {
           {/* 4. Add Receiving · Payment Modal */}
           {showReceivingModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-lg border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+              <div className="w-full max-w-lg border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">
                     ADD RECEIVING · PAYMENT
                   </h3>
-                  <button onClick={() => setShowReceivingModal(false)} className="text-white hover:text-[#C94A00]">
+                  <button onClick={() => setShowReceivingModal(false)} className="text-white hover:text-[#C63D33]">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
@@ -2957,7 +2957,7 @@ export function PaymentsPage() {
                   className="space-y-4 p-6 text-xs font-mono"
                 >
                   {receivingFormError && (
-                    <div className="border-2 border-red-700 bg-red-50 p-2 font-bold text-red-800">
+                    <div className="border-2 border-red-700 bg-[#FCECEB] p-2 font-bold text-[#A82F28]">
                       {receivingFormError}
                     </div>
                   )}
@@ -3008,7 +3008,7 @@ export function PaymentsPage() {
                   </div>
 
                   {rcTmMatchInfo && (
-                    <div className="border border-stone-400 bg-white p-2 text-[11px] text-[#0A6B52] font-bold">
+                    <div className="border border-[#9FB0C4] bg-white p-2 text-[11px] text-[#0F766E] font-bold">
                       {rcTmMatchInfo}
                     </div>
                   )}
@@ -3107,17 +3107,17 @@ export function PaymentsPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setShowReceivingModal(false)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={saveReceivingMutation.isPending}
-                      className="border-2 border-black bg-[#0A6B52] px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-[#0F766E] px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {saveReceivingMutation.isPending ? "Saving…" : "Save Payment"}
                     </button>
@@ -3130,12 +3130,12 @@ export function PaymentsPage() {
           {/* 5. Case Modal (New / Edit) */}
           {showCaseModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-md border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+              <div className="w-full max-w-md border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">
                     {editingCaseId ? "EDIT CASE · TM" : "NEW CASE · TM"}
                   </h3>
-                  <button onClick={() => setShowCaseModal(false)} className="text-white hover:text-[#C94A00]">
+                  <button onClick={() => setShowCaseModal(false)} className="text-white hover:text-[#C63D33]">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
@@ -3148,7 +3148,7 @@ export function PaymentsPage() {
                   className="space-y-4 p-6 text-xs font-mono"
                 >
                   {caseFormError && (
-                    <div className="border-2 border-red-700 bg-red-50 p-2 font-bold text-red-800">
+                    <div className="border-2 border-red-700 bg-[#FCECEB] p-2 font-bold text-[#A82F28]">
                       {caseFormError}
                     </div>
                   )}
@@ -3202,17 +3202,17 @@ export function PaymentsPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setShowCaseModal(false)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={saveCaseMutation.isPending}
-                      className="border-2 border-black bg-[#C94A00] px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-[#C63D33] px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {saveCaseMutation.isPending ? "Saving…" : "Save Case"}
                     </button>
@@ -3225,18 +3225,18 @@ export function PaymentsPage() {
           {/* 6. Link CMS Trademark Modal */}
           {showLinkCmsModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-lg border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
-                <div className="flex items-center justify-between border-b-2 border-black bg-[#0C0C0C] p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+              <div className="w-full max-w-lg border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
+                <div className="flex items-center justify-between border-b-2 border-black bg-[#293A50] p-4 text-white">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">
                     LINK CASE TO CMS TRADEMARK
                   </h3>
-                  <button onClick={() => setShowLinkCmsModal(false)} className="text-white hover:text-[#C94A00]">
+                  <button onClick={() => setShowLinkCmsModal(false)} className="text-white hover:text-[#C63D33]">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
 
                 <div className="space-y-4 p-6 text-xs font-mono">
-                  <p className="text-stone-700 font-sans">
+                  <p className="text-[#344C68] font-sans">
                     Authorizing a verified link binds this ledger case to the CMS Trademark workflow,
                     enforcing stage-payment clearance rules.
                   </p>
@@ -3269,18 +3269,18 @@ export function PaymentsPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setShowLinkCmsModal(false)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={linkCmsMutation.isPending}
                       onClick={() => linkCmsMutation.mutate()}
-                      className="border-2 border-black bg-[#0A6B52] px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-[#0F766E] px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {linkCmsMutation.isPending ? "Linking…" : "Authorize Link"}
                     </button>
@@ -3293,18 +3293,18 @@ export function PaymentsPage() {
           {/* 7. Void Entry Modal */}
           {voidEntryId && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-              <div className="w-full max-w-md border-4 border-black bg-[#FAF6EE] shadow-[8px_8px_0_#0C0C0C]">
+              <div className="w-full max-w-md border-4 border-black bg-[#FFFFFF] shadow-[0_2px_10px_rgba(41,58,80,0.07)]">
                 <div className="flex items-center justify-between border-b-2 border-black bg-red-950 p-4 text-white">
-                  <h3 className="font-serif text-xl font-bold uppercase tracking-wider">
+                  <h3 className="font-sans font-bold text-xl uppercase tracking-wider">
                     CONFIRM VOID ENTRY
                   </h3>
-                  <button onClick={() => setVoidEntryId(null)} className="text-white hover:text-[#C94A00]">
+                  <button onClick={() => setVoidEntryId(null)} className="text-white hover:text-[#C63D33]">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
 
                 <div className="space-y-4 p-6 text-xs font-mono">
-                  <p className="text-stone-700 font-sans">
+                  <p className="text-[#344C68] font-sans">
                     Voiding this entry retains its history for auditing, but deducts the amounts from the client
                     balance and reopens any cleared stage gates.
                   </p>
@@ -3320,18 +3320,18 @@ export function PaymentsPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4 border-t border-stone-300">
+                  <div className="flex justify-end gap-2 pt-4 border-t border-[#C7D2DF]">
                     <button
                       type="button"
                       onClick={() => setVoidEntryId(null)}
-                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[2px_2px_0_#0C0C0C]"
+                      className="border-2 border-black bg-white px-4 py-2 font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)]"
                     >
                       Cancel
                     </button>
                     <button
                       disabled={voidMutation.isPending}
                       onClick={() => voidMutation.mutate()}
-                      className="border-2 border-black bg-red-700 px-5 py-2 font-bold uppercase text-white shadow-[2px_2px_0_#0C0C0C] disabled:opacity-50"
+                      className="border-2 border-black bg-red-700 px-5 py-2 font-bold uppercase text-white shadow-[0_2px_10px_rgba(41,58,80,0.07)] disabled:opacity-50"
                     >
                       {voidMutation.isPending ? "Voiding…" : "Confirm Void"}
                     </button>

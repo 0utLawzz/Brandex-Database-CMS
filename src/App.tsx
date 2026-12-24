@@ -29,7 +29,7 @@ const queryClient = new QueryClient({
 
 function Router() {
   return (
-    <Suspense fallback={<div className="min-h-screen grid place-items-center bg-[#F0E8D0] font-mono font-bold text-[#6d6658]">LOADING…</div>}>
+    <Suspense fallback={<div className="min-h-screen grid place-items-center bg-[#F5F7FA] font-mono text-sm font-bold text-[#53657A]">LOADING…</div>}>
       <Switch>
         <Route path="/"              component={Dashboard} />
         <Route path="/search"        component={SearchPage} />

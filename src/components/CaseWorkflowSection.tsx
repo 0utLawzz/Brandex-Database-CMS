@@ -26,11 +26,11 @@ import { ReceiptPrintModal } from "@/components/ReceiptPrintModal";
 const STAGE_ORDER = ["STAGE 1", "STAGE 2", "STAGE 3", "STAGE 4"] as const;
 
 const STAGE_BADGE: Record<string, string> = {
-  "STAGE 1": "bg-[#0D9970] text-white",
-  "STAGE 2": "bg-[#B0740E] text-white",
-  "STAGE 3": "bg-[#6C1C1F] text-white",
-  "STAGE 4": "bg-[#0A6B52] text-white",
-  "STOPPED": "bg-[#CC0000] text-white",
+  "STAGE 1": "bg-[#0F766E] text-white",
+  "STAGE 2": "bg-[#805D33] text-white",
+  "STAGE 3": "bg-[#C63D33] text-white",
+  "STAGE 4": "bg-[#0F766E] text-white",
+  "STOPPED": "bg-[#C63D33] text-white",
 };
 
 // ── 1. CASE WORKFLOW & STATUS CONTROL ────────────────────────────────────────
@@ -165,20 +165,20 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
   const availableSubStages = availableWorkflowSubStages(record.stage, record.subStage, targetStage);
 
   return (
-    <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-      <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
-        <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-          <Workflow className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
+    <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+      <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
+        <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+          <Workflow className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
           <span>Case Workflow & Status Control</span>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <span
-            className={`px-2.5 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-stone-300 ${STAGE_BADGE[record.stage] ?? "bg-white text-[#0C0C0C]"}`}
+            className={`px-2.5 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#C7D2DF] ${STAGE_BADGE[record.stage] ?? "bg-white text-[#293A50]"}`}
           >
             {record.stage || "STAGE 1"}
           </span>
           {record.subStage && (
-            <span className="px-2 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#0C0C0C]/40 bg-white text-[#0C0C0C]">
+            <span className="px-2 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#293A50]/40 bg-white text-[#293A50]">
               {formatWorkflowLabel(record.subStage)}
             </span>
           )}
@@ -186,13 +186,13 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
       </div>
 
       <div className="p-4 print:p-2 space-y-3 print:space-y-1.5">
-        <div className="rounded-md border border-stone-300 bg-[#F8F6F1] p-4 text-base space-y-2 shadow-none print:shadow-none">
-          <div className="flex flex-wrap items-center gap-2 text-sm font-mono font-bold uppercase tracking-widest text-[#6d6658]">
+        <div className="rounded-md border border-[#C7D2DF] bg-[#F5F7FA] p-4 text-base space-y-2 shadow-none print:shadow-none">
+          <div className="flex flex-wrap items-center gap-2 text-sm font-mono font-bold uppercase tracking-widest text-[#53657A]">
             <span>Current:</span>
-            <span className={`px-2 py-1 border border-stone-300 ${STAGE_BADGE[record.stage] ?? "bg-white text-[#0C0C0C]"}`}>
+            <span className={`px-2 py-1 border border-[#C7D2DF] ${STAGE_BADGE[record.stage] ?? "bg-white text-[#293A50]"}`}>
               {record.stage}
             </span>
-            <span className="border border-[#0C0C0C]/30 bg-white px-2 py-1 text-[#0C0C0C]">
+            <span className="border border-[#9FB0C4] bg-white px-2 py-1 text-[#293A50]">
               {formatWorkflowLabel(record.subStage) || "No sub-stage"}
             </span>
           </div>
@@ -204,7 +204,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                 <span
                   key={n}
                   aria-current={active ? "step" : undefined}
-                  className={`px-2.5 py-1.5 border border-stone-300 font-mono text-xs font-bold uppercase ${active ? "bg-[#0A6B52] text-white" : "bg-white text-[#9d9488]"}`}
+                  className={`px-2.5 py-1.5 border border-[#C7D2DF] font-mono text-xs font-bold uppercase ${active ? "bg-[#0F766E] text-white" : "bg-white text-[#6F8095]"}`}
                 >
                   STAGE {n} {active ? "ACTIVE" : "INACTIVE"}
                 </span>
@@ -213,12 +213,12 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
           </div>
           {record.stage === "STAGE 2" && record.subStage === "Assigned" && <p>Set an agent and agreed rate before Accepted. Stage 2 payment is not needed for assignment.</p>}
         </div>
-        <div className="border border-stone-300 bg-[#FFF9F0] p-3 print:p-1.5 shadow-none print:shadow-none">
-          <div className="text-sm font-mono font-bold uppercase tracking-widest text-[#6d6658] mb-2 print:mb-1">
+        <div className="border border-[#C7D2DF] bg-[#FFFFFF] p-3 print:p-1.5 shadow-none print:shadow-none">
+          <div className="text-sm font-mono font-bold uppercase tracking-widest text-[#53657A] mb-2 print:mb-1">
             Workflow Progression
           </div>
           {isStopped ? (
-            <div className="p-2.5 print:p-1.5 border-2 border-[#CC0000] bg-[#FFEEEE] text-[#CC0000] font-mono text-sm print:text-[10px] font-bold flex items-center gap-2">
+            <div className="p-2.5 print:p-1.5 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-sm print:text-[10px] font-bold flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>CASE IS STOPPED — Workflow lifecycle halted</span>
             </div>
@@ -233,23 +233,23 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                     key={stageName}
                     className={`p-2 print:p-1 border-2 transition-all ${
                       isCurrent
-                        ? "border-[#0C0C0C] bg-[#F0E8D0] shadow-none print:shadow-none"
+                        ? "border-[#293A50] bg-[#F5F7FA] shadow-none print:shadow-none"
                         : isPast
-                          ? "border-[#0A6B52] bg-[#D8F2E8]/40"
-                          : "border-[#0C0C0C]/20 bg-white opacity-65"
+                          ? "border-[#0F766E] bg-[#E7F2EF]/40"
+                          : "border-[#C7D2DF] bg-white opacity-65"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 mb-1 print:mb-0">
-                      <span className="font-mono text-sm print:text-[10px] font-bold text-[#0C0C0C]">
+                      <span className="font-mono text-sm print:text-[10px] font-bold text-[#293A50]">
                         {stageName}
                       </span>
                       {isPast ? (
-                        <Check className="w-3.5 h-3.5 text-[#0A6B52]" />
+                        <Check className="w-3.5 h-3.5 text-[#0F766E]" />
                       ) : isCurrent ? (
-                        <span className="w-2 h-2 rounded-full bg-[#6C1C1F] animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-[#C63D33] animate-pulse" />
                       ) : null}
                     </div>
-                    <div className="font-mono text-sm print:text-[8px] text-[#6d6658]">
+                    <div className="font-mono text-sm print:text-[8px] text-[#53657A]">
                       {isCurrent ? "ACTIVE" : isPast ? "COMPLETED" : "UPCOMING"}
                     </div>
                   </div>
@@ -262,17 +262,17 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
         {/* Control Grid: Status & Agent Details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 print:gap-2">
           {/* Status Card */}
-          <div className="border border-stone-300 bg-[#FFF9F0] p-3.5 print:p-2 shadow-none print:shadow-none flex flex-col justify-between gap-2.5 print:gap-1">
+          <div className="border border-[#C7D2DF] bg-[#FFFFFF] p-3.5 print:p-2 shadow-none print:shadow-none flex flex-col justify-between gap-2.5 print:gap-1">
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm font-mono font-bold uppercase tracking-widest text-[#6d6658]">
+                <span className="text-sm font-mono font-bold uppercase tracking-widest text-[#53657A]">
                   Current Status & Sub-Status
                 </span>
                 {canEdit && !isStopped && (
                   <button
                     type="button"
                     onClick={openStatusModal}
-                    className="print:hidden text-sm font-mono font-bold uppercase px-2 py-0.5 border border-[#0C0C0C] bg-white hover:bg-[#0C0C0C] hover:text-white transition-colors flex items-center gap-1 shadow-none"
+                    className="print:hidden text-sm font-mono font-bold uppercase px-2 py-0.5 border border-[#293A50] bg-white hover:bg-[#293A50] hover:text-white transition-colors flex items-center gap-1 shadow-none"
                   >
                     <Edit3 className="w-3 h-3" />
                     <span>Update Status</span>
@@ -281,14 +281,14 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
               </div>
               <div className="space-y-1 print:space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm print:text-[10px] text-[#6d6658]">Stage:</span>
-                  <span className="font-mono text-sm print:text-xs font-bold text-[#0C0C0C]">
+                  <span className="font-mono text-sm print:text-[10px] text-[#53657A]">Stage:</span>
+                  <span className="font-mono text-sm print:text-xs font-bold text-[#293A50]">
                     {record.stage || "—"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm print:text-[10px] text-[#6d6658]">Sub-status:</span>
-                  <span className="font-mono text-sm print:text-xs font-bold text-[#0C0C0C]">
+                  <span className="font-mono text-sm print:text-[10px] text-[#53657A]">Sub-status:</span>
+                  <span className="font-mono text-sm print:text-xs font-bold text-[#293A50]">
                     {formatWorkflowLabel(record.subStage) || "—"}
                   </span>
                 </div>
@@ -297,17 +297,17 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
           </div>
 
           {/* Agent Details Card */}
-          <div className="border border-stone-300 bg-[#FFF9F0] p-3.5 print:p-2 shadow-none print:shadow-none flex flex-col justify-between gap-2.5 print:gap-1">
+          <div className="border border-[#C7D2DF] bg-[#FFFFFF] p-3.5 print:p-2 shadow-none print:shadow-none flex flex-col justify-between gap-2.5 print:gap-1">
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sm font-mono font-bold uppercase tracking-widest text-[#6d6658] flex items-center gap-1">
+                <span className="text-sm font-mono font-bold uppercase tracking-widest text-[#53657A] flex items-center gap-1">
                   <User className="w-3 h-3" /> Agent Details
                 </span>
                 {canEdit && record.stage === "STAGE 2" && record.subStage === "Assigned" && (
                   <button
                     type="button"
                     onClick={openAgentModal}
-                    className="print:hidden text-sm font-mono font-bold uppercase px-2 py-0.5 border border-[#0C0C0C] bg-white hover:bg-[#0C0C0C] hover:text-white transition-colors flex items-center gap-1 shadow-none"
+                    className="print:hidden text-sm font-mono font-bold uppercase px-2 py-0.5 border border-[#293A50] bg-white hover:bg-[#293A50] hover:text-white transition-colors flex items-center gap-1 shadow-none"
                   >
                     <Edit3 className="w-3 h-3" />
                     <span>{record.agent ? "Change Agent" : "Assign Agent"}</span>
@@ -316,16 +316,16 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
               </div>
               <div className="space-y-1 print:space-y-0.5">
                 <div className="flex items-center gap-2">
-                <span className="font-mono text-sm print:text-[10px] text-[#6d6658]">Agent:</span>
-                <span className={`font-mono text-sm print:text-xs font-bold text-[#0C0C0C] ${!record.agent ? "italic text-[#9d9488]" : ""}`}>
+                <span className="font-mono text-sm print:text-[10px] text-[#53657A]">Agent:</span>
+                <span className={`font-mono text-sm print:text-xs font-bold text-[#293A50] ${!record.agent ? "italic text-[#6F8095]" : ""}`}>
                   {record.agent || "Unassigned"}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm print:text-[10px] text-[#6d6658] flex items-center gap-0.5">
+                <span className="font-mono text-sm print:text-[10px] text-[#53657A] flex items-center gap-0.5">
                   <MapPin className="w-3 h-3" /> City:
                 </span>
-                <span className="font-mono text-sm print:text-xs font-bold text-[#0C0C0C]">
+                <span className="font-mono text-sm print:text-xs font-bold text-[#293A50]">
                   {record.city || "—"}
                 </span>
               </div>
@@ -338,11 +338,11 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
       {/* Status Transition Modal */}
       {statusModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="border-3 border-[#0C0C0C] bg-[#F0E8D0] shadow-none max-w-md w-full p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-300 pb-3">
+          <div className="border border-[#293A50] bg-[#F5F7FA] shadow-none max-w-md w-full p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#C7D2DF] pb-3">
               <div className="flex items-center gap-2">
-                <Workflow className="w-4 h-4 text-[#6C1C1F]" />
-                <div className="font-serif text-lg font-bold uppercase text-[#0C0C0C]">
+                <Workflow className="w-4 h-4 text-[#C63D33]" />
+                <div className="font-sans font-bold text-lg uppercase text-[#293A50]">
                   Update Workflow Status
                 </div>
               </div>
@@ -350,28 +350,28 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                 type="button"
                 onClick={() => setStatusModalOpen(false)}
                 disabled={statusMutation.isPending}
-                className="p-1 border border-[#0C0C0C] bg-white hover:bg-[#0C0C0C] hover:text-white transition-colors"
+                className="p-1 border border-[#293A50] bg-white hover:bg-[#293A50] hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {statusError && (
-              <div className="p-2.5 border-2 border-[#CC0000] bg-[#FFEEEE] text-[#CC0000] font-mono text-sm flex items-center gap-2">
+              <div className="p-2.5 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-sm flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{statusError}</span>
               </div>
             )}
 
             {paymentGateWarning && (
-              <div className="p-2.5 border-2 border-[#B0740E] bg-[#FFF0D0] text-[#6C1C1F] font-mono text-sm flex items-center gap-2">
+              <div className="p-2.5 border-2 border-[#805D33] bg-[#F5EFE6] text-[#C63D33] font-mono text-sm flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{paymentGateWarning}</span>
               </div>
             )}
 
             {stoppedWarning && (
-              <div className="p-2.5 border-2 border-[#CC0000] bg-[#FFEEEE] text-[#CC0000] font-mono text-sm flex items-center gap-2">
+              <div className="p-2.5 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-sm flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{stoppedWarning}</span>
               </div>
@@ -394,7 +394,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
               className="space-y-3.5"
             >
               <div>
-                <label className="block font-mono text-sm font-bold uppercase text-[#6C1C1F] mb-1">
+                <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
                   Target Stage *
                 </label>
                 <select
@@ -407,7 +407,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                     }
                   }}
                   disabled={statusMutation.isPending}
-                  className="w-full h-9 px-2.5 border border-stone-300 bg-white font-mono text-sm font-bold text-[#0C0C0C]"
+                  className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold text-[#293A50]"
                 >
                   {validTargetStages.map((s) => (
                     <option key={s} value={s}>
@@ -418,14 +418,14 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
               </div>
 
               <div>
-                <label className="block font-mono text-sm font-bold uppercase text-[#6C1C1F] mb-1">
+                <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
                   Target Sub-stage
                 </label>
                 <select
                   value={targetSubStage}
                   onChange={(e) => setTargetSubStage(e.target.value)}
                   disabled={statusMutation.isPending || targetStage === "STOPPED"}
-                  className="w-full h-9 px-2.5 border border-stone-300 bg-white font-mono text-sm text-[#0C0C0C]"
+                  className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm text-[#293A50]"
                 >
                   {targetStage === "STOPPED" && <option value="">No sub-stage</option>}
                   {availableSubStages.map((s) => (
@@ -438,7 +438,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
 
               {targetStage === "STOPPED" && (
                 <div>
-                  <label className="block font-mono text-sm font-bold uppercase text-[#6C1C1F] mb-1">
+                  <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
                     STOPPED Reason *
                   </label>
                   <input
@@ -447,24 +447,24 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                     onChange={(e) => setStoppedReason(e.target.value)}
                     disabled={statusMutation.isPending}
                     placeholder="Enter reason for stopping this case..."
-                    className="w-full h-9 px-2.5 border border-stone-300 bg-white font-mono text-sm text-[#0C0C0C]"
+                    className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm text-[#293A50]"
                   />
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#0C0C0C]/20">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#C7D2DF]">
                 <button
                   type="button"
                   onClick={() => setStatusModalOpen(false)}
                   disabled={statusMutation.isPending}
-                  className="px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white transition-colors"
+                  className="px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={targetStageRequiresPayment || Boolean(stoppedWarning) || statusMutation.isPending}
-                  className="flex items-center gap-1.5 px-4 py-1.5 bg-[#0A6B52] text-white font-mono text-sm font-bold uppercase border border-stone-300 shadow-none hover:brightness-110 disabled:opacity-50 transition-all"
+                  className="flex items-center gap-1.5 px-4 py-1.5 bg-[#0F766E] text-white font-mono text-sm font-bold uppercase border border-[#C7D2DF] shadow-none hover:brightness-110 disabled:opacity-50 transition-all"
                 >
                   {statusMutation.isPending ? (
                     <>
@@ -484,11 +484,11 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
       {/* Agent Assignment Modal */}
       {agentModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="border-3 border-[#0C0C0C] bg-[#F0E8D0] shadow-none max-w-md w-full p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-300 pb-3">
+          <div className="border border-[#293A50] bg-[#F5F7FA] shadow-none max-w-md w-full p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#C7D2DF] pb-3">
               <div className="flex items-center gap-2">
-                <User className="w-4 h-4 text-[#6C1C1F]" />
-                <div className="font-serif text-lg font-bold uppercase text-[#0C0C0C]">
+                <User className="w-4 h-4 text-[#C63D33]" />
+                <div className="font-sans font-bold text-lg uppercase text-[#293A50]">
                   {record.agent ? "Change Agent Assignment" : "Assign Case Agent"}
                 </div>
               </div>
@@ -496,14 +496,14 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                 type="button"
                 onClick={() => setAgentModalOpen(false)}
                 disabled={agentMutation.isPending}
-                className="p-1 border border-[#0C0C0C] bg-white hover:bg-[#0C0C0C] hover:text-white transition-colors"
+                className="p-1 border border-[#293A50] bg-white hover:bg-[#293A50] hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {agentError && (
-              <div className="p-2.5 border-2 border-[#CC0000] bg-[#FFEEEE] text-[#CC0000] font-mono text-sm flex items-center gap-2">
+              <div className="p-2.5 border-2 border-[#C63D33] bg-[#FCECEB] text-[#C63D33] font-mono text-sm flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{agentError}</span>
               </div>
@@ -522,7 +522,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
               className="space-y-3.5"
             >
               <div>
-                <label className="block font-mono text-sm font-bold uppercase text-[#6C1C1F] mb-1">
+                <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
                   Assign Agent *
                 </label>
                 <select
@@ -536,7 +536,7 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                     }
                   }}
                   disabled={agentMutation.isPending}
-                  className="w-full h-9 px-2.5 border border-stone-300 bg-white font-mono text-sm font-bold text-[#0C0C0C]"
+                  className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold text-[#293A50]"
                 >
                   <option value="">-- Select Agent from Master List --</option>
                   {agents.map((a) => (
@@ -548,14 +548,14 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
               </div>
 
               <div>
-                <label className="block font-mono text-sm font-bold uppercase text-[#6C1C1F] mb-1">
+                <label className="block font-mono text-sm font-bold uppercase text-[#C63D33] mb-1">
                   Agent City
                 </label>
                 <select
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
                   disabled={agentMutation.isPending}
-                  className="w-full h-9 px-2.5 border border-stone-300 bg-white font-mono text-sm text-[#0C0C0C]"
+                  className="w-full h-9 px-2.5 border border-[#C7D2DF] bg-white font-mono text-sm text-[#293A50]"
                 >
                   {CITIES.map((c) => (
                     <option key={c} value={c}>
@@ -565,19 +565,19 @@ export function CaseWorkflowSection({ record, canEdit }: CaseWorkflowSectionProp
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#0C0C0C]/20">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#C7D2DF]">
                 <button
                   type="button"
                   onClick={() => setAgentModalOpen(false)}
                   disabled={agentMutation.isPending}
-                  className="px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white transition-colors"
+                  className="px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!selectedAgent.trim() || agentMutation.isPending}
-                  className="flex items-center gap-1.5 px-4 py-1.5 bg-[#0A6B52] text-white font-mono text-sm font-bold uppercase border border-stone-300 shadow-none hover:brightness-110 disabled:opacity-50 transition-all"
+                  className="flex items-center gap-1.5 px-4 py-1.5 bg-[#0F766E] text-white font-mono text-sm font-bold uppercase border border-[#C7D2DF] shadow-none hover:brightness-110 disabled:opacity-50 transition-all"
                 >
                   {agentMutation.isPending ? (
                     <>
@@ -634,14 +634,14 @@ export function StagePaymentsSection({ record }: StagePaymentsSectionProps) {
 
   return (
     <>
-      <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-        <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex flex-wrap items-center justify-between gap-2 print:px-2 print:py-1">
-          <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-            <CreditCard className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
+      <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+        <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex flex-wrap items-center justify-between gap-2 print:px-2 print:py-1">
+          <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+            <CreditCard className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
             <span>Client Stage Receipts (Ledger)</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs print:text-[8px] font-bold uppercase text-[#0A6B52] border border-[#0A6B52] px-2 py-0.5 bg-white">
+            <span className="font-mono text-xs print:text-[8px] font-bold uppercase text-[#0F766E] border border-[#0F766E] px-2 py-0.5 bg-white">
               UNIFIED DATABASE
             </span>
             <button
@@ -666,8 +666,8 @@ export function StagePaymentsSection({ record }: StagePaymentsSectionProps) {
               return (
                 <div
                   key={stageNum}
-                  className={`border-2 p-3 print:p-1.5 flex flex-col justify-between shadow-[2px_2px_0_#0C0C0C] ${
-                    paid ? "border-[#0A6B52] bg-[#0D9970]/10" : "border-[#0C0C0C] bg-[#FFF9F0]"
+                  className={`border-2 p-3 print:p-1.5 flex flex-col justify-between shadow-[0_2px_10px_rgba(41,58,80,0.07)] ${
+                    paid ? "border-[#0F766E] bg-[#0F766E]/10" : "border-[#293A50] bg-[#FFFFFF]"
                   }`}
                 >
                   <div>
@@ -677,25 +677,25 @@ export function StagePaymentsSection({ record }: StagePaymentsSectionProps) {
                       </div>
                       <div
                         className={`font-mono text-xs print:text-[9px] font-bold uppercase ${
-                          paid ? "text-[#0A6B52]" : "text-[#6d6658]"
+                          paid ? "text-[#0F766E]" : "text-[#53657A]"
                         }`}
                       >
                         {isLoading ? "…" : paid ? "PAID" : "UNPAID"}
                       </div>
                     </div>
 
-                    <div className="mt-1 space-y-0.5 font-mono text-[11px] print:text-[8px] text-stone-700">
+                    <div className="mt-1 space-y-0.5 font-mono text-[11px] print:text-[8px] text-[#344C68]">
                       <div>Received: PKR {amountRec > 0 ? amountRec.toLocaleString() : paid ? "CLEARED" : "0"}</div>
                       {paidDate && <div>Date: {paidDate}</div>}
                       {status?.receipt_no && (
-                        <div className="text-[10px] text-[#0A6B52] font-bold">
+                        <div className="text-[10px] text-[#0F766E] font-bold">
                           {status.receipt_no}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-2 border-t border-[#0C0C0C]/15 flex items-center justify-between gap-1 print:hidden">
+                  <div className="mt-3 pt-2 border-t border-[#C7D2DF] flex items-center justify-between gap-1 print:hidden">
                     {paid ? (
                       <button
                         type="button"
@@ -713,7 +713,7 @@ export function StagePaymentsSection({ record }: StagePaymentsSectionProps) {
                             chequeNo: status?.cheque_no,
                           })
                         }
-                        className="w-full text-center py-1 bg-white border border-[#0A6B52] text-[#0A6B52] font-mono text-[10px] font-bold uppercase hover:bg-[#0A6B52] hover:text-white transition-colors cursor-pointer"
+                        className="w-full text-center py-1 bg-white border border-[#0F766E] text-[#0F766E] font-mono text-[10px] font-bold uppercase hover:bg-[#0F766E] hover:text-white transition-colors cursor-pointer"
                       >
                         VOUCHER
                       </button>
@@ -721,7 +721,7 @@ export function StagePaymentsSection({ record }: StagePaymentsSectionProps) {
                       <button
                         type="button"
                         onClick={() => handleOpenReceipt(stageNum)}
-                        className="w-full text-center py-1 bg-[#C94A00] text-white border border-[#0C0C0C] font-mono text-[10px] font-bold uppercase shadow-[1px_1px_0_#0C0C0C] hover:brightness-110 cursor-pointer"
+                        className="w-full text-center py-1 bg-[#C63D33] text-white border border-[#293A50] font-mono text-[10px] font-bold uppercase shadow-[0_2px_10px_rgba(41,58,80,0.07)] hover:brightness-110 cursor-pointer"
                       >
                         + RECEIVE
                       </button>
@@ -770,42 +770,42 @@ export function WorkflowHistorySection({ workflowHistory }: WorkflowHistorySecti
   }, {} as Record<typeof STAGE_ORDER[number], TrademarkWorkflowEvent[]>);
 
   return (
-    <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-      <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
-        <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-          <Clock className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
+    <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+      <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
+        <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+          <Clock className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
           <span>Workflow History</span>
         </div>
-        <span className="font-mono text-sm print:text-[8px] font-bold text-[#6d6658] uppercase tracking-wider bg-white px-2 py-0.5 border border-[#0C0C0C]/20">
+        <span className="font-mono text-sm print:text-[8px] font-bold text-[#53657A] uppercase tracking-wider bg-white px-2 py-0.5 border border-[#C7D2DF]">
           {workflowHistory.length} {workflowHistory.length === 1 ? "EVENT" : "EVENTS"}
         </span>
       </div>
 
       <div className="p-4 print:p-2">
         {workflowHistory.length === 0 ? (
-          <div className="p-3 print:p-1.5 border border-dashed border-[#0C0C0C]/30 bg-[#FFF9F0] font-mono text-sm print:text-[9px] text-[#6d6658] italic text-center">
+          <div className="p-3 print:p-1.5 border border-dashed border-[#9FB0C4] bg-[#FFFFFF] font-mono text-sm print:text-[9px] text-[#53657A] italic text-center">
             No workflow history recorded.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 print:gap-1.5">
             {STAGE_ORDER.map((stage) => (
-              <div key={stage} className="border border-stone-300 bg-[#FFF9F0] p-2.5 print:p-1.5 min-h-[120px]">
-                <div className={`inline-flex items-center justify-center px-2 py-1 font-mono text-[10px] font-bold uppercase border border-stone-300 ${STAGE_BADGE[stage] ?? "bg-white text-[#0C0C0C]"}`}>
+              <div key={stage} className="border border-[#C7D2DF] bg-[#FFFFFF] p-2.5 print:p-1.5 min-h-[120px]">
+                <div className={`inline-flex items-center justify-center px-2 py-1 font-mono text-[10px] font-bold uppercase border border-[#C7D2DF] ${STAGE_BADGE[stage] ?? "bg-white text-[#293A50]"}`}>
                   {stage}
                 </div>
                 <div className="mt-2 space-y-2 print:space-y-1">
                   {grouped[stage].length === 0 ? (
-                    <div className="font-mono text-[10px] text-[#9d9488] uppercase tracking-widest">No events</div>
+                    <div className="font-mono text-[10px] text-[#6F8095] uppercase tracking-widest">No events</div>
                   ) : (
                     grouped[stage].map((event) => {
                       const toLabel = formatWorkflowLabel(event.toSubStatus) || formatWorkflowLabel(event.toStatus);
                       const fromLabel = formatWorkflowLabel(event.fromSubStatus) || formatWorkflowLabel(event.fromStatus);
                       return (
-                        <div key={event.id} className="border-l-2 border-[#0A6B52] pl-2 py-1 bg-white/70 print:bg-white">
-                          <div className="font-mono text-[10px] font-bold text-[#0C0C0C] leading-tight">
+                        <div key={event.id} className="border-l-2 border-[#0F766E] pl-2 py-1 bg-white/70 print:bg-white">
+                          <div className="font-mono text-[10px] font-bold text-[#293A50] leading-tight">
                             {fromLabel ? `${fromLabel} → ${toLabel}` : toLabel}
                           </div>
-                          <div className="font-mono text-[10px] text-[#6d6658] mt-1">
+                          <div className="font-mono text-[10px] text-[#53657A] mt-1">
                             {formatDateShort(event.eventAt)}
                           </div>
                         </div>

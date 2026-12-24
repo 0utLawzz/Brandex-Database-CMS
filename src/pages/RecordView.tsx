@@ -20,19 +20,19 @@ import {
 import { useBranding } from "@/hooks/useBranding";
 
 const STAGE_BADGE: Record<string, string> = {
-  "STAGE 1": "bg-[#0D9970] text-white",
-  "STAGE 2": "bg-[#B0740E] text-white",
-  "STAGE 3": "bg-[#6C1C1F] text-white",
-  "STAGE 4": "bg-[#0A6B52] text-white",
-  "STOPPED": "bg-[#CC0000] text-white",
+  "STAGE 1": "bg-[#0F766E] text-white",
+  "STAGE 2": "bg-[#805D33] text-white",
+  "STAGE 3": "bg-[#C63D33] text-white",
+  "STAGE 4": "bg-[#0F766E] text-white",
+  "STOPPED": "bg-[#C63D33] text-white",
 };
 
 function Field({ label, value, wide }: { label: string; value?: string | null; wide?: boolean }) {
   if (!value) return null;
   return (
-    <div className={`${wide ? "col-span-2" : ""} border border-stone-300 bg-[#FFF9F0] p-3 print:p-1.5 shadow-none print:shadow-none`}>
-      <div className="font-mono text-sm print:text-[8px] font-bold uppercase tracking-widest text-[#6C1C1F] mb-1 print:mb-0.5">{label}</div>
-      <div className="font-sans text-base sm:text-lg print:text-xs font-bold text-[#0C0C0C] break-words">{value}</div>
+    <div className={`${wide ? "col-span-2" : ""} border border-[#C7D2DF] bg-[#FFFFFF] p-3 print:p-1.5 shadow-none print:shadow-none`}>
+      <div className="font-mono text-sm print:text-[8px] font-bold uppercase tracking-widest text-[#C63D33] mb-1 print:mb-0.5">{label}</div>
+      <div className="font-sans text-base sm:text-lg print:text-xs font-bold text-[#293A50] break-words">{value}</div>
     </div>
   );
 }
@@ -47,20 +47,20 @@ function TmFormBadge({ label, active, tmMatches }: { label: string; active: bool
       <span
         className={`inline-flex items-center gap-1 px-2.5 py-1.5 print:px-1.5 print:py-0.5 font-mono text-sm print:text-[8px] font-bold border-2 ${
           active
-            ? "border-[#0A6B52] text-[#0A6B52] bg-[#D8F2E8] shadow-none print:shadow-none"
-            : "border-[#0C0C0C]/35 text-[#6d6658] bg-[#FFF9F0]"
+            ? "border-[#0F766E] text-[#0F766E] bg-[#E7F2EF] shadow-none print:shadow-none"
+            : "border-[#293A50]/35 text-[#53657A] bg-[#FFFFFF]"
         }`}
       >
         {active ? <CheckCircle2 className="w-4 h-4 print:w-3 print:h-3" /> : <MinusCircle className="w-4 h-4 print:w-3 print:h-3" />}
         {label}
       </span>
       {active && formattedDate && (
-        <div className="font-mono text-sm print:text-[8px] text-[#6d6658] pl-1">
+        <div className="font-mono text-sm print:text-[8px] text-[#53657A] pl-1">
           {formattedDate} · {relativeAge}
         </div>
       )}
       {active && !formattedDate && (
-        <div className="font-mono text-sm print:text-[8px] text-[#6d6658] pl-1">
+        <div className="font-mono text-sm print:text-[8px] text-[#53657A] pl-1">
           Date not available
         </div>
       )}
@@ -102,7 +102,7 @@ export function RecordView() {
   if (isLoading) {
     return (
       <AppShell>
-        <div className="flex items-center justify-center h-full font-mono text-[#6d6658] animate-pulse">
+        <div className="flex items-center justify-center h-full font-mono text-[#53657A] animate-pulse">
           LOADING RECORD…
         </div>
       </AppShell>
@@ -113,10 +113,10 @@ export function RecordView() {
     return (
       <AppShell>
         <div className="flex flex-col items-center justify-center h-full gap-3">
-          <div className="font-mono font-bold text-[#CC0000]">Record not found</div>
+          <div className="font-mono font-bold text-[#C63D33]">Record not found</div>
           <button
             onClick={() => navigate("/search")}
-            className="px-4 py-2 border border-stone-300 font-mono text-sm font-bold uppercase"
+            className="px-4 py-2 border border-[#C7D2DF] font-mono text-sm font-bold uppercase"
           >
             BACK TO SEARCH
           </button>
@@ -131,33 +131,33 @@ export function RecordView() {
 
   return (
     <AppShell>
-      <div className="flex flex-col h-full bg-[#F0E8D0]">
+      <div className="flex flex-col h-full bg-[#F5F7FA]">
         {/* Top bar — hidden on print */}
-        <div className="shrink-0 px-4 py-3 bg-[#E8DFC7] border-b border-stone-300 flex items-center gap-3 flex-wrap print:hidden">
+        <div className="shrink-0 px-4 py-3 bg-[#EAF0F5] border-b border-[#C7D2DF] flex items-center gap-3 flex-wrap print:hidden">
           <button
             onClick={() => window.history.back()}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> BACK
           </button>
           <div className="flex-1 min-w-0">
-            <div className="font-serif text-lg uppercase tracking-wide text-[#0C0C0C] font-bold truncate">
+            <div className="font-sans font-bold text-lg uppercase tracking-wide text-[#293A50] truncate">
               {record.appName || "—"}
             </div>
-            <div className="font-mono text-sm text-[#6d6658]">
+            <div className="font-mono text-sm text-[#53657A]">
               {record.caseNumber} · {record.clientCode} · {record.type}
             </div>
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => setEditOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0A6B52] text-white font-mono text-sm font-bold uppercase border-2 border-[#0A6B52] hover:brightness-110"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0F766E] text-white font-mono text-sm font-bold uppercase border-2 border-[#0F766E] hover:brightness-110"
             >
               <Edit2 className="w-3.5 h-3.5" /> EDIT
             </button>
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-stone-300 font-mono text-sm font-bold uppercase hover:bg-[#0C0C0C] hover:text-white"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#C7D2DF] font-mono text-sm font-bold uppercase hover:bg-[#293A50] hover:text-white"
             >
               <Printer className="w-3.5 h-3.5" /> PRINT A4
             </button>
@@ -184,7 +184,7 @@ export function RecordView() {
           <div className="max-w-7xl mx-auto space-y-4 print:max-w-none print:space-y-2">
 
             {/* Print-only header — Brandex letterhead banner */}
-            <div className="hidden print:block border-b-2 border-[#6C1C1F] pb-2 mb-1.5">
+            <div className="hidden print:block border-b-2 border-[#C63D33] pb-2 mb-1.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <img
@@ -196,46 +196,46 @@ export function RecordView() {
                     }}
                   />
                   <div>
-                    <div className="font-serif text-lg uppercase tracking-widest text-[#0C0C0C] font-bold leading-none">
+                    <div className="font-sans font-bold text-lg uppercase tracking-widest text-[#293A50] leading-none">
                       Brandex Law Associates — Trademark Record
                     </div>
-                    <div className="font-mono text-sm text-[#6d6658] mt-0.5">
+                    <div className="font-mono text-sm text-[#53657A] mt-0.5">
                       {record.caseNumber} · {record.clientCode} · {record.type} · Printed {new Date().toLocaleDateString()}
                     </div>
                   </div>
                 </div>
-                <div className="text-right font-mono text-sm text-[#6d6658] font-bold uppercase tracking-wider">
+                <div className="text-right font-mono text-sm text-[#53657A] font-bold uppercase tracking-wider">
                   CONFIDENTIAL IP DOSSIER
                 </div>
               </div>
             </div>
 
             {/* ===== RECORD HEADER — Two-Column Layout ===== */}
-            <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none print:border-[#0C0C0C]">
-              <div className="flex flex-col sm:flex-row gap-0 divide-y sm:divide-y-0 sm:divide-x-2 divide-[#0C0C0C]/15">
+            <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none print:border-[#293A50]">
+              <div className="flex flex-col sm:flex-row gap-0 divide-y sm:divide-y-0 sm:divide-x-2 divide-[#293A50]/15">
                 <div className="flex gap-3 p-4 print:p-2 sm:w-[58%] items-start">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 print:w-16 print:h-16 shrink-0 border border-stone-300 bg-[#F0E8D0] flex items-center justify-center overflow-hidden">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 print:w-16 print:h-16 shrink-0 border border-[#C7D2DF] bg-[#F5F7FA] flex items-center justify-center overflow-hidden">
                     {record.image ? (
                       <img src={record.image} alt={record.appName} className="w-full h-full object-contain" />
                     ) : (
-                      <ImageIcon className="w-8 h-8 text-[#9d9488] print:w-5 print:h-5" />
+                      <ImageIcon className="w-8 h-8 text-[#6F8095] print:w-5 print:h-5" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0 space-y-2 print:space-y-1">
-                    <div className="font-serif text-2xl sm:text-[2.25rem] print:text-xl uppercase tracking-wide text-[#0C0C0C] font-bold leading-[0.9] break-words">
+                    <div className="font-sans font-bold text-2xl sm:text-[2.25rem] print:text-xl uppercase tracking-wide text-[#293A50] leading-[0.9] break-words">
                       {record.appName || "—"}
                     </div>
-                    <div className="flex flex-wrap gap-3 font-mono text-sm print:text-[9px] text-[#6d6658]">
+                    <div className="flex flex-wrap gap-3 font-mono text-sm print:text-[9px] text-[#53657A]">
                       {record.tmCprNo && (
                         <div>
-                          <span className="text-[#9d9488]">TM / CPR</span>
-                          <strong className="ml-1 text-[#0C0C0C] text-base print:text-[11px]">{record.tmCprNo}</strong>
+                          <span className="text-[#6F8095]">TM / CPR</span>
+                          <strong className="ml-1 text-[#293A50] text-base print:text-[11px]">{record.tmCprNo}</strong>
                         </div>
                       )}
                       {record.appClass && (
                         <div>
-                          <span className="text-[#9d9488]">CLASS</span>
-                          <strong className="ml-1 inline-flex items-center rounded-none border border-[#0A6B52] bg-[#D8F2E8] px-2 py-0.5 text-[#0A6B52] text-sm print:text-[9px] font-bold">
+                          <span className="text-[#6F8095]">CLASS</span>
+                          <strong className="ml-1 inline-flex items-center rounded-lg border border-[#0F766E] bg-[#E7F2EF] px-2 py-0.5 text-[#0F766E] text-sm print:text-[9px] font-bold">
                             {record.appClass}
                           </strong>
                         </div>
@@ -245,38 +245,38 @@ export function RecordView() {
                 </div>
 
                 <div className="flex-1 p-4 print:p-2 space-y-3 print:space-y-1">
-                  <div className="font-mono text-sm print:text-[8px] font-bold uppercase tracking-widest text-[#6C1C1F]">
+                  <div className="font-mono text-sm print:text-[8px] font-bold uppercase tracking-widest text-[#C63D33]">
                     Client Information
                   </div>
                   <div className="space-y-2 print:space-y-1">
                     {record.type && (
-                      <div className="font-serif text-3xl sm:text-[2.5rem] print:text-lg font-bold uppercase tracking-[0.08em] text-[#6C1C1F] leading-none">
+                      <div className="font-sans font-bold text-3xl sm:text-[2.5rem] print:text-lg uppercase tracking-[0.08em] text-[#C63D33] leading-none">
                         {record.type}
                       </div>
                     )}
                     <div className="grid grid-cols-2 gap-x-4 gap-y-2 print:gap-x-2 print:gap-y-1">
                       {record.caseType && (
                         <div className="col-span-2">
-                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#9d9488]">Case Type</div>
-                          <div className="font-mono text-sm print:text-[9px] font-bold text-[#0C0C0C]">{record.caseType}</div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#6F8095]">Case Type</div>
+                          <div className="font-mono text-sm print:text-[9px] font-bold text-[#293A50]">{record.caseType}</div>
                         </div>
                       )}
                       {record.clientCode && (
                         <div>
-                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#9d9488]">Client Code</div>
-                          <div className="font-mono text-base print:text-[10px] font-bold text-[#0C0C0C]">{record.clientCode}</div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#6F8095]">Client Code</div>
+                          <div className="font-mono text-base print:text-[10px] font-bold text-[#293A50]">{record.clientCode}</div>
                         </div>
                       )}
                       {record.caseNumber && (
                         <div>
-                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#9d9488]">Case No</div>
-                          <div className="font-mono text-base print:text-[10px] font-bold text-[#0A6B52]">{record.caseNumber}</div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#6F8095]">Case No</div>
+                          <div className="font-mono text-base print:text-[10px] font-bold text-[#0F766E]">{record.caseNumber}</div>
                         </div>
                       )}
                       {record.clientName && (
                         <div className="col-span-2">
-                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#9d9488]">Client Name</div>
-                          <div className="font-sans text-sm print:text-[9px] font-bold text-[#0C0C0C] break-words">{record.clientName}</div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-[#6F8095]">Client Name</div>
+                          <div className="font-sans text-sm print:text-[9px] font-bold text-[#293A50] break-words">{record.clientName}</div>
                         </div>
                       )}
                     </div>
@@ -284,24 +284,24 @@ export function RecordView() {
                 </div>
               </div>
 
-              <div className="border-t-2 border-[#0C0C0C]/15 px-4 py-3 print:px-2 print:py-1.5 flex flex-col sm:flex-row sm:items-start gap-3 print:gap-1.5 bg-[#F8F4EC]">
+              <div className="border-t-2 border-[#C7D2DF] px-4 py-3 print:px-2 print:py-1.5 flex flex-col sm:flex-row sm:items-start gap-3 print:gap-1.5 bg-[#F5F7FA]">
                 <div className="flex-1 flex items-start gap-2 flex-wrap">
                   <div>
-                    <div className="font-mono text-sm uppercase tracking-widest text-[#9d9488] mb-0.5">Current Stage</div>
+                    <div className="font-mono text-sm uppercase tracking-widest text-[#6F8095] mb-0.5">Current Stage</div>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {record.stage && (
-                        <span className={`px-2.5 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-stone-300 ${STAGE_BADGE[record.stage] ?? "bg-[#E8DFC7]"}`}>
+                        <span className={`px-2.5 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#C7D2DF] ${STAGE_BADGE[record.stage] ?? "bg-[#EAF0F5]"}`}>
                           {record.stage}
                         </span>
                       )}
                       {record.subStage && (
-                        <span className="px-2 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#0C0C0C]/40 bg-white text-[#0C0C0C]">
+                        <span className="px-2 py-0.5 font-mono text-sm print:text-[8px] font-bold uppercase border border-[#293A50]/40 bg-white text-[#293A50]">
                           {formatWorkflowLabel(record.subStage)}
                         </span>
                       )}
                       {record.date && (
-                        <span className="font-mono text-sm print:text-[8px] text-[#9d9488]">
-                          Filed: <strong className="text-[#0C0C0C]">{formatDateShort(record.date)}</strong>
+                        <span className="font-mono text-sm print:text-[8px] text-[#6F8095]">
+                          Filed: <strong className="text-[#293A50]">{formatDateShort(record.date)}</strong>
                         </span>
                       )}
                     </div>
@@ -312,16 +312,16 @@ export function RecordView() {
                   const prev = workflowHistory[1];
                   return (
                     <div className="shrink-0 text-right print:text-left">
-                      <div className="font-mono text-sm uppercase tracking-widest text-[#9d9488] mb-0.5">Previous Action</div>
-                      <div className="font-mono text-sm print:text-[8px] text-[#6d6658]">
+                      <div className="font-mono text-sm uppercase tracking-widest text-[#6F8095] mb-0.5">Previous Action</div>
+                      <div className="font-mono text-sm print:text-[8px] text-[#53657A]">
                         {prev.fromStatus && (
                           <span>{prev.fromStatus}{prev.fromSubStatus ? ` / ${formatWorkflowLabel(prev.fromSubStatus)}` : ""} → </span>
                         )}
-                        <span className="font-bold text-[#0C0C0C]">
+                        <span className="font-bold text-[#293A50]">
                           {prev.toStatus}{prev.toSubStatus ? ` / ${formatWorkflowLabel(prev.toSubStatus)}` : ""}
                         </span>
                         {prev.eventAt && (
-                          <span className="ml-1.5 text-[#9d9488]">{formatDateShort(prev.eventAt)}</span>
+                          <span className="ml-1.5 text-[#6F8095]">{formatDateShort(prev.eventAt)}</span>
                         )}
                       </div>
                     </div>
@@ -334,10 +334,10 @@ export function RecordView() {
             <CaseWorkflowSection record={record} canEdit={canEdit} />
 
             {/* 2. Application Details */}
-            <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-              <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
-                <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-                  <FileText className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
+            <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+              <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
+                <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+                  <FileText className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
                   <span>Application Details</span>
                 </div>
               </div>
@@ -369,13 +369,13 @@ export function RecordView() {
             />
 
             {/* 5. Document Status / TM Forms */}
-            <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-              <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
-                <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-                  <CheckCircle2 className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
+            <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+              <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
+                <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+                  <CheckCircle2 className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
                   <span>TM FORM IPO (REGISTRY MATCHES)</span>
                 </div>
-                <span className="font-mono text-sm print:text-[8px] font-bold text-[#6d6658] uppercase tracking-wider bg-white px-2 py-0.5 border border-[#0C0C0C]/20 hidden sm:inline">
+                <span className="font-mono text-sm print:text-[8px] font-bold text-[#53657A] uppercase tracking-wider bg-white px-2 py-0.5 border border-[#C7D2DF] hidden sm:inline">
                   Statutory Registry Matches
                 </span>
               </div>
@@ -389,80 +389,80 @@ export function RecordView() {
             </div>
 
             {/* 6. Office Notes & Manual Proceeding Remarks */}
-            <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-              <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
-                <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-                  <FileText className="w-4 h-4 text-[#6C1C1F] print:w-3.5 print:h-3.5" />
+            <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+              <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
+                <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+                  <FileText className="w-4 h-4 text-[#C63D33] print:w-3.5 print:h-3.5" />
                   <span>Office Notes & Manual Proceeding Remarks</span>
                 </div>
               </div>
-              <div className="p-4 print:p-2 font-mono text-sm print:text-xs text-[#0C0C0C] whitespace-pre-wrap min-h-[48px] print:min-h-[24px]">
+              <div className="p-4 print:p-2 font-mono text-sm print:text-xs text-[#293A50] whitespace-pre-wrap min-h-[48px] print:min-h-[24px]">
                 {record.notes || "—"}
               </div>
             </div>
 
             {/* Journal */}
             {record.journal && (
-              <div className="print-avoid-break border border-stone-300 bg-white shadow-none print:shadow-none">
-                <div className="px-4 py-3 border-b border-stone-300 bg-[#E8DFC7] flex items-center justify-between print:px-2 print:py-1">
-                  <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#0C0C0C] print:text-[10px]">
-                    <FileText className="w-4 h-4 text-[#0A6B52] print:w-3.5 print:h-3.5" />
+              <div className="print-avoid-break border border-[#C7D2DF] bg-white shadow-none print:shadow-none">
+                <div className="px-4 py-3 border-b border-[#C7D2DF] bg-[#EAF0F5] flex items-center justify-between print:px-2 print:py-1">
+                  <div className="flex items-center gap-2 font-mono font-bold text-sm uppercase tracking-wider text-[#293A50] print:text-[10px]">
+                    <FileText className="w-4 h-4 text-[#0F766E] print:w-3.5 print:h-3.5" />
                     <span>Journal Record</span>
                   </div>
                 </div>
-                <div className="p-4 print:p-2 font-mono text-sm print:text-[9px] text-[#0C0C0C]">
+                <div className="p-4 print:p-2 font-mono text-sm print:text-[9px] text-[#293A50]">
                   {/* Primary hierarchy - Journal No and Publication Date */}
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-3 print:mb-2">
                     <div className="flex-1">
-                      <div className="text-sm uppercase tracking-widest text-[#6d6658] mb-0.5">JOURNAL NO</div>
-                      <div className="font-serif text-lg sm:text-xl print:text-sm font-bold text-[#0A6B52] leading-none">
+                      <div className="text-sm uppercase tracking-widest text-[#53657A] mb-0.5">JOURNAL NO</div>
+                      <div className="font-sans font-bold text-lg sm:text-xl print:text-sm text-[#0F766E] leading-none">
                         {String(record.journal["Journal No"] || "—")}
                       </div>
                     </div>
                     <div className="flex-1">
-                      <div className="text-sm uppercase tracking-widest text-[#6d6658] mb-0.5">PUBLICATION DATE</div>
-                      <div className="font-serif text-lg sm:text-xl print:text-sm font-bold text-[#6C1C1F] leading-none">
+                      <div className="text-sm uppercase tracking-widest text-[#53657A] mb-0.5">PUBLICATION DATE</div>
+                      <div className="font-sans font-bold text-lg sm:text-xl print:text-sm text-[#C63D33] leading-none">
                         {record.journal["Journal Date"] ? formatDateShort(String(record.journal["Journal Date"])) : "—"}
                       </div>
                     </div>
                   </div>
 
                   {/* Secondary information - TM/CPR, Class, Filing Date */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3 print:mb-2 border-t border-[#0C0C0C]/20 pt-3 print:pt-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3 print:mb-2 border-t border-[#C7D2DF] pt-3 print:pt-2">
                     {record.journal["Application No"] && (
                       <div>
-                        <div className="text-sm uppercase tracking-widest text-[#6d6658]">TM / CPR NO</div>
+                        <div className="text-sm uppercase tracking-widest text-[#53657A]">TM / CPR NO</div>
                         <div className="font-bold text-sm print:text-[10px]">{String(record.journal["Application No"])}</div>
                       </div>
                     )}
                     {record.journal.Class && (
                       <div>
-                        <div className="text-sm uppercase tracking-widest text-[#6d6658]">CLASS</div>
+                        <div className="text-sm uppercase tracking-widest text-[#53657A]">CLASS</div>
                         <div className="font-bold text-sm print:text-[10px]">{String(record.journal.Class)}</div>
                       </div>
                     )}
                     {record.journal["Date of Filing"] && (
                       <div>
-                        <div className="text-sm uppercase tracking-widest text-[#6d6658]">FILING DATE</div>
+                        <div className="text-sm uppercase tracking-widest text-[#53657A]">FILING DATE</div>
                         <div className="font-bold text-sm print:text-[10px]">{formatDateShort(String(record.journal["Date of Filing"]))}</div>
                       </div>
                     )}
                   </div>
 
                   {/* Compact information - Applicant and Agent */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 print:mb-2 border-t border-[#0C0C0C]/20 pt-3 print:pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 print:mb-2 border-t border-[#C7D2DF] pt-3 print:pt-2">
                     {record.journal["Applicant Name and Address"] && (
                       <div>
-                        <div className="text-sm uppercase tracking-widest text-[#6d6658] mb-0.5">APPLICANT</div>
-                        <div className="text-sm print:text-[8px] text-[#0C0C0C] leading-snug">
+                        <div className="text-sm uppercase tracking-widest text-[#53657A] mb-0.5">APPLICANT</div>
+                        <div className="text-sm print:text-[8px] text-[#293A50] leading-snug">
                           {String(record.journal["Applicant Name and Address"])}
                         </div>
                       </div>
                     )}
                     {record.journal["Agent Name and Address"] && (
                       <div>
-                        <div className="text-sm uppercase tracking-widest text-[#6d6658] mb-0.5">AGENT</div>
-                        <div className="text-sm print:text-[8px] text-[#0C0C0C] leading-snug">
+                        <div className="text-sm uppercase tracking-widest text-[#53657A] mb-0.5">AGENT</div>
+                        <div className="text-sm print:text-[8px] text-[#293A50] leading-snug">
                           {String(record.journal["Agent Name and Address"])}
                         </div>
                       </div>
@@ -471,9 +471,9 @@ export function RecordView() {
 
                   {/* Additional details */}
                   {record.journal.Title && (
-                    <div className="border-t border-[#0C0C0C]/20 pt-3 print:pt-2">
-                      <div className="text-sm uppercase tracking-widest text-[#6d6658] mb-0.5">TITLE</div>
-                      <div className="text-sm print:text-[8px] text-[#0C0C0C] leading-snug">
+                    <div className="border-t border-[#C7D2DF] pt-3 print:pt-2">
+                      <div className="text-sm uppercase tracking-widest text-[#53657A] mb-0.5">TITLE</div>
+                      <div className="text-sm print:text-[8px] text-[#293A50] leading-snug">
                         {String(record.journal.Title)}
                       </div>
                     </div>
@@ -485,31 +485,31 @@ export function RecordView() {
             )}
 
                   <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                      <div>Last Modified: <span className="text-[#0C0C0C]">{record.updatedAt ? formatDate(record.updatedAt) : "—"}</span></div>
-                      <div>Date Created: <span className="text-[#0C0C0C]">{record.createdAt ? formatDate(record.createdAt) : "—"}</span></div>
+                      <div>Last Modified: <span className="text-[#293A50]">{record.updatedAt ? formatDate(record.updatedAt) : "—"}</span></div>
+                      <div>Date Created: <span className="text-[#293A50]">{record.createdAt ? formatDate(record.createdAt) : "—"}</span></div>
                     </div>
 
-            <div className="hidden print:block mt-4 border border-stone-300 bg-[#F8F4EC] p-3 print:p-2">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-[#6C1C1F] mb-2">
+            <div className="hidden print:block mt-4 border border-[#C7D2DF] bg-[#F5F7FA] p-3 print:p-2">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#C63D33] mb-2">
                 CEO Brandex — Signature / Stamp
               </div>
               <div className="flex items-end gap-4">
-                <div className="flex-1 border-2 border-dashed border-[#0C0C0C]/30 p-4 print:p-2 min-h-[42px] flex items-center justify-center">
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#9d9488]">
+                <div className="flex-1 border-2 border-dashed border-[#9FB0C4] p-4 print:p-2 min-h-[42px] flex items-center justify-center">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#6F8095]">
                     Official Signature / Stamp
                   </span>
                 </div>
-                <div className="font-mono text-[9px] text-[#6d6658] uppercase tracking-wider">
+                <div className="font-mono text-[9px] text-[#53657A] uppercase tracking-wider">
                   Date: _______________
                 </div>
               </div>
             </div>
 
-            <div className="font-mono text-sm text-[#6d6658] text-right print:hidden">
+            <div className="font-mono text-sm text-[#53657A] text-right print:hidden">
               Last modified: {record.updatedAt ? formatDate(record.updatedAt) : "—"}
             </div>
 
-            <div className="hidden print:block border-t border-[#6C1C1F]/30 pt-1.5 mt-2 text-[#6d6658] font-mono text-sm">
+            <div className="hidden print:block border-t border-[#C63D33]/30 pt-1.5 mt-2 text-[#53657A] font-mono text-sm">
               Brandex Law Associates · Confidential · Official Registry Dossier
             </div>
           </div>

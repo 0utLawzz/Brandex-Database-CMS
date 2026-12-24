@@ -6,18 +6,17 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   return (
-    <div className="h-screen w-full flex flex-col overflow-hidden bg-[#FFFDF0] text-[#000000] font-sans antialiased">
+    <div className="h-screen w-full flex flex-col overflow-hidden bg-[#F5F7FA] text-[#293A50] font-sans antialiased">
       <Navbar />
       <main className="flex-1 flex flex-col w-full overflow-hidden">
         {children}
       </main>
-      <footer className="status-footer min-h-[48px] h-12 sm:h-14 bg-[#000000] text-white border-t-[3px] border-[#000000] px-4 sm:px-8 flex items-center justify-between gap-4 font-mono text-[11px] font-bold uppercase tracking-wider shrink-0 z-20 print:hidden overflow-x-auto whitespace-nowrap">
-        <div className="flex items-center gap-2 text-white/90">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#008169] shadow-[0_0_8px_#008169] inline-block shrink-0" />
-          <span>LIVE CONNECTED: ISLAMABAD | KARACHI | LAHORE | RAWALPINDI | MULTAN</span>
+      <footer className="status-footer min-h-[44px] h-11 bg-[#293A50] text-white border-t border-[#344C68] px-4 sm:px-6 flex items-center justify-between gap-4 font-mono text-[11px] font-medium tracking-wide shrink-0 z-20 print:hidden overflow-x-auto whitespace-nowrap">
+        <div className="flex items-center gap-2 text-white/85">
+          <span>ISLAMABAD &middot; KARACHI &middot; LAHORE &middot; RAWALPINDI &middot; MULTAN</span>
         </div>
-        <div className="hidden md:flex items-center gap-2 text-[#D6A200]">
-          <span>BRANDEX.PK REGISTRY SYSTEM V2.04</span>
+        <div className="hidden md:flex items-center gap-2 text-[#D9C5A7]">
+          <span>BRANDEX LAW ASSOCIATES</span>
           <span className="text-white/30">&middot;</span>
           <a
             href="https://brandex.pk"
@@ -29,7 +28,7 @@ export function AppShell({ children }: AppShellProps) {
           </a>
         </div>
         <div className="text-white/70">
-          &copy; {new Date().getFullYear()} BRANDEX LAW ASSOCIATES &middot; ALL RIGHTS RESERVED
+          &copy; {new Date().getFullYear()} BRANDEX LAW ASSOCIATES
         </div>
       </footer>
     </div>

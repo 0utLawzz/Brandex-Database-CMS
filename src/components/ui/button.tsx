@@ -3,22 +3,21 @@ import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-[6px] font-mono font-bold uppercase tracking-widest nb-border nb-shadow nb-button disabled:opacity-50 disabled:pointer-events-none",
+  "inline-flex items-center justify-center rounded-lg font-sans font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C63D33]/30 disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap",
   {
     variants: {
       variant: {
-        primary: "bg-[#6C1C1F] text-[#F0E8D0]",
-        secondary: "bg-[#0A6B52] text-white",
-        accent: "bg-[#B0740E] text-white",
-        destructive: "bg-red-600 text-white",
-        outline: "bg-[#E8DFC7] text-[#0C0C0C]",
-        ghost:
-          "bg-transparent text-[#0C0C0C] nb-shadow-none border-transparent hover:bg-[#E8DFC7]",
+        primary: "bg-[#C63D33] text-white hover:bg-[#A82F28] border border-transparent shadow-sm",
+        secondary: "bg-[#0F766E] text-white hover:bg-[#115E59] border border-transparent shadow-sm",
+        accent: "bg-[#805D33] text-white hover:bg-[#6E4F2A] border border-transparent shadow-sm",
+        destructive: "bg-[#C63D33] text-white hover:bg-[#A82F28] border border-transparent shadow-sm",
+        outline: "bg-white text-[#293A50] border border-[#C7D2DF] hover:bg-[#EAF0F5]",
+        ghost: "bg-transparent text-[#293A50] border border-transparent hover:bg-[#EAF0F5]",
       },
       size: {
-        sm: "px-3 py-1.5 text-sm",
-        md: "px-6 py-2.5 text-base",
-        lg: "px-8 py-4 text-lg font-bold uppercase tracking-wider",
+        sm: "px-3 py-1.5 text-xs",
+        md: "px-4 py-2 text-sm",
+        lg: "px-6 py-3 text-base",
         icon: "p-2",
       },
     },

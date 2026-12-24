@@ -22,21 +22,16 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  if (!isSupabaseConfigured) {
-    return (
-      <main className="min-h-screen bg-[#F0E8D0] grid place-items-center p-6">
-        <section className="max-w-xl rounded-[6px] border-[3px] border-[#0C0C0C] bg-[#FAF6EE] p-6 shadow-[5px_5px_0_#0C0C0C] sm:p-8">
-          <h1 className="font-serif text-3xl text-[#0C0C0C]">SUPABASE SETUP REQUIRED</h1>
-          <p className="mt-3 font-mono text-sm text-[#6d6658]">
-            Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to the environment, then restart the app.
-          </p>
-        </section>
-      </main>
-    );
+  if (!isSupabaseConfigured && !session && !loading) {
+    // Allow demo sign-in screen below when explicitly signed out in local mode.
   }
 
   if (loading) {
-    return <main className="min-h-screen bg-[#F0E8D0] grid place-items-center font-mono font-bold">LOADING SECURE WORKSPACE…</main>;
+    return (
+      <main className="min-h-screen bg-[#F5F7FA] grid place-items-center font-mono text-sm font-bold text-[#53657A]">
+        LOADING SECURE WORKSPACE…
+      </main>
+    );
   }
 
   if (!session) {
@@ -50,18 +45,52 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <main className="min-h-screen bg-[#F0E8D0] grid place-items-center p-6">
-        <form onSubmit={signIn} className="w-full max-w-md rounded-[6px] border-[3px] border-[#0C0C0C] bg-[#FAF6EE] p-6 shadow-[5px_5px_0_#0C0C0C] sm:p-8">
-          <img src="/branding/brandex-logo-14.png" alt="Brandex Law Associates" className="mx-auto mb-5 h-40 w-40 object-contain sm:h-48 sm:w-48" />
-          <h1 className="font-serif text-3xl tracking-wider text-[#0C0C0C]">STAFF SIGN IN</h1>
-          <p className="font-mono text-xs text-[#6d6658] mt-1 mb-6">BRANDEX SECURE DATASHEET</p>
-          <label className="mb-1 block font-mono text-xs font-medium tracking-widest">EMAIL</label>
-          <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="mb-4 h-11 w-full border-2 border-[#0C0C0C] bg-[#FAF6EE] px-3 font-sans text-base focus:border-[#C94A00] focus:outline-2 focus:outline-[#C94A00] focus:outline-offset-1" />
-          <label className="mb-1 block font-mono text-xs font-medium tracking-widest">PASSWORD</label>
-          <input type="password" required value={password} onChange={(event) => setPassword(event.target.value)} className="h-11 w-full border-2 border-[#0C0C0C] bg-[#FAF6EE] px-3 font-sans text-base focus:border-[#C94A00] focus:outline-2 focus:outline-[#C94A00] focus:outline-offset-1" />
-          {error && <p className="mt-3 font-mono text-xs font-bold text-[#CC0000]">{error}</p>}
-          <button disabled={submitting} className="nb-button mt-6 h-11 w-full rounded-[6px] border-[3px] border-[#0C0C0C] bg-[#C94A00] font-mono font-medium uppercase tracking-widest text-white shadow-[3px_3px_0_#0C0C0C] transition-all disabled:opacity-50">
-            {submitting ? "SIGNING IN…" : "SIGN IN"}
+      <main className="min-h-screen bg-[#F5F7FA] bg-dot-grid grid place-items-center p-6">
+        <form
+          onSubmit={signIn}
+          className="w-full max-w-md rounded-xl border border-[#C7D2DF] bg-white p-6 sm:p-8 shadow-[0_8px_28px_rgba(41,58,80,0.10)]"
+        >
+          <img
+            src="/branding/brandex-logo-14.png"
+            alt="Brandex Law Associates"
+            className="mx-auto mb-5 h-32 w-32 object-contain sm:h-40 sm:w-40"
+          />
+          <h1 className="font-sans text-2xl font-bold tracking-tight text-[#293A50]">
+            Staff Sign In
+          </h1>
+          <p className="font-mono text-xs text-[#53657A] mt-1 mb-6">
+            Brandex Trademark Registry
+          </p>
+          <label className="mb-1.5 block font-sans text-xs font-semibold text-[#293A50]">
+            Email
+          </label>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className="mb-4 h-11 w-full rounded-lg border border-[#C7D2DF] bg-white px-3.5 font-sans text-sm text-[#293A50] focus:border-[#C63D33] focus:outline-none focus:ring-2 focus:ring-[#C63D33]/20"
+          />
+          <label className="mb-1.5 block font-sans text-xs font-semibold text-[#293A50]">
+            Password
+          </label>
+          <input
+            type="password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className="h-11 w-full rounded-lg border border-[#C7D2DF] bg-white px-3.5 font-sans text-sm text-[#293A50] focus:border-[#C63D33] focus:outline-none focus:ring-2 focus:ring-[#C63D33]/20"
+          />
+          {error && (
+            <p className="mt-3 font-sans text-xs font-semibold text-[#C63D33]">
+              {error}
+            </p>
+          )}
+          <button
+            disabled={submitting}
+            className="mt-6 h-11 w-full rounded-lg bg-[#C63D33] hover:bg-[#A82F28] font-sans text-sm font-semibold text-white shadow-[0_2px_8px_rgba(198,61,51,0.22)] transition-colors disabled:opacity-50 cursor-pointer"
+          >
+            {submitting ? "Signing in…" : "Sign In"}
           </button>
         </form>
       </main>

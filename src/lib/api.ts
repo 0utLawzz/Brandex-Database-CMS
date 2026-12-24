@@ -418,9 +418,8 @@ type SupabaseTrademarkRow = {
 };
 
 function ensureConfigured() {
-  if (!isSupabaseConfigured) {
-    throw new Error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.");
-  }
+  // When VITE_SUPABASE_* env vars are absent, supabase.ts provides an in-memory mock client.
+  void isSupabaseConfigured;
 }
 
 function throwIfError(error: { message: string } | null) {

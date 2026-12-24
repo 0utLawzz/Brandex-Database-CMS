@@ -16,8 +16,8 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 200] as const;
 const DEFAULT_PAGE_SIZE = 50;
 const STAGE_BADGE: Record<string, string> = {
-  "STAGE 1": "bg-[#0D9970] text-white", "STAGE 2": "bg-[#B0740E] text-white",
-  "STAGE 3": "bg-[#6C1C1F] text-white", "STAGE 4": "bg-[#0A6B52] text-white", STOPPED: "bg-[#CC0000] text-white",
+  "STAGE 1": "bg-[#0F766E] text-white", "STAGE 2": "bg-[#805D33] text-white",
+  "STAGE 3": "bg-[#C63D33] text-white", "STAGE 4": "bg-[#0F766E] text-white", STOPPED: "bg-[#C63D33] text-white",
 };
 
 interface Filters {
@@ -53,9 +53,9 @@ function downloadCsv(records: TrademarkRecord[]) {
   URL.revokeObjectURL(url);
 }
 function FilterField({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="flex flex-col gap-1.5"><span className="font-mono text-sm font-bold uppercase tracking-widest text-[#6d6658]">{label}</span>{children}</label>;
+  return <label className="flex flex-col gap-1.5"><span className="font-mono text-sm font-bold uppercase tracking-widest text-[#53657A]">{label}</span>{children}</label>;
 }
-const filterControl = "h-9 px-2 bg-white border border-stone-300 font-mono text-sm focus:outline-2 focus:outline-[#6C1C1F] min-w-[105px]";
+const filterControl = "h-9 px-2 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33] min-w-[105px]";
 
 export function DatabasePage() {
   const [location, navigate] = useLocation();
@@ -119,31 +119,31 @@ export function DatabasePage() {
   return (
     <AppShell>
       <div className="flex flex-col h-full bg-white">
-        <div className="shrink-0 flex flex-wrap items-center gap-3 px-4 sm:px-6 py-3 bg-[#E8DFC7] border-b border-stone-300">
-          <DatabaseIcon className="w-5 h-5 text-[#6C1C1F] hidden sm:block" />
-          <h1 className="font-serif text-2xl uppercase tracking-widest text-[#0C0C0C] leading-none mr-auto">DATABASE</h1>
-          <span className="font-mono text-sm text-[#6d6658] font-bold uppercase tracking-widest hidden md:inline">{isLoading || isFetching ? "LOADING…" : `${total} RECORDS`}</span>
+        <div className="shrink-0 flex flex-wrap items-center gap-3 px-4 sm:px-6 py-3 bg-[#EAF0F5] border-b border-[#C7D2DF]">
+          <DatabaseIcon className="w-5 h-5 text-[#C63D33] hidden sm:block" />
+          <h1 className="font-sans font-bold text-2xl uppercase tracking-widest text-[#293A50] leading-none mr-auto">DATABASE</h1>
+          <span className="font-mono text-sm text-[#53657A] font-bold uppercase tracking-widest hidden md:inline">{isLoading || isFetching ? "LOADING…" : `${total} RECORDS`}</span>
           <div className="relative order-last sm:order-none w-full sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6d6658]" />
-            <input value={filters.search} onChange={(event) => setFilter("search", event.target.value)} placeholder="Search any key field…" className="w-full h-10 pl-9 pr-9 bg-white border border-stone-300 font-mono text-sm focus:outline-2 focus:outline-[#6C1C1F]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#53657A]" />
+            <input value={filters.search} onChange={(event) => setFilter("search", event.target.value)} placeholder="Search any key field…" className="w-full h-10 pl-9 pr-9 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]" />
             {filters.search && <button onClick={() => setFilter("search", "")} className="absolute right-2 top-1/2 -translate-y-1/2 p-1" aria-label="Clear search"><X className="w-3.5 h-3.5" /></button>}
           </div>
-          <button onClick={() => setShowFilters((value) => !value)} className={`flex items-center gap-2 px-3 h-10 border border-stone-300 font-mono font-bold text-sm uppercase tracking-wider ${showFilters || hasFilters ? "bg-[#0C0C0C] text-[#F0E8D0]" : "bg-white"}`}><Filter className="w-4 h-4" /> FILTERS{hasFilters ? " ●" : ""}</button>
-          <button onClick={handleExport} disabled={exporting || total === 0} className="flex items-center gap-2 px-3 h-10 bg-white border-2 border-[#6C1C1F] text-[#6C1C1F] font-mono font-bold text-sm uppercase tracking-wider disabled:opacity-40"><Download className="w-4 h-4" /> {exporting ? "EXPORTING…" : "EXPORT"}</button>
+          <button onClick={() => setShowFilters((value) => !value)} className={`flex items-center gap-2 px-3 h-10 border border-[#C7D2DF] font-mono font-bold text-sm uppercase tracking-wider ${showFilters || hasFilters ? "bg-[#293A50] text-[#F5F7FA]" : "bg-white"}`}><Filter className="w-4 h-4" /> FILTERS{hasFilters ? " ●" : ""}</button>
+          <button onClick={handleExport} disabled={exporting || total === 0} className="flex items-center gap-2 px-3 h-10 bg-white border-2 border-[#C63D33] text-[#C63D33] font-mono font-bold text-sm uppercase tracking-wider disabled:opacity-40"><Download className="w-4 h-4" /> {exporting ? "EXPORTING…" : "EXPORT"}</button>
           {staffRole === "admin" ? (
-            <button onClick={() => setImportOpen(true)} className="flex items-center gap-2 px-3 h-10 bg-white border-2 border-[#0A6B52] text-[#0A6B52] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#0A6B52] hover:text-white"><Upload className="w-4 h-4" /> DATABASE IMPORT</button>
+            <button onClick={() => setImportOpen(true)} className="flex items-center gap-2 px-3 h-10 bg-white border-2 border-[#0F766E] text-[#0F766E] font-mono font-bold text-sm uppercase tracking-wider hover:bg-[#0F766E] hover:text-white"><Upload className="w-4 h-4" /> DATABASE IMPORT</button>
           ) : (
-            <button onClick={() => alert("CSV Import is admin-only.")} className="flex items-center gap-2 px-3 h-10 bg-white border-2 border-[#0A6B52] text-[#0A6B52] font-mono font-bold text-sm uppercase tracking-wider opacity-60" title="Admin only">DATABASE IMPORT</button>
+            <button onClick={() => alert("CSV Import is admin-only.")} className="flex items-center gap-2 px-3 h-10 bg-white border-2 border-[#0F766E] text-[#0F766E] font-mono font-bold text-sm uppercase tracking-wider opacity-60" title="Admin only">DATABASE IMPORT</button>
           )}
           {staffRole === "admin" ? (
-            <button onClick={() => setModalOpen(true)} className="flex items-center gap-2 px-4 h-10 bg-[#6C1C1F] text-white border-2 border-[#6C1C1F] font-mono font-bold text-sm uppercase tracking-wider hover:brightness-110"><Plus className="w-4 h-4" /> ADD RECORD</button>
+            <button onClick={() => setModalOpen(true)} className="flex items-center gap-2 px-4 h-10 bg-[#C63D33] text-white border-2 border-[#C63D33] font-mono font-bold text-sm uppercase tracking-wider hover:brightness-110"><Plus className="w-4 h-4" /> ADD RECORD</button>
           ) : (
-            <button onClick={() => alert("Adding records requires Admin role.")} className="flex items-center gap-2 px-4 h-10 bg-[#6C1C1F] text-white border-2 border-[#6C1C1F] font-mono font-bold text-sm uppercase tracking-wider opacity-60" title="Admin role required"><Plus className="w-4 h-4" /> ADD RECORD</button>
+            <button onClick={() => alert("Adding records requires Admin role.")} className="flex items-center gap-2 px-4 h-10 bg-[#C63D33] text-white border-2 border-[#C63D33] font-mono font-bold text-sm uppercase tracking-wider opacity-60" title="Admin role required"><Plus className="w-4 h-4" /> ADD RECORD</button>
           )}
         </div>
 
         {showFilters && (
-          <div className="shrink-0 flex flex-wrap items-end gap-3 px-4 sm:px-6 py-4 bg-[#F0E8D0] border-b border-stone-300">
+          <div className="shrink-0 flex flex-wrap items-end gap-3 px-4 sm:px-6 py-4 bg-[#F5F7FA] border-b border-[#C7D2DF]">
             <FilterField label="FROM"><input type="date" value={filters.dateFrom} onChange={(e) => setFilter("dateFrom", e.target.value)} className={filterControl} /></FilterField>
             <FilterField label="TO"><input type="date" value={filters.dateTo} onChange={(e) => setFilter("dateTo", e.target.value)} className={filterControl} /></FilterField>
             <FilterField label="TYPE"><select value={filters.type} onChange={(e) => setFilter("type", e.target.value)} className={filterControl}><option value="">ALL</option>{VALID_TYPES.map((value) => <option key={value}>{value}</option>)}</select></FilterField>
@@ -155,16 +155,16 @@ export function DatabasePage() {
             <FilterField label="CITY"><select value={filters.city} onChange={(e) => setFilter("city", e.target.value)} className={filterControl}><option value="">ALL</option>{CITIES.map((value) => <option key={value}>{value}</option>)}</select></FilterField>
             <FilterField label="AGENT"><select value={filters.agent} onChange={(e) => setFilter("agent", e.target.value)} className={filterControl}><option value="">ALL</option>{agents.map((value) => <option key={value}>{value}</option>)}</select></FilterField>
             <FilterField label="TM FORM"><select value={filters.tmForm} onChange={(e) => setFilter("tmForm", e.target.value)} className={filterControl}><option value="">ALL</option>{TM_FORMS.map((value) => <option key={value}>{value}</option>)}</select></FilterField>
-            {hasFilters && <button onClick={clearFilters} className="flex items-center gap-1.5 h-9 px-4 border-2 border-[#CC0000] text-[#CC0000] font-mono font-bold text-sm uppercase hover:bg-[#CC0000] hover:text-white"><X className="w-3.5 h-3.5" /> CLEAR</button>}
+            {hasFilters && <button onClick={clearFilters} className="flex items-center gap-1.5 h-9 px-4 border-2 border-[#C63D33] text-[#C63D33] font-mono font-bold text-sm uppercase hover:bg-[#C63D33] hover:text-white"><X className="w-3.5 h-3.5" /> CLEAR</button>}
           </div>
         )}
 
         <div className="flex-1 overflow-auto bg-white">
           <table className="w-full text-left font-mono text-sm whitespace-nowrap border-collapse">
-            <thead className="bg-[#1A1A1A] text-[#F0E8D0] sticky top-0 z-10">
+            <thead className="bg-[#293A50] text-[#F5F7FA] sticky top-0 z-10">
               <tr>
                 {["DATE", "IMAGE", "MODIFIED", "TYPE", "CLIENT CODE", "CASE NO", "TM/CPR", "CLASS", "APPLICATION", "STATUS", "SUB-STATUS", "AGENT", "CITY", "TM FORM IPO (REGISTRY MATCHES)", "JOURNAL"].map((heading) => (
-                  <th key={heading} className="px-3 py-2.5 border-r border-[#333] font-bold tracking-wider text-sm last:border-r-0 select-none">
+                  <th key={heading} className="px-3 py-2.5 border-r border-[#344C68] font-bold tracking-wider text-sm last:border-r-0 select-none">
                     {heading}
                   </th>
                 ))}
@@ -172,11 +172,11 @@ export function DatabasePage() {
             </thead>
             <tbody>
               {isLoading ? (
-                <tr><td colSpan={15} className="px-6 py-12 text-center font-bold text-[#6d6658] animate-pulse">LOADING OPTIMIZED RECORD PAGE…</td></tr>
+                <tr><td colSpan={15} className="px-6 py-12 text-center font-bold text-[#53657A] animate-pulse">LOADING OPTIMIZED RECORD PAGE…</td></tr>
               ) : error ? (
-                <tr><td colSpan={15} className="px-6 py-12 text-center font-bold text-[#CC0000]">FAILED TO LOAD RECORDS. PLEASE REFRESH.</td></tr>
+                <tr><td colSpan={15} className="px-6 py-12 text-center font-bold text-[#C63D33]">FAILED TO LOAD RECORDS. PLEASE REFRESH.</td></tr>
               ) : records.length === 0 ? (
-                <tr><td colSpan={15} className="px-6 py-12 text-center font-bold text-[#6d6658]">NO RECORDS MATCH THE CURRENT SEARCH OR FILTERS.</td></tr>
+                <tr><td colSpan={15} className="px-6 py-12 text-center font-bold text-[#53657A]">NO RECORDS MATCH THE CURRENT SEARCH OR FILTERS.</td></tr>
               ) : (
                 records.map((record, index) => {
                   const activeForms = TM_FORMS.filter((form) => record.tmMatches?.[form]);
@@ -184,22 +184,22 @@ export function DatabasePage() {
                     <tr
                       key={record.id}
                       onClick={() => navigate(`/record/${record.id}`)}
-                      className={`cursor-pointer border-b border-[#0C0C0C]/10 hover:bg-[#E5D8C8] transition-colors ${index % 2 === 0 ? "bg-[#FFF9F0]" : "bg-white"}`}
+                      className={`cursor-pointer border-b border-[#C7D2DF]/70 hover:bg-[#EAF0F5] transition-colors ${index % 2 === 0 ? "bg-[#F5F7FA]/60" : "bg-white"}`}
                     >
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 text-[#6d6658] uppercase">{formatDateShort(record.date)}</td>
-                      <td className="px-2 py-1 border-r border-[#0C0C0C]/10"><div className="w-9 h-9 border border-[#0C0C0C]/30 bg-[#F0E8D0] overflow-hidden flex items-center justify-center">{record.image ? <img src={record.image} alt="" className="w-full h-full object-contain" /> : <span className="text-sm text-[#9d9488]">—</span>}</div></td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 text-[#6d6658] text-sm uppercase">{formatDateShort(record.updatedAt)}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 font-bold text-[#6C1C1F] uppercase">{record.type}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 font-bold uppercase">{record.clientCode}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 font-bold text-[#0A6B52] uppercase">{record.caseNumber}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 font-bold uppercase">{record.tmCprNo || "—"}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 uppercase">{record.appClass || "—"}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 max-w-[200px] truncate font-bold uppercase text-[#0C0C0C]" title={record.appName}>{record.appName || "—"}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10"><span className={`inline-block px-1.5 py-0.5 text-sm font-bold border border-[#0C0C0C]/30 uppercase ${STAGE_BADGE[record.stage] ?? "bg-[#E8DFC7]"}`}>{record.stage}</span></td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 text-[#6d6658] max-w-[130px] truncate uppercase" title={formatWorkflowLabel(record.subStage)}>{formatWorkflowLabel(record.subStage) || "—"}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 max-w-[120px] truncate uppercase text-[#0C0C0C]" title={record.agent || undefined}>{record.agent || "—"}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10 uppercase">{record.city || "—"}</td>
-                      <td className="px-3 py-2 border-r border-[#0C0C0C]/10">
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 text-[#53657A] uppercase">{formatDateShort(record.date)}</td>
+                      <td className="px-2 py-1 border-r border-[#C7D2DF]/70"><div className="w-9 h-9 border border-[#9FB0C4] bg-[#F5F7FA] overflow-hidden flex items-center justify-center">{record.image ? <img src={record.image} alt="" className="w-full h-full object-contain" /> : <span className="text-sm text-[#6F8095]">—</span>}</div></td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 text-[#53657A] text-sm uppercase">{formatDateShort(record.updatedAt)}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold text-[#C63D33] uppercase">{record.type}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold uppercase">{record.clientCode}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold text-[#0F766E] uppercase">{record.caseNumber}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 font-bold uppercase">{record.tmCprNo || "—"}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 uppercase">{record.appClass || "—"}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 max-w-[200px] truncate font-bold uppercase text-[#293A50]" title={record.appName}>{record.appName || "—"}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70"><span className={`inline-block px-1.5 py-0.5 text-sm font-bold border border-[#9FB0C4] uppercase ${STAGE_BADGE[record.stage] ?? "bg-[#EAF0F5]"}`}>{record.stage}</span></td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 text-[#53657A] max-w-[130px] truncate uppercase" title={formatWorkflowLabel(record.subStage)}>{formatWorkflowLabel(record.subStage) || "—"}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 max-w-[120px] truncate uppercase text-[#293A50]" title={record.agent || undefined}>{record.agent || "—"}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70 uppercase">{record.city || "—"}</td>
+                      <td className="px-3 py-2 border-r border-[#C7D2DF]/70">
                         <div className="flex flex-col gap-1">
                           {activeForms.length ? activeForms.map((form) => {
                             const formDate = getFormDate(record.tmMatches, form);
@@ -207,23 +207,23 @@ export function DatabasePage() {
                             const relativeAge = formDate ? getRelativeAge(formDate) : null;
                             return (
                               <div key={form} className="flex flex-col gap-0.5">
-                                <span className="px-1.5 py-0.5 bg-[#B0740E]/15 border border-[#B0740E] text-[#6C1C1F] text-sm font-bold uppercase inline-block w-fit">{form}</span>
+                                <span className="px-1.5 py-0.5 bg-[#805D33]/15 border border-[#805D33] text-[#C63D33] text-sm font-bold uppercase inline-block w-fit">{form}</span>
                                 {formattedDate && (
-                                  <div className="font-mono text-sm text-[#6d6658]">
+                                  <div className="font-mono text-sm text-[#53657A]">
                                     {formattedDate} · {relativeAge}
                                   </div>
                                 )}
                                 {!formattedDate && (
-                                  <div className="font-mono text-sm text-[#6d6658]">
+                                  <div className="font-mono text-sm text-[#53657A]">
                                     Date not available
                                   </div>
                                 )}
                               </div>
                             );
-                          }) : <span className="text-[#9d9488]">—</span>}
+                          }) : <span className="text-[#6F8095]">—</span>}
                         </div>
                       </td>
-                      <td className="px-3 py-2 text-[#6d6658] uppercase">{record.journalNumber || "—"}</td>
+                      <td className="px-3 py-2 text-[#53657A] uppercase">{record.journalNumber || "—"}</td>
                     </tr>
                   );
                 })
@@ -231,15 +231,15 @@ export function DatabasePage() {
             </tbody>
           </table>
         </div>
-        <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 bg-[#E8DFC7] border-t-2 border-[#0C0C0C]">
-          <span className="font-mono text-sm text-[#6d6658] font-bold uppercase tracking-widest">PAGE {page} OF {totalPages} · {total} RECORDS · SORTED BY DATE (NEWEST FIRST)</span>
+        <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 bg-[#EAF0F5] border-t border-[#C7D2DF]">
+          <span className="font-mono text-sm text-[#53657A] font-bold uppercase tracking-widest">PAGE {page} OF {totalPages} · {total} RECORDS · SORTED BY DATE (NEWEST FIRST)</span>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <label className="font-mono text-sm text-[#6d6658] font-bold uppercase">SHOW:</label>
+              <label className="font-mono text-sm text-[#53657A] font-bold uppercase">SHOW:</label>
               <select 
                 value={pageSize} 
                 onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-                className="h-8 px-2 bg-white border border-stone-300 font-mono text-sm focus:outline-2 focus:outline-[#6C1C1F]"
+                className="h-8 px-2 bg-white border border-[#C7D2DF] font-mono text-sm focus:outline-2 focus:outline-[#C63D33]"
               >
                 {PAGE_SIZE_OPTIONS.map((size) => (
                   <option key={size} value={size}>{size}</option>
@@ -247,10 +247,10 @@ export function DatabasePage() {
               </select>
             </div>
             <div className="flex gap-2">
-              <button onClick={() => setPage(1)} disabled={page === 1 || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase disabled:opacity-40">FIRST</button>
-              <button onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page === 1 || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase disabled:opacity-40"><ChevronLeft className="w-3.5 h-3.5" /> PREV</button>
-              <button onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase disabled:opacity-40">NEXT <ChevronRight className="w-3.5 h-3.5" /></button>
-              <button onClick={() => setPage(totalPages)} disabled={page >= totalPages || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-stone-300 bg-white font-mono text-sm font-bold uppercase disabled:opacity-40">LAST</button>
+              <button onClick={() => setPage(1)} disabled={page === 1 || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase disabled:opacity-40">FIRST</button>
+              <button onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page === 1 || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase disabled:opacity-40"><ChevronLeft className="w-3.5 h-3.5" /> PREV</button>
+              <button onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase disabled:opacity-40">NEXT <ChevronRight className="w-3.5 h-3.5" /></button>
+              <button onClick={() => setPage(totalPages)} disabled={page >= totalPages || isFetching} className="flex items-center gap-1 px-3 py-1.5 border border-[#C7D2DF] bg-white font-mono text-sm font-bold uppercase disabled:opacity-40">LAST</button>
             </div>
           </div>
         </div>
